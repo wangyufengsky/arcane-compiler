@@ -1,0 +1,61 @@
+<div id="arcane-sun" lang="zh-CN">
+  <div class="sun-wrap">
+    <div class="sun-head">
+      <div class="sun-brand">
+        <canvas width="32" height="32" data-el="book" aria-hidden="true"></canvas>
+        <div><strong>奥术编译器</strong><small>ARCANE COMPILER</small></div>
+      </div>
+      <div class="sun-location"><span aria-hidden="true">☀</span> 晴空庭院</div>
+      <div class="sun-tools">
+        <button data-el="sound" aria-pressed="false" aria-label="开启音效"><span aria-hidden="true">♫</span> <span data-el="soundtxt">音效关</span></button>
+        <button data-el="manual" aria-expanded="false">招式手册</button>
+        <a data-el="old" href="../../index.html">1v1 对战 ↗</a>
+      </div>
+    </div>
+    <div class="sun-player">
+      <div class="sun-viewport">
+        <canvas data-el="canvas" class="sun-game" width="480" height="216" role="img" aria-label="晴空庭院中两名像素法师演示冰火地形"></canvas>
+        <div class="sun-tag sun-left"><span>星弦</span><b>100</b><i></i></div>
+        <div class="sun-tag sun-right" data-el="rival"><span>烬羽</span><b data-el="hp">100</b><i data-el="life"></i></div>
+      </div>
+      <div class="sun-film">
+        <button data-el="play" class="sun-cta"><span class="sun-shape" aria-hidden="true"></span><span data-el="playtxt">播放</span></button>
+        <button data-el="replay" aria-label="从头播放" class="sun-replay">↺</button>
+        <div class="sun-progress">
+          <div class="sun-ticks" data-el="ticks" aria-hidden="true"></div>
+          <input data-el="time" type="range" min="0" max="420" step="1" value="264" aria-label="回放时间">
+        </div>
+        <span class="sun-time" data-el="clock"></span>
+        <button data-el="speed" class="sun-speed" aria-label="切换播放速度">1×</button>
+      </div>
+    </div>
+    <div class="sun-spells" role="group" aria-label="选择招式" data-el="spells"></div>
+    <div class="sun-settings">
+      <div class="sun-caption">
+        <div><strong data-el="title"></strong><span data-el="count"></span></div>
+        <div class="sun-sub" data-el="desc" aria-live="polite"></div>
+      </div>
+      <label class="sun-adjust"><span><span data-el="alabel">每次释放</span><b data-el="anum"></b></span>
+        <input data-el="amount" type="range" min="1" max="50" step="1" value="5" aria-label="每次释放能量">
+      </label>
+      <label class="sun-adjust"><span><span data-el="glabel">释放间隔</span><b data-el="gnum"></b></span>
+        <input data-el="gap" type="range" min="3" max="72" step="3" value="21" aria-label="释放间隔">
+      </label>
+      <div class="sun-gauge">
+        <div><span>球内能量</span><strong data-el="energy"></strong></div>
+        <div class="sun-meter" data-el="meter" role="meter" aria-label="球内能量" aria-valuemin="0"><i data-el="fill"></i></div>
+        <div class="sun-sub" data-el="ledger"></div>
+      </div>
+      <button data-el="reset" class="sun-reset" aria-label="恢复本招式的默认参数">还原</button>
+    </div>
+    <section data-el="guide" hidden class="sun-guide" aria-label="招式手册">
+      <div><strong>招式手册</strong><button data-el="close">收起 ↑</button></div>
+      <p data-el="info"></p>
+      <code data-el="formula"></code>
+      <p>每颗球从所在位置释放能量。球变小、变轻，速度保持不变。地火持续 4 秒，离开火区就不再扣血。冰面让转向和刹车变难。冰火只在重叠处抵消。</p>
+      <p data-el="stats"></p>
+      <div class="sun-log" data-el="log" aria-label="点击释放记录定位时间"></div>
+    </section>
+    <div class="sun-sr" data-el="status" role="status"></div>
+  </div>
+</div>

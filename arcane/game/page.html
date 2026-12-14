@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>奥术编译器 · 熔心圆庭 1v1 · 0.1.8</title>
+<link rel="icon" href="data:,">
+<style>/* style */</style>
+</head>
+<body>
+<div id="arcane-sun">
+ <main class="sun-wrap">
+  <div class="sun-head">
+   <div class="sun-brand"><canvas width="32" height="32" id="book" aria-hidden="true"></canvas>
+    <div><strong>奥术编译器</strong><small>ARCANE COMPILER</small></div>
+   </div>
+   <div class="sun-location"><span aria-hidden="true">◆</span> 熔心圆庭</div>
+   <div class="sun-tools">
+    <a class="sunLink" href="arcane/web-play/release.html" title="早期原型，使用旧版物理规则">旧版演示</a>
+    <button id="manual">规则</button>
+    <button id="sound" aria-pressed="false" aria-label="开启音效">♫</button>
+    <button id="setup">新比赛</button>
+    <button id="change">亲自上场</button>
+   </div>
+  </div>
+  <div class="sun-player">
+   <aside class="rail">
+   <div class="score">
+    <section class="side" id="left" aria-label="星弦"></section>
+    <div class="center"><span id="period"></span><strong id="clock"></strong><span id="points"></span></div>
+    <section class="side amber" id="right" aria-label="烬羽"></section>
+   </div>
+   <div id="tide"><b id="stage"></b><span id="radius"></span><span id="forecast"></span><span id="countdown"></span>
+    <span id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pilot" id="pilot" hidden>
+    <div class="pad" id="pad"></div>
+    <div class="controls"><span>WASD / 点地移动 · 4 向前搭桥</span><button id="freeze">脚下凝冰 · Q　20 MP</button><button id="blood">燃血 · B　20 HP 换 10 MP</button></div>
+  </div>
+  <div class="dispatch">
+    <button id="feed"><b>战况</b><em>全部记录 ›</em><span id="news"></span><span id="recent"></span></button>
+    <button id="export">保存战报 ↓</button>
+    <button id="load">读取战报</button><input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+   </aside>
+   <div class="sun-viewport" id="board">
+    <canvas id="screen" class="sun-game" width="480" height="480" aria-label="熔心圆庭实时战况"></canvas>
+    <button id="camera" aria-pressed="true" title="切换全图与自动跟随">自动镜头</button>
+    <div class="pin" id="tag0"></div><div class="pin orange" id="tag1"></div>
+    <div id="arrival" hidden></div>
+    <div id="message" role="status" hidden></div>
+   </div>
+   <div class="sun-film">
+    <button id="play" class="sun-cta"><span class="sun-shape" aria-hidden="true"></span><span id="playText"></span></button>
+    <button id="again" class="sun-replay" aria-label="从头回放">↺</button>
+    <div class="sun-progress"><div class="sun-ticks" id="ticks"></div>
+      <input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="回放时间轴"></div>
+    <button class="sun-speed" id="speed">1×</button>
+    <button class="advance" id="next"></button>
+   </div>
+  </div>
+  <section id="finish" hidden></section>
+ </main>
+ <dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-title"><strong id="modalTitle"></strong><button id="close" aria-label="关闭">×</button></div>
+  <div id="dialogBody"></div>
+ </dialog>
+</div>
+<script>/* game */</script>
+</body>
+</html>

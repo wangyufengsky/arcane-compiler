@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴空庭院 · 对战节奏试验</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;margin:0;color:#153d33;background-color:#e9f5e9;background-image:radial-gradient(#65897926 1px,transparent 1px);background-size:13px 13px;font-variant-numeric:tabular-nums}
+main{width:min(96%,max(880px,calc((100vh - 306px)*2.057)),1080px);margin:18px auto 36px}
+header,nav,.row,.control,.player,.stat,.nav,.title,.note{display:flex;align-items:center}
+header,nav,.row,.note{justify-content:space-between}
+.title{gap:12px}.title canvas{width:42px;background:#fae6a5;border:2px solid #365a4e;border-radius:10px}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:.04em}h2{font-size:17px}
+small,footer{font-size:12px;color:#526e61}button,input,select{font:inherit;cursor:pointer;color:inherit}
+button,select{border-radius:8px;border:1px solid #abc6b7;background:#fffef6;padding:7px 13px;font-weight:600;box-shadow:0 2px #bcd3c5;font-size:14px}
+button:hover,select:hover{filter:brightness(.96)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #18a88c;outline-offset:2px}
+button[aria-pressed=true],#play{background:#176453;color:white;border-color:#134337;box-shadow:0 2px #133e34}
+.nav,nav{gap:8px}nav{margin:14px 0 12px}nav button{flex:1;white-space:nowrap}
+section,article{background:#fffef7;border:2px solid #285b4c;border-radius:14px;box-shadow:0 4px #c3dcca;overflow:hidden}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) 16% minmax(0,1fr);align-items:center;background:linear-gradient(105deg,#e2f5ff,#fffef5 45% 55%,#ffe8d4);padding:8px 14px;border-bottom:2px solid #285b4c}
+.player{color:#0c5588;gap:10px}.player:last-child{color:#9e4317;flex-direction:row-reverse}
+canvas{display:block;image-rendering:pixelated}.player canvas{width:54px;background:#c5ebff;border:2px solid;border-radius:9px}.player:last-child canvas{background:#ffde96}
+.bars{flex:1;min-width:0}.row b{font-size:17px}.row small{font-weight:600;font-size:12px}.stat{gap:7px;font:600 12px/17px ui-monospace,Menlo,monospace;color:#173e31}.stat span{min-width:60px;text-align:right}
+.stat i{flex:1;height:9px;background:#cfdcd3;border-radius:2px;overflow:hidden}.stat u{display:block;height:100%;background:#43bf7e;border-bottom:2px solid #23955b}.stat.mp u{background:#57afed;border-color:#308ac6}
+#time{text-align:center}#time b{display:block;font:700 20px/1.35 ui-monospace,Menlo,monospace}
+.field{position:relative}.field canvas{width:100%}.field #ink{position:absolute;inset:0;image-rendering:auto;pointer-events:none}
+.control{border-top:2px solid #285b4c;padding:12px 15px;gap:10px}
+#play{min-width:82px}.control button,.control select{font-size:13px}.seek{position:relative;flex:1;min-width:0}
+#track{display:block;width:100%;height:20px;position:absolute;left:0;top:-1px;pointer-events:none}
+input{width:100%;accent-color:#165d50;display:block;margin:0;position:relative;height:32px}
+.note{border-top:1px solid #d5e4d5;padding:10px 16px 12px;gap:14px}
+.note b{font-size:14px}.note small{white-space:nowrap}
+article{border:1px solid #b5cdbd;margin:16px 0 14px;padding:17px 20px}
+#stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+#stats b{color:#115848}p{margin-top:5px;color:#3d5c51}footer{padding:0 3px}
+@media(max-width:730px){main{margin-top:12px}.title canvas,.player canvas{display:none}h1{font-size:17px}.nav,nav{gap:5px}nav{display:flex;flex-wrap:wrap}button,select,nav button{padding:7px;font-size:12px}nav button{flex:auto}.hud{padding:6px 8px;grid-template-columns:1fr 17% 1fr}.row b{font-size:14px}.row small,.stat,#time small{font-size:10px}.stat span{min-width:45px}.stat{gap:4px}.stat i{height:6px}#time b{font-size:13px}.control{padding:8px;gap:5px}.control select,.control button{font-size:12px}#play{min-width:55px}.note{padding:10px;flex-wrap:wrap;gap:4px}.note b{font-size:13px}article{padding:13px 15px;font-size:14px}#stats{gap:5px 10px;font-size:13px}}
+@media(max-width:510px){#prev{display:none}.row{flex-direction:column;align-items:start}.row small{line-height:1.1}.row small:empty{display:none}nav button{flex:1 1 24%}.row small{min-height:12px}.control select{padding:7px 2px}.note{display:block}.note small{display:block;margin-top:4px}.title small{font-size:10px}}
+</style>
+<body>
+<main>
+<header><div class="title"><canvas width="144" height="144" id="icon"></canvas><div><small>奥术编译器　/　试算不计分</small><h1>晴空庭院 · 对战节奏</h1></div></div>
+<div class="nav"><button id="g0">第 1 局</button><button id="g1">第 2 局</button></div></header>
+<nav aria-label="试算条件"><button data-id="original">原比赛</button><button data-id="cap">耐久封顶</button><button data-id="mass">质量分摊</button><button data-id="recovery">质量分摊＋施法间隔</button><button data-id="stable">再加传送间隔</button></nav>
+<section>
+<div class="hud"><div class="player" id="p0"></div><div id="time"></div><div class="player" id="p1"></div></div>
+<div class="field"><canvas id="map" width="576" height="280" aria-label="像素庭院逐帧回放"></canvas><canvas id="ink" width="1728" height="840" aria-hidden="true"></canvas></div>
+<div class="control"><button id="play">播放</button><button id="prev" title="上一次有角色受伤">上次受伤</button><div class="seek"><input type="range" min="0" max="1" value="0" step="1" id="seek" aria-label="比赛帧"><canvas width="960" height="20" id="track"></canvas></div><button id="next">下次受伤</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">0.5×</option><option value=".25">0.25×</option><option value=".05">0.05×</option></select></div>
+<div class="note"><b id="event"></b><small id="counter"></small></div>
+</section>
+<article><h2 id="label"></h2><p id="description"></p><div id="stats"></div></article>
+<footer>两份原稿 · 同一张地图 · 每秒 60 逻辑帧。左右键逐帧，空格播放或暂停。进度条短线代表受到伤害，地图虚线连接角色大幅位移前后的位置。<br>试算保留两位选手原有的决策逻辑。程序没有针对新规则训练，结果仅用于比较观感。</footer>
+</main>
+<script>/* code */</script>
+</body></html>

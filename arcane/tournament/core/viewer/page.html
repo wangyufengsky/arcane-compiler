@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon 对阵 Astra · 熔心圆庭换边赛</title>
+<link rel="icon" href="data:,">
+<style>/* css */</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" fill="none" aria-hidden="true">
+ <rect width="44" height="44" rx="12" fill="#182e40"/><circle cx="22" cy="22" r="15" stroke="#7cd8cb" stroke-dasharray="21.6 2" transform="rotate(4 22 22)"/>
+ <path d="M22 4 26 18 37 22 26 26 22 40 18 26 7 22 18 18Z" fill="#f9c376"/><path d="m22 14 5 8-5 8-5-8Z" fill="#115966" stroke="#fff9d0"/></svg>
+ <div><small>奥术编译器　/　1v1 邀请赛</small><h1>熔心圆庭 <span>v0.1.7</span></h1></div></div>
+ <div class="series">Neon <strong id="score">VS</strong> Astra</div>
+ <nav><button id="g1">第 1 局</button><button id="g2">第 2 局</button></nav>
+</header>
+<div class="match">
+ <section id="board">
+  <canvas id="map" width="1250" height="1250" aria-label="圆庭对战画面"></canvas>
+  <div class="inside" id="stage"></div>
+  <div id="tag0" class="tag"></div><div id="tag1" class="tag amber"></div>
+  <div id="indicator" hidden></div>
+  <button id="cam" title="切换交锋特写和全图">全图</button>
+ </section>
+ <aside>
+  <div class="teams"><div id="p0" class="person"></div><div id="p1" class="person amber"></div></div>
+  <section class="trend">
+   <div class="row"><h2>剩余生命</h2><span id="now"></span></div>
+   <button id="chart" aria-label="点击生命曲线定位回放">
+    <svg viewBox="0 0 400 82" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M0 5H400 M0 41H400 M0 77H400" stroke="#b9cec8" stroke-dasharray="3 3"/>
+     <path id="line0" stroke="#0876bd"/><path id="line1" stroke="#db6421"/>
+     <path id="cursor" stroke="#163041" stroke-width="1.7" d="M0 0V82"/>
+    </svg>
+   </button>
+   <div class="row axis"><span>0 秒</span><span>点击曲线跳转</span><span id="end"></span></div>
+  </section>
+  <section id="story">
+    <div class="row"><span id="stamp"></span><button id="anno" aria-pressed="true">战术标注 ✓</button></div>
+    <h2 id="chapter"></h2><p id="desc"></p>
+  </section>
+  <section class="highlights">
+    <div class="row"><h2>关键帧</h2><button id="events">全部记录 ↗</button></div>
+    <div id="marks"></div>
+  </section>
+  <button id="other">观看换边局 →</button>
+ </aside>
+ <div class="controls">
+  <button id="play">▶ 播放</button>
+  <button id="prev" title="上一帧" aria-label="上一帧">◀︎</button>
+  <button id="next" title="下一帧" aria-label="下一帧">▶︎</button>
+  <div class="track"><div id="dots"></div><input id="seek" type="range" min="0" max="1" value="0" aria-label="回放帧"></div>
+  <output id="frame"></output>
+  <select id="speed" aria-label="播放速度"><option value=".05">0.05×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+ </div>
+</div>
+<footer><span>离线回放　·　每秒 60 帧　·　标注只用于复盘</span><span>空格播放或暂停　← → 逐帧　Shift + 方向键跳一秒</span></footer>
+</main>
+<dialog id="log"><div class="row"><h2 id="logTitle">本局记录</h2><button id="close">关闭 ×</button></div><div id="items"></div></dialog>
+<script>/* js */</script>
+</body>
+</html>

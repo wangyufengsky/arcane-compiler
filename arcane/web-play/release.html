@@ -1,0 +1,2238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>奥术编译器 · 晴空庭院</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;min-height:100%;background:#edf6e5}
+body #arcane-sun{min-height:100svh;border-radius:0}
+@media(min-width:1080px){
+ body #arcane-sun .sun-wrap{max-width:clamp(965px,calc((100svh - 345px) / .45),1270px)}
+}
+@media(min-width:866px) and (max-height:760px){
+ body #arcane-sun .sun-wrap{padding:8px 0;max-width:clamp(825px,calc((100svh - 280px) / .45),1050px)}
+ body #arcane-sun .sun-head{margin-bottom:8px}
+ body #arcane-sun .sun-spells{margin:12px 0 9px}
+ body #arcane-sun .sun-settings{padding:10px 15px}
+}
+</style>
+</head>
+<body>
+<style>
+#arcane-sun {
+ --ink:#173f40;--jade:#117866;--line:#c0d7c7;--paper:#fffef5;--soft:#53746d;
+ --gold:#da862f;--mono:"SFMono-Regular",Menlo,"Lucida Console",monospace;
+ font: 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ color-scheme:light;color:var(--ink);container:arcane / inline-size;
+ background:radial-gradient(#77b29e24 .8px,transparent 1px) 0 0 / 16px 16px,
+ linear-gradient(155deg,#daf2dc,#ebf6e8 34%,#fbf7e1 70%,#e2f5e7);
+ border-radius:12px;width:100%;text-align:left;font-variant-numeric:tabular-nums;
+}
+#arcane-sun *{box-sizing:border-box}
+#arcane-sun [hidden]{display:none!important}
+#arcane-sun :where(button,a,input){font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#arcane-sun button,#arcane-sun a{background:transparent;border:0;padding:0;text-decoration:none;line-height:1.25;transition:background .15s,color .15s,transform .15s}
+#arcane-sun button:focus-visible,#arcane-sun a:focus-visible,#arcane-sun input:focus-visible{outline:3px solid #c9811b;outline-offset:3px}
+#arcane-sun button:active{transform:translateY(1px)}
+#arcane-sun canvas{image-rendering:pixelated;display:block}
+#arcane-sun .sun-wrap{margin:auto;width:min(95%,1180px);padding:16px 0 24px}
+#arcane-sun .sun-head,#arcane-sun .sun-brand,#arcane-sun .sun-tools,#arcane-sun .sun-film,#arcane-sun .sun-location,#arcane-sun .sun-cta{display:flex;align-items:center}
+#arcane-sun .sun-head{margin-bottom:14px;gap:22px}
+#arcane-sun .sun-brand{gap:11px}
+#arcane-sun .sun-brand canvas{width:48px;height:48px}
+#arcane-sun .sun-brand strong{font-size:24px;display:block;letter-spacing:.08em;line-height:1.28;font-weight:850}
+#arcane-sun .sun-brand small{display:block;font:700 10px/1.5 var(--mono);letter-spacing:.163em;color:var(--jade)}
+#arcane-sun .sun-location{border-left:1px solid #a4c9b1;padding-left:20px;gap:7px;font-weight:600;letter-spacing:.08em;color:#39665a}
+#arcane-sun .sun-location span{font-size:22px;color:#d5811f;line-height:1}
+#arcane-sun .sun-tools{gap:10px;margin-left:auto}
+#arcane-sun .sun-tools :is(button,a),#arcane-sun .sun-reset,#arcane-sun .sun-guide button{padding:9px 13px;border-radius:9px;border:1px solid #b1cbb6;background:#ffffffa8;box-shadow:0 2px 0 #365d4620;font-size:13px;font-weight:600}
+#arcane-sun .sun-tools button:hover,#arcane-sun .sun-tools a:hover,#arcane-sun .sun-reset:hover,#arcane-sun .sun-speed:hover,#arcane-sun .sun-guide button:hover{background:#fffcdb;color:#85551d}
+#arcane-sun .sun-tools [aria-pressed=true],#arcane-sun .sun-tools [aria-expanded=true]{background:#d3f1de;color:var(--jade)}
+#arcane-sun .sun-player{background:var(--paper);border:2px solid #38695e;box-shadow:0 4px 0 #a4c3aa,0 12px 26px #49745c16;overflow:hidden;border-radius:17px}
+#arcane-sun .sun-viewport{position:relative;background:#85d9cb;overflow:hidden}
+#arcane-sun .sun-game{width:100%;height:auto;display:block}
+#arcane-sun .sun-tag{position:absolute;transform:translateX(-50%);bottom:59.5%;padding:2px 7px 4px;display:flex;align-items:center;gap:6px;font-weight:750;font-size:clamp(11px,1.25cqw,14px);white-space:nowrap;background:#fffef0ed;border:1.5px solid #315d54;border-radius:5px;box-shadow:0 2px 0 #59422536;overflow:hidden;line-height:1.25;pointer-events:none}
+#arcane-sun .sun-left{left:18.333%;color:#194d88}
+#arcane-sun .sun-right{color:#a23922}
+#arcane-sun .sun-tag b{font:600 .9em var(--mono);color:var(--ink)}
+#arcane-sun .sun-tag i{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#43b76b}
+#arcane-sun .sun-film{min-height:57px;gap:16px;padding:7px 16px;border-top:2px solid #477363}
+#arcane-sun .sun-cta{gap:9px;justify-content:center;color:#fffdeb;background:var(--jade);font-weight:650;padding:9px 16px;border-radius:8px;box-shadow:0 2px 0 #164537}
+#arcane-sun .sun-cta:hover{background:#055f55}
+#arcane-sun .sun-shape{height:12px;width:11px;border-left:10px solid;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#arcane-sun .sun-on .sun-shape{border:0;border-right:4px solid;border-left:4px solid}
+#arcane-sun .sun-replay{font:24px/1 sans-serif;color:var(--soft);min-width:27px}
+#arcane-sun .sun-replay:hover{color:var(--jade);transform:rotate(-20deg)}
+#arcane-sun .sun-time{font:600 13px var(--mono);min-width:111px;text-align:center}
+#arcane-sun .sun-speed{font:600 13px var(--mono);width:52px;padding:7px 0;border:1px solid #bfd6c5;border-radius:7px;color:var(--jade)}
+#arcane-sun .sun-progress{flex:1;position:relative;min-width:40px}
+#arcane-sun input[type=range]{display:block;appearance:none;-webkit-appearance:none;height:28px;width:100%;margin:0;padding:0;background:transparent;--track:linear-gradient(90deg,var(--jade) var(--pct),#dae7da var(--pct))}
+#arcane-sun input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--track);border-radius:5px}
+#arcane-sun input[type=range]::-moz-range-track{height:6px;background:var(--track);border-radius:5px}
+#arcane-sun input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border:3px solid var(--jade);border-radius:50%;background:var(--paper);margin-top:-4.5px;box-shadow:0 2px 2px #13443524}
+#arcane-sun input[type=range]::-moz-range-thumb{width:10px;height:10px;border:3px solid var(--jade);border-radius:50%;background:var(--paper)}
+#arcane-sun .sun-ticks{position:absolute;inset:auto 8px 0;height:6px;pointer-events:none}
+#arcane-sun .sun-ticks i{position:absolute;width:3px;height:4px;border-radius:1px;background:#ed8835}
+#arcane-sun .sun-spells{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:18px 0 12px}
+#arcane-sun .sun-spells button{display:flex;align-items:center;justify-content:center;gap:6px;background:#fffff5e0;border-radius:10px;border:1px solid #b6cbb2;box-shadow:0 3px 0 #a6bfa48c;min-height:55px;white-space:nowrap;font-size:clamp(12px,1.32cqw,15px);font-weight:650;transition:transform .15s}
+#arcane-sun .sun-spells button:hover{background:#fffbe3;transform:translateY(-2px)}
+#arcane-sun .sun-spells [aria-pressed=true]{color:#fffdeb;background:#126e60;border-color:#15594c;box-shadow:inset 0 0 0 2px #409783,0 3px 0 #134f45}
+#arcane-sun .sun-spells [aria-pressed=true]:hover{background:#176858}
+#arcane-sun .sun-spells canvas{width:clamp(26px,3.55cqw,40px);height:auto}
+#arcane-sun .sun-settings{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.05fr auto;align-items:center;gap:clamp(14px,2.8cqw,34px);background:#fffff5e8;border:1px solid #bad2bc;box-shadow:0 3px 0 #abc6ad5e;padding:16px 20px;border-radius:13px}
+#arcane-sun .sun-caption strong{font-size:18px;line-height:1.5;margin-right:10px}
+#arcane-sun .sun-caption [data-el=count]{font-size:12px;color:#a34a15;font-weight:650}
+#arcane-sun .sun-sub{font-size:12px;color:var(--soft);margin-top:3px}
+#arcane-sun .sun-adjust>span,#arcane-sun .sun-gauge>div:first-child,#arcane-sun .sun-guide>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+#arcane-sun .sun-adjust,#arcane-sun .sun-gauge{font-size:13px;font-weight:550;min-width:0}
+#arcane-sun .sun-settings b,#arcane-sun .sun-gauge strong{font:650 14px var(--mono);color:var(--jade)}
+#arcane-sun .sun-meter{height:7px;margin:7px 0 4px;border-radius:3px;overflow:hidden;background:#e5eadc}
+#arcane-sun .sun-meter i{display:block;height:100%;background:#f29a3a}
+#arcane-sun .sun-reset{background:transparent;box-shadow:none;padding:7px 9px;color:var(--soft)}
+#arcane-sun .sun-guide{margin-top:15px;padding:18px 22px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+#arcane-sun .sun-guide strong{font-size:18px}
+#arcane-sun .sun-guide p{margin:10px 0}
+#arcane-sun .sun-guide code{font:13px/1.6 var(--mono);color:#906027;white-space:pre-wrap;overflow-wrap:anywhere}
+#arcane-sun .sun-log{display:flex;flex-wrap:wrap;gap:7px}
+#arcane-sun .sun-log button{color:#a04422;font:12px var(--mono);padding:7px}
+#arcane-sun .sun-log [data-kind=ice]{color:#056584}
+#arcane-sun .sun-sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@container arcane (max-width:1050px){
+ #arcane-sun .sun-settings{gap:14px;padding:14px}
+ #arcane-sun .sun-spells button{gap:3px}
+ #arcane-sun .sun-tag{bottom:59%}
+ #arcane-sun .sun-settings{grid-template-columns:1.33fr 1fr 1fr 1.1fr auto}
+}
+@container arcane (max-width:865px){
+ #arcane-sun .sun-spells{grid-template-columns:repeat(4,1fr);gap:8px}
+ #arcane-sun .sun-spells button{min-height:43px;font-size:14px;gap:7px}
+ #arcane-sun .sun-settings{grid-template-columns:1fr 1fr auto;gap:10px 18px}
+ #arcane-sun .sun-caption{grid-column:1/2}
+ #arcane-sun .sun-gauge{grid-row:1;grid-column:2/4}
+ #arcane-sun .sun-head{gap:14px}
+ #arcane-sun .sun-location{padding-left:12px}
+ #arcane-sun .sun-film{gap:9px;padding:6px 10px}
+ #arcane-sun .sun-tag{padding:1px 5px 3px;bottom:58.8%}
+}
+@container arcane (max-width:640px){
+ #arcane-sun .sun-location{display:none}
+ #arcane-sun .sun-head{gap:6px;margin-bottom:10px}
+ #arcane-sun .sun-brand{gap:5px}
+ #arcane-sun .sun-brand canvas{width:36px;height:36px}
+ #arcane-sun .sun-brand strong{font-size:18px}
+ #arcane-sun .sun-brand small{font-size:8px}
+ #arcane-sun .sun-tools{gap:5px}
+ #arcane-sun .sun-tools button,#arcane-sun .sun-tools a{padding:7px 8px;font-size:12px}
+ #arcane-sun [data-el=soundtxt]{display:none}
+ #arcane-sun .sun-tools [data-el=sound]{font-size:17px;padding:5px 9px}
+ #arcane-sun .sun-player{border-radius:12px}
+ #arcane-sun .sun-spells button{flex-direction:column;gap:3px;min-height:66px;font-size:13px}
+ #arcane-sun .sun-spells canvas{width:30px}
+ #arcane-sun .sun-settings{gap:11px;padding:12px}
+ #arcane-sun .sun-settings b,#arcane-sun .sun-gauge strong,#arcane-sun .sun-adjust{font-size:12px}
+ #arcane-sun .sun-film{display:grid;grid-template-columns:auto auto 1fr auto;gap:1px 10px;padding:5px 10px 9px}
+ #arcane-sun .sun-progress{grid-row:1;grid-column:1/-1}
+ #arcane-sun .sun-time{font-size:12px;min-width:0}
+ #arcane-sun .sun-cta{padding:8px 11px}
+ #arcane-sun .sun-game{width:119%;max-width:none;margin-left:-9.5%}
+ #arcane-sun .sun-tag{bottom:58.5%;padding:1px 3px 2px;line-height:1.1;gap:3px}
+ #arcane-sun .sun-tag i{height:2px}
+ #arcane-sun .sun-left{left:12.316%}
+ #arcane-sun .sun-caption strong{font-size:15px}
+ #arcane-sun .sun-sub{font-size:11px}
+ #arcane-sun .sun-caption [data-el=count]{font-size:11px;margin:0}
+}
+@container arcane (max-width:435px){
+ #arcane-sun .sun-brand canvas{width:29px;height:29px}
+ #arcane-sun .sun-brand strong{font-size:16px}
+ #arcane-sun .sun-brand small{font-size:7px}
+ #arcane-sun .sun-head{flex-wrap:wrap}
+ #arcane-sun .sun-tools a{padding:7px 5px}
+ #arcane-sun .sun-tools{gap:4px}
+ #arcane-sun .sun-settings{grid-template-columns:1fr 1fr;gap:9px 16px}
+ #arcane-sun .sun-gauge{grid-row:1;grid-column:2/3}
+ #arcane-sun .sun-reset{grid-column:1/-1}
+ #arcane-sun .sun-caption [data-el=count]{display:block}
+ #arcane-sun .sun-tag b{display:none}
+ #arcane-sun .sun-tag{bottom:59%}
+}
+@media (prefers-reduced-motion:reduce){
+ #arcane-sun :is(button,a),#arcane-sun .sun-spells button{transition:none}
+}
+
+</style>
+<div id="arcane-sun" lang="zh-CN">
+  <div class="sun-wrap">
+    <div class="sun-head">
+      <div class="sun-brand">
+        <canvas width="32" height="32" data-el="book" aria-hidden="true"></canvas>
+        <div><strong>奥术编译器</strong><small>ARCANE COMPILER</small></div>
+      </div>
+      <div class="sun-location"><span aria-hidden="true">☀</span> 晴空庭院</div>
+      <div class="sun-tools">
+        <button data-el="sound" aria-pressed="false" aria-label="开启音效"><span aria-hidden="true">♫</span> <span data-el="soundtxt">音效关</span></button>
+        <button data-el="manual" aria-expanded="false">招式手册</button>
+        <a data-el="old" href="../../index.html">1v1 对战 ↗</a>
+      </div>
+    </div>
+    <div class="sun-player">
+      <div class="sun-viewport">
+        <canvas data-el="canvas" class="sun-game" width="480" height="216" role="img" aria-label="晴空庭院中两名像素法师演示冰火地形"></canvas>
+        <div class="sun-tag sun-left"><span>星弦</span><b>100</b><i></i></div>
+        <div class="sun-tag sun-right" data-el="rival"><span>烬羽</span><b data-el="hp">100</b><i data-el="life"></i></div>
+      </div>
+      <div class="sun-film">
+        <button data-el="play" class="sun-cta"><span class="sun-shape" aria-hidden="true"></span><span data-el="playtxt">播放</span></button>
+        <button data-el="replay" aria-label="从头播放" class="sun-replay">↺</button>
+        <div class="sun-progress">
+          <div class="sun-ticks" data-el="ticks" aria-hidden="true"></div>
+          <input data-el="time" type="range" min="0" max="420" step="1" value="264" aria-label="回放时间">
+        </div>
+        <span class="sun-time" data-el="clock"></span>
+        <button data-el="speed" class="sun-speed" aria-label="切换播放速度">1×</button>
+      </div>
+    </div>
+    <div class="sun-spells" role="group" aria-label="选择招式" data-el="spells"></div>
+    <div class="sun-settings">
+      <div class="sun-caption">
+        <div><strong data-el="title"></strong><span data-el="count"></span></div>
+        <div class="sun-sub" data-el="desc" aria-live="polite"></div>
+      </div>
+      <label class="sun-adjust"><span><span data-el="alabel">每次释放</span><b data-el="anum"></b></span>
+        <input data-el="amount" type="range" min="1" max="50" step="1" value="5" aria-label="每次释放能量">
+      </label>
+      <label class="sun-adjust"><span><span data-el="glabel">释放间隔</span><b data-el="gnum"></b></span>
+        <input data-el="gap" type="range" min="3" max="72" step="3" value="21" aria-label="释放间隔">
+      </label>
+      <div class="sun-gauge">
+        <div><span>球内能量</span><strong data-el="energy"></strong></div>
+        <div class="sun-meter" data-el="meter" role="meter" aria-label="球内能量" aria-valuemin="0"><i data-el="fill"></i></div>
+        <div class="sun-sub" data-el="ledger"></div>
+      </div>
+      <button data-el="reset" class="sun-reset" aria-label="恢复本招式的默认参数">还原</button>
+    </div>
+    <section data-el="guide" hidden class="sun-guide" aria-label="招式手册">
+      <div><strong>招式手册</strong><button data-el="close">收起 ↑</button></div>
+      <p data-el="info"></p>
+      <code data-el="formula"></code>
+      <p>每颗球从所在位置释放能量。球变小、变轻，速度保持不变。地火持续 4 秒，离开火区就不再扣血。冰面让转向和刹车变难。冰火只在重叠处抵消。</p>
+      <p data-el="stats"></p>
+      <div class="sun-log" data-el="log" aria-label="点击释放记录定位时间"></div>
+    </section>
+    <div class="sun-sr" data-el="status" role="status"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const modules=Object.create(null);
+function require(path){return modules[path.split("/").pop()]}
+// Pure local referee. Classic scripts work on file:// as well as in Node.
+globalThis.ArcaneWorld = (() => {
+  'use strict';
+  const HZ = 60, DT = 1 / HZ, W = 24, H = 10, SPEED = 3.6;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const within = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const unit = (x, y) => {
+    const d = Math.hypot(x, y);
+    return d > 1e-9 && Number.isFinite(d) ? { x: x / d, y: y / d } : { x: 0, y: 0 };
+  };
+  const limits = Object.freeze({
+    pull: [1, 56], push: [1, 56], friction: [0.08, 6], inertia: [0.2, 8]
+  });
+  Object.values(limits).forEach(Object.freeze);
+  function quote(a) {
+    if (!a || typeof a !== 'object') return Infinity;
+    if (a.type === 'orb' && Number.isInteger(a.energy) && within(a.energy, 2, 32) &&
+        Number.isFinite(a.angle)) return 1 + Math.ceil(a.energy * 0.55);
+    if (a.type === 'boost' && within(a.factor, 1.1, 2.5) && within(a.ticks, 1, 180) &&
+        Number.isInteger(a.ticks)) return Math.ceil(10 * (a.factor - 1) * a.ticks * DT);
+    if (a.type !== 'field' || typeof a.kind !== 'string' || !Object.hasOwn(limits, a.kind) ||
+        !within(a.x, 0, W) || !within(a.y, 0, H) || !within(a.r, 0.02, 6) ||
+        !Number.isInteger(a.ticks) || !within(a.ticks, 1, 360) ||
+        !within(a.power, ...limits[a.kind])) return Infinity;
+    const weight = a.kind === 'pull' || a.kind === 'push'
+      ? a.power / 32 : Math.abs(Math.log2(a.power)) / 2;
+    return 1 + Math.ceil(0.36 * a.r ** 2 * a.ticks * DT * weight);
+  }
+
+  // Whole-unit inputs only. Round each credit down, and never consume the last HP.
+  function exchange(p, from, amount) {
+    if (!['hp', 'mp'].includes(from) || !Number.isSafeInteger(amount) || amount <= 0 ||
+        amount > p[from] - (from === 'hp' ? 1 : 0)) return 0;
+    const to = from === 'hp' ? 'mp' : 'hp';
+    const room = (to === 'hp' ? p.maxHP : p.maxMP) - p[to];
+    const credit = Math.min(Math.floor(room), Math.floor(amount / 2));
+    if (credit <= 0) return 0;
+    p[from] -= amount;
+    p[to] += credit;
+    return credit;
+  }
+
+  // Fraction of a segment spent in a circle. Also used in the relative frame
+  // of two moving circles so a contact need not include either endpoint.
+  function interval(x, y, dx, dy, r) {
+    const a = dx * dx + dy * dy, b = x * dx + y * dy, c = x * x + y * y - r * r;
+    if (a < 1e-16) return c <= 0 ? [0, 1] : null;
+    const disc = b * b - a * c;
+    if (disc < 0) return null;
+    const root = Math.sqrt(disc);
+    const enter = Math.max(0, (-b - root) / a), exit = Math.min(1, (-b + root) / a);
+    return enter <= exit ? [enter, exit] : null;
+  }
+
+  function motion(body, fields, move, speed = SPEED) {
+    const { x, y, vx, vy } = body;
+    let ax = 0, ay = 0, drag = 1, inertia = 1;
+    for (const f of fields) {
+      const dx = f.x - x, dy = f.y - y;
+      const span = interval(-dx, -dy, vx * DT, vy * DT, f.r);
+      if (!span) continue;
+      const share = span[1] - span[0];
+      if (f.kind === 'friction') drag *= f.power ** share;
+      if (f.kind === 'inertia') inertia *= f.power ** share;
+      if (f.kind === 'pull' || f.kind === 'push') {
+        const scale = (f.kind === 'pull' ? 1 : -1) * f.power * share /
+          Math.max(0.25, Math.hypot(dx, dy));
+        ax += dx * scale;
+        ay += dy * scale;
+      }
+    }
+    drag = clamp(drag, 0.05, 8);
+    inertia = clamp(inertia, 0.15, 10);
+    const moving = move && (move.x || move.y);
+    // Free movement steers toward a target velocity. Releasing control
+    // brakes the actor. Orbs coast, except in patches of elevated friction.
+    const response = moving ? 7 / inertia : move ? 5 * drag : 1.7 * Math.max(0, drag - 1);
+    const steer = 1 - Math.exp(-response * DT);
+    const dir = moving ? unit(move.x, move.y) : { x: 0, y: 0 };
+    let ux = vx + (dir.x * speed - vx) * steer + clamp(ax, -90, 90) * DT / inertia;
+    let uy = vy + (dir.y * speed - vy) * steer + clamp(ay, -90, 90) * DT / inertia;
+    const scale = Math.max(1, Math.hypot(ux, uy) / (move ? 12 : 26));
+    ux /= scale;
+    uy /= scale;
+    return { x: x + ux * DT, y: y + uy * DT, vx: ux, vy: uy };
+  }
+
+  function bound(p) {
+    if (p.x < p.r || p.x > W - p.r) p.vx = 0;
+    if (p.y < p.r || p.y > H - p.r) p.vy = 0;
+    p.x = clamp(p.x, p.r, W - p.r);
+    p.y = clamp(p.y, p.r, H - p.r);
+  }
+  function separate(a, b) {
+    const d = distance(a, b), overlap = a.r + b.r - d;
+    if (overlap <= 0) return;
+    const n = d ? unit(b.x - a.x, b.y - a.y) : { x: 1, y: 0 };
+    const approach = Math.max(0, (a.vx - b.vx) * n.x + (a.vy - b.vy) * n.y);
+    for (const [p, sign] of [[a, -1], [b, 1]]) {
+      p.x += n.x * overlap * sign / 2;
+      p.y += n.y * overlap * sign / 2;
+      p.vx += n.x * approach * sign / 2;
+      p.vy += n.y * approach * sign / 2;
+      bound(p);
+    }
+    // Restore the other half of the separation if a wall blocked one side.
+    const gap = Math.max(0, a.r + b.r - distance(a, b));
+    if (gap > 1e-9) {
+      a.x -= n.x * gap; a.y -= n.y * gap;
+      bound(a);
+      const rest = Math.max(0, a.r + b.r - distance(a, b));
+      b.x += n.x * rest; b.y += n.y * rest;
+      bound(b);
+    }
+  }
+  function create(builds) {
+    const players = builds.map(({ maxHP, maxMP }, id) => ({
+      id, maxHP, maxMP, hp: maxHP, mp: maxMP, r: 0.46,
+      x: id ? 19 : 5, y: id ? 4.3 : 5.7, vx: 0, vy: 0,
+      boost: 1, boostEnd: 0, damage: 0, hits: 0, spent: 0, casts: 0
+    }));
+    return { tick: 0, nextId: 2, players, fields: [], orbs: [], events: [] };
+  }
+  const record = (w, type, owner, data) => w.events.push({ tick: w.tick, type, owner, ...data });
+  function act(w, p, a) {
+    const owner = p.id, label = typeof a?.label === 'string' ? a.label.slice(0, 24) : '';
+    if (a?.type === 'exchange') {
+      const credit = exchange(p, a.from, a.amount);
+      if (credit) record(w, 'exchange', owner, { from: a.from, debit: a.amount, credit });
+      return;
+    }
+    if (a?.type === 'split') {
+      const i = w.orbs.findIndex(o => o.id === a.id && o.owner === owner);
+      if (i < 0 || w.orbs[i].energy < 5 || !within(a.angle, 0.01, 1.5)) return;
+      const [orb] = w.orbs.splice(i, 1);
+      for (const sign of [-1, 1]) {
+        const angle = Math.atan2(orb.vy, orb.vx) + a.angle * sign;
+        const speed = Math.hypot(orb.vx, orb.vy);
+        const energy = Math.floor((orb.energy - 1) / 2);
+        w.orbs.push({ ...orb, id: w.nextId++, merge: false, energy,
+          vx: speed * Math.cos(angle), vy: speed * Math.sin(angle) });
+      }
+      record(w, 'split', owner, { x: orb.x, y: orb.y, label, loss: 1 + (orb.energy % 2 === 0 ? 1 : 0) });
+      return;
+    }
+    const cost = quote(a);
+    if (p.mp < cost || (a.type === 'boost' && p.boostEnd > w.tick)) return;
+    p.mp -= cost;
+    p.spent += cost;
+    p.casts++;
+    const base = { owner, label, id: w.nextId++, start: w.tick };
+    if (a.type === 'field') {
+      w.fields.push({ ...base, x: a.x, y: a.y, kind: a.kind, r: a.r,
+        power: a.power, end: w.tick + a.ticks, cost });
+    } else if (a.type === 'orb') {
+      w.orbs.push({ ...base, x: p.x, y: p.y, r: 0.17, energy: a.energy, merge: a.merge === true,
+        vx: 11 * Math.cos(a.angle), vy: 11 * Math.sin(a.angle), end: w.tick + HZ * 4 });
+    } else {
+      p.boost = a.factor;
+      p.boostEnd = w.tick + a.ticks;
+    }
+    record(w, a.type, owner, { cost, label, x: p.x, y: p.y, id: base.id });
+  }
+
+  function contacts(w, before) {
+    const queue = [];
+    // Trace the resolved segment, including both boundaries of a narrow field.
+    // A consumed orb must not register later crossings in the same step.
+    for (const body of [...w.players, ...w.orbs]) {
+      const a = before.get(body.id);
+      for (const f of w.fields) {
+        const times = interval(a.x-f.x, a.y-f.y, body.x-a.x, body.y-a.y, f.r);
+        if (!times || times[0] === times[1]) continue;
+        if (times[0] > 0) queue.push({ orb: body, other: f, type: 'enter', t: times[0] });
+        if (times[1] < 1) queue.push({ orb: body, other: f, type: 'exit', t: times[1] });
+      }
+    }
+    function test(orb, other, type) {
+      const a = before.get(orb.id), b = before.get(other.id);
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const overlap = interval(dx, dy, orb.x - other.x - dx, orb.y - other.y - dy, orb.r + other.r);
+      if (overlap) queue.push({ orb, other, type, t: overlap[0] });
+    }
+    w.orbs.forEach((o, i) => {
+      test(o, w.players[1 - o.owner], 'hit');
+      for (let j = 0; j < i; j++) {
+        const b = w.orbs[j];
+        if (o.owner !== b.owner) test(o, b, 'cancel');
+        else if (o.merge && b.merge) test(o, b, 'merge');
+      }
+      if (o.x < 0 || o.x > W || o.y < 0 || o.y > H) {
+        const a = before.get(o.id);
+        const tx = (clamp(o.x, 0, W) - a.x) / (o.x - a.x || 1);
+        const ty = (clamp(o.y, 0, H) - a.y) / (o.y - a.y || 1);
+        queue.push({ orb: o, type: 'wall', t: Math.min(o.x === a.x ? 1 : tx, o.y === a.y ? 1 : ty) });
+      }
+    });
+    queue.sort((a, b) => a.t - b.t);
+    for (const { orb, other, type, t } of queue) {
+      if (orb.energy === 0 || other?.energy === 0) continue;
+      if (type === 'enter' || type === 'exit') {
+        record(w, type, other.owner, { body: orb.id, field: other.id, t });
+        continue;
+      }
+      const start = before.get(orb.id);
+      const pos = { x: start.x + t * (orb.x - start.x), y: start.y + t * (orb.y - start.y) };
+      const { owner, label } = orb;
+      if (type === 'hit') {
+        const damage = Math.min(orb.energy, other.hp);
+        other.hp -= damage;
+        w.players[owner].hits++;
+        w.players[owner].damage += damage;
+        record(w, type, owner, { ...pos, damage, label });
+        orb.energy = 0;
+      } else if (type === 'cancel') {
+        const loss = Math.min(orb.energy, other.energy);
+        orb.energy -= loss; other.energy -= loss;
+        record(w, type, owner, { ...pos, loss: 2 * loss });
+      } else if (type === 'merge') {
+        other.energy += orb.energy - 1;
+        other.end = Math.min(other.end, orb.end);
+        orb.energy = 0;
+        record(w, type, owner, { ...pos, loss: 1 });
+      } else {
+        record(w, type, owner, { ...pos, loss: orb.energy });
+        orb.energy = 0;
+      }
+    }
+  }
+
+  function step(w, intents) {
+    w.players.forEach((p, i) => {
+      for (const a of intents[i]?.actions || []) act(w, p, a);
+    });
+    const before = new Map();
+    for (const b of [...w.players, ...w.orbs]) {
+      before.set(b.id, { x: b.x, y: b.y });
+      const actor = b.id < 2, v = intents[b.id]?.move;
+      const move = v && Number.isFinite(v.x) && Number.isFinite(v.y) ? v : { x: 0, y: 0 };
+      Object.assign(b, motion(b, w.fields, actor ? move : null, actor ? SPEED * b.boost : undefined));
+      if (actor) bound(b);
+    }
+    separate(...w.players);
+    contacts(w, before);
+    w.tick++;
+    w.fields = w.fields.filter(f => w.tick < f.end);
+    w.orbs = w.orbs.filter(o => {
+      if (o.energy && w.tick >= o.end) record(w, 'expire', o.owner, { x: o.x, y: o.y, loss: o.energy });
+      return o.energy && w.tick < o.end;
+    });
+    for (const p of w.players) {
+      if (p.boostEnd <= w.tick) p.boost = 1;
+      if (w.tick % 12 === 0) p.mp = Math.min(p.maxMP, p.mp + 1);
+    }
+    return w;
+  }
+  return Object.freeze({ HZ, DT, W, H, SPEED, limits, quote, exchange, distance, unit, clamp,
+    interval, motion, bound, create, step });
+})();
+
+// Original pixel characters and shared drawing helpers. Everything is generated locally.
+globalThis.ArcaneArt = (() => {
+  'use strict';
+  const TAU = Math.PI * 2, X = 72, Y = 58, S = 50, W = 1200, H = 500;
+  const palette = ['#63e5ff', '#ffac62'];
+  function rect(c, x, y, w, h, color) {
+    c.fillStyle = color;
+    c.fillRect(x, y, w, h);
+  }
+  function line(c, points, color, width = 1, close = false) {
+    c.beginPath();
+    for (const [x, y] of points) c.lineTo(x, y);
+    if (close) c.closePath();
+    c.lineWidth = width; c.strokeStyle = color; c.stroke();
+  }
+  function poly(c, points, color) {
+    c.beginPath();
+    for (const [x, y] of points) c.lineTo(x, y);
+    c.closePath(); c.fillStyle = color; c.fill();
+  }
+  function circle(c, x, y, r, color, width = 0, a = 0, b = TAU) {
+    c.beginPath(); c.arc(x, y, r, a, b);
+    if (width) { c.lineWidth = width; c.strokeStyle = color; c.stroke(); }
+    else { c.fillStyle = color; c.fill(); }
+  }
+  function glow(c, x, y, size, color, alpha = 1) {
+    const g = c.createRadialGradient(x, y, 0, x, y, size);
+    g.addColorStop(0, color); g.addColorStop(1, color.slice(0,7) + '00');
+    c.save(); c.globalAlpha *= alpha;
+    rect(c, x-size, y-size, 2*size, 2*size, g);
+    c.restore();
+  }
+  function star(c, x, y, size, color, inner = 0.28) {
+    poly(c, Array.from({length:8}, (_, i) => {
+      const a = i * TAU / 8, r = i%2 ? size*inner : size;
+      return [x + r*Math.cos(a), y + r*Math.sin(a)];
+    }), color);
+  }
+  function rune(c, kind, color) {
+    const symbols = [
+      [[-3,4],[0,-5],[3,4],[0,1],[-3,4]],
+      [[-3,-3],[0,0],[3,-3],[0,0],[0,5]],
+      [[0,5],[0,-5],[-3,-2],[3,2],[0,5]],
+      [[-3,0],[0,-5],[3,0],[0,5],[-3,0],[3,0]],
+      [[-3,-4],[3,4],[3,-4],[-3,4]],
+      [[0,-5],[3,-1],[-3,1],[0,5],[0,-5]],
+      [[-3,4],[3,-4],[3,0],[-3,0],[-3,-4]],
+      [[0,-5],[0,5],[-3,2],[3,2]]
+    ];
+    line(c,symbols[kind%8],color,1.35);
+  }
+  // Shared tournament silhouette. The two palettes and removable crests
+  // are cosmetic only. The origin is the physics center, in sprite pixels.
+  const hood = [
+    '      ####              ',
+    '     #bbbb####          ',
+    '     #bdddeeed###       ',
+    '     #bdeeefeeeed#      ',
+    '    #bdeffeehfeeedd#    ',
+    '   #bdeefeeghgeeeedd#   ',
+    '   #beeffeehghddeeef#   ',
+    '  #bdeefedgbbbbgdeef#   ',
+    '  #bdeedggbaaaabggdef#  ',
+    '  #bdeegha......ahgef#  ',
+    '  #bddgb...ii....ii.g#  ',
+    '  #bcdbg...iw....iw.g#  ',
+    '   #bccg...ii....ii.g#  ',
+    '    #bcdbg........ag#   ',
+    '     ##bddggggggggd#    ',
+    '      #deeffffffed#     ',
+    '     #bbddegheeddc#     ',
+    '    #bdccbgwgbccdcb#    ',
+    '    #ebbdbghgbddbeb#    ',
+    '   #gc##dbdgbdbb#gg#    ',
+    '   ###bdbbdgbdbbc##     ',
+    '     #bdcbgbbgdbbc#     ',
+    '    #begggb##bgggec#    ',
+    '    ######    ######    '
+  ];
+  const shades = [
+    { b:'#182857',c:'#26418b',d:'#3169ca',e:'#46ace9',f:'#9befff',i:'#51efff' },
+    { b:'#562039',c:'#8d3540',d:'#cc4930',e:'#f47638',f:'#ffbf73',i:'#ffb247' }
+  ];
+  function sprite(c, id, tick, moving, portrait=false) {
+    const colors = { '#':'#080e20','.':'#0d1226',a:'#151c37',g:'#dea856',h:'#ffdf85',w:'#ffffef', ...shades[id] };
+    c.save();
+    c.scale(id?-1:1,1);
+    c.translate(-12,-15);
+    const cycle=tick*.33;
+    if (!portrait) {
+      const stride=moving?Math.sin(cycle):0;
+      for(const [x,s] of [[7,stride],[14,-stride]]){
+        const step=x+1.4*s;
+        rect(c,step,23,4,3+s,colors['#']);rect(c,step+1,23,2,2+s,colors.c);
+        rect(c,step+1,24+s,3,1,colors.g);
+      }
+    }
+    const tail = Math.round(Math.sin(tick/9)*1.6);
+    for(let i=0;i<12;i++){
+      const y=14+Math.round(1.6*Math.sin(i*.54-tick*.16)+i*0.25)+tail;
+      rect(c,8-i,y,1,4,colors.b);rect(c,8-i,y,1,2,colors.e);
+      if(i===10)rect(c,8-i,y,1,3,colors.h);
+    }
+    hood.forEach((row,j)=>{
+      for(let i=0;i<row.length;i++) if(row[i]!==' ') rect(c,i,j,1,1,colors[row[i]]);
+    });
+    if(id){
+      for(let k=0;k<4;k++){
+        rect(c,4+k,6+k,2,2,colors.g);
+        rect(c,2+k,3+k,2,4,colors.h);
+        rect(c,2+k,3+k,1,2,colors.w);
+      }
+    } else {
+      rect(c,5,1,1,5,colors.g);rect(c,3,4,4,1,colors.h);
+      rect(c,4,3,2,3,colors.h);rect(c,5,4,1,1,colors.w);
+    }
+    c.restore();
+  }
+  function portrait(canvas,id) {
+    const c=canvas.getContext('2d');
+    c.translate(72,101);c.scale(6,6);sprite(c,id,0,false,true);
+  }
+  return { X,Y,W,H,S,TAU,palette,rect,line,circle,poly,star,glow,rune,portrait,sprite };
+})();
+
+function glyph(canvas,name){
+  const c=canvas.getContext('2d'), ink='#294547';
+  const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)};
+  function diamond(x,y,r,k){for(let i=-r;i<=r;i++)rect(x-r+Math.abs(i),y+i,2*(r-Math.abs(i))+1,1,k)}
+  function spark(x,y,r=2){rect(x-r,y,2*r+1,1,'#d37811');rect(x,y-r,1,2*r+1,'#d37811');diamond(x,y,1,'#ffed87')}
+  function flame(x,y,s=1,cold=false){
+    const pal=cold?[ink,'#1676be','#33bef4','#91eeff','#faffff']:[ink,'#c73624','#fa6429','#ffbc29','#fff599'];
+    c.save();c.translate(x,y);c.scale(s,s);
+    const pattern=['      0    ','     010   ','     0120  ','   001220  ','   012220  ','  012322010',' 0123322210',' 0123323210','01233333210','01233443210','01234443310','01234444310',' 0123443210','  01122210 ','   000000  '];
+    pattern.forEach((row,j)=>[...row].forEach((a,i)=>{if(a!==' ')rect(i-5,j-7,1,1,pal[a])}));
+    c.restore();
+  }
+  if(name==='book'){
+    for(const side of [-1,1])for(let i=0;i<14;i++){
+      let x=side===1?16+i:15-i,y=14-Math.min(3,Math.floor(i/3));
+      rect(x,y,1,15,ink);rect(x,y+2,1,11,'#1c8875');
+      if(i<12){rect(x,y-1,1,12,ink);rect(x,y+1,1,9,'#e2a851');rect(x,y,1,8,'#fff4bd');rect(x,y+1,1,2,'#ffffee')}
+      if(i>2 && i<10)rect(x,y+5,1,1,'#c79954');
+    }
+    diamond(15,8,7,ink);diamond(15,8,6,'#e29523');diamond(15,8,4,'#ffe868');
+    rect(14,4,2,9,'#fffdd8');rect(11,8,9,1,'#fffdd8');spark(5,6);spark(26,5);
+    rect(18,22,3,8,'#b95538');rect(18,22,1,7,'#fe9952');return;
+  }
+  if(name==='stone'){
+    for(let i=0;i<20;i++){
+      const edge=Math.max(0,6-i,i-16);
+      rect(3+edge,6+i,26-edge*2,2,ink);
+      rect(5+edge,6+i,22-edge*2,1,i<5?'#b5c4cd':i<14?'#88929e':'#756675');
+      if(i<14)rect(6+edge,6+i,4,1,'#d9e1d7');
+    }
+    rect(9,6,12,3,'#5b9953');rect(10,5,7,2,'#bcdb5d');
+    rect(13,11,3,5,ink);rect(15,15,5,2,ink);rect(17,17,2,4,ink);return;
+  }
+  if(name==='dash'){
+    for(const x of [4,14])for(let y=-10;y<=10;y++){
+      const u=x+10-Math.abs(y);
+      rect(u,16+y,7,1,ink);if(Math.abs(y)<9)rect(u+1,16+y,4,1,x===4?'#70dbdc':'#ffca54');
+    }
+    rect(1,13,7,2,ink);rect(2,18,6,2,ink);return;
+  }
+  if(name==='ring'){
+    for(let i=0;i<90;i++){
+      const a=i*Math.PI/45;
+      rect(15+Math.cos(a)*12,18+Math.sin(a)*8,2,3,ink);
+      rect(15+Math.cos(a)*12,17+Math.sin(a)*8,2,2,'#ff8318');
+    }
+    flame(16,9,1);flame(5,18,.75);flame(26,18,.75);flame(16,25,.8);
+  }
+  if(name==='chain'){for(let i=0;i<5;i++)flame(5+i*5,23-i*3,.79);spark(6,11);spark(25,22)}
+  if(name==='road'||name==='slide'){
+    const cold=name==='slide';
+    for(let i=0;i<12;i++){
+      const x=2+i*1.4,y=25-i;
+      rect(x,y,11,3,ink);rect(x+1,y,9,2,cold?'#41c7e6':'#f37524');rect(x+1,y,4,1,cold?'#d0ffff':'#ffdb46');
+    }
+    if(cold){
+      for(let i=0;i<3;i++){
+        const x=12+i*6,y=i===1?9:13;
+        diamond(x,y,6,ink);diamond(x,y,5,'#389edd');diamond(x-1,y-1,3,'#a3f6ff');rect(x-1,y-4,1,5,'#fff');
+      }
+    }else{flame(20,11,1.3);flame(9,18,.85)}
+  }
+  if(name==='mine'){
+    rect(4,20,24,6,ink);rect(6,19,20,4,'#a66b41');rect(8,23,15,2,'#694532');rect(9,16,14,5,ink);
+    flame(16,13,1);rect(12,23,8,1,'#ffda57');spark(5,9);spark(27,14);
+  }
+  if(name==='blast'){flame(16,16,1.85);spark(5,10);spark(26,21);spark(7,26,1)}
+  if(name==='share'){flame(19,12,1.4);flame(10,20,1.2);spark(23,25);spark(8,7)}
+  if(name==='clash'){flame(9,15,1.35);flame(22,17,1.35,true);spark(16,9);spark(15,24)}
+}
+
+
+modules["terrain.cjs"]=(function(){const module={exports:{}};
+// 单独的地形对照。复用对战裁判的移动和线段碰撞，不向正式对战注册技能。
+'use strict';
+require('../engine/world.js');
+const { HZ, DT, interval, motion } = ArcaneWorld;
+
+const ice = { kind:'ice', x:13, y:5, r:4, start:0, duration:4, energy:80 };
+const fire = { kind:'fire', x:12, y:5, r:2, start:0, duration:4, energy:20 };
+// 20 点对应原地形算例。受损只减少耐久，破碎前保持创建时的质量和面积。
+function rock(cost=20, {x=14,y=5}={}) {
+  if (!Number.isSafeInteger(cost) || cost<=0) throw Error('岩石投入须为正整数');
+  return {kind:'rock', x, y, vx:0, vy:0, r:1.25*Math.sqrt(cost/20), mass:cost, hp:cost};
+}
+
+// 一片冰、一片火。start 以模拟步计，duration 以秒计。
+// 两片圆的交集内能量均匀，所以只需在相遇时计算一次各自的新结束时刻。
+function terrain(...fields) {
+  const zones = {};
+  for (const f of fields) {
+    if (zones[f.kind]) throw Error('此对照只支持一片冰和一片火');
+    const ticks = f.duration*HZ;
+    const end = f.start+ticks;
+    zones[f.kind] = { ...f, end, overlapEnd:end, rate:f.energy/(Math.PI*f.r*f.r*ticks) };
+  }
+  const { ice:a, fire:b } = zones;
+  if (!a || !b || Math.hypot(a.x-b.x,a.y-b.y)>=a.r+b.r) return zones;
+  const now = Math.max(a.start,b.start);
+  if (now>=Math.min(a.end,b.end)) return zones;
+  const delta = (a.end-now)*a.rate - (b.end-now)*b.rate;
+  // 仅缩短交叠处的寿命，耗尽后不随另一片地形的到期而恢复。
+  a.overlapEnd = now + Math.max(0,delta)/a.rate;
+  b.overlapEnd = now + Math.max(0,-delta)/b.rate;
+  return zones;
+}
+
+function passage(from, to, region, radius=0) {
+  return interval(from.x-region.x, from.y-region.y, to.x-from.x, to.y-from.y, region.r+radius);
+}
+
+// 返回路径在有效地形中的时间比例。即使一步跨过两条边界，也只扣除交集。
+function coverage(from,to,tick,zone,other) {
+  if (!zone || tick<zone.start || tick>=zone.end) return 0;
+  const span = passage(from,to,zone);
+  if (!span) return 0;
+  const length = span[1]-span[0];
+  if (!other || tick<other.start || zone.overlapEnd===zone.end) return length;
+  const clash = passage(from,to,other);
+  if (!clash) return length;
+  const common = Math.max(0,Math.min(span[1],clash[1],zone.overlapEnd-tick)-Math.max(span[0],clash[0]));
+  const overlap = Math.max(0,Math.min(span[1],clash[1])-Math.max(span[0],clash[0]));
+  return length-overlap+common;
+}
+function obstruction(from,to,stone,radius) {
+  return stone?.hp > 0 ? passage(from,to,stone,radius) : null;
+}
+
+// 只计算候选接触，不提前扣血。飞行裁判会先与岩石和球的接触比较时间。
+function roleContact(actor,stone,dt=DT,safeSpeed=4) {
+  if(stone?.kind!=='rock'||stone.hp<=0||actor.hp<=0||dt<=0)return null;
+  const x=actor.x-stone.x,y=actor.y-stone.y,r=actor.r+stone.r;
+  if(Math.hypot(x,y)<=r+1e-9)return null;
+  const vx=actor.vx-stone.vx,vy=actor.vy-stone.vy;
+  const span=interval(x,y,vx*dt,vy*dt,r);
+  if(!span)return null;
+  const t=span[0]*dt;
+  const closing=-((x+vx*t)*vx+(y+vy*t)*vy)/r;
+  const impact=Math.round((closing-safeSpeed)*10);
+  return impact>0?{fraction:span[0],impact}:null;
+}
+function applyImpact(actor,stone,impact) {
+  const spent=Math.min(Math.round(stone.hp*10),impact);
+  const loss=Math.min(actor.hp,spent/10);
+  // 保留地火造成的非整十分位生命变化，岩石耐久按十分位结算。
+  actor.hp=Math.round((actor.hp-loss)*1e10)/1e10;
+  stone.hp=(Math.round(stone.hp*10)-spent)/10;
+  return loss;
+}
+function rockImpact(actor,stone,dt=DT,safeSpeed=4) {
+  const hit=roleContact(actor,stone,dt,safeSpeed);
+  return hit?applyImpact(actor,stone,hit.impact):0;
+}
+// 两种算例（静态线段和动态飞行）只在确认接触后调用一次。
+function cancelAgainstRock(stone, orb) {
+  const hp=Math.round(stone.hp*10), energy=Math.round(orb.energy*10);
+  const spent=Math.min(hp,energy);
+  stone.hp=(hp-spent)/10;
+  orb.energy=(energy-spent)/10;
+  return spent/10;
+}
+function intercept(stone, from, to, orb) {
+  if (orb.energy<=0 || !obstruction(from,to,stone,orb.radius ?? orb.r)) return false;
+  cancelAgainstRock(stone,orb);
+  return true;
+}
+
+// 摩擦沿当前速度的反方向作用。若在步内停下，只积分实际滑动的时间。
+function slide(stone, onIce) {
+  if (stone.hp<=0) return;
+  const speed = Math.hypot(stone.vx,stone.vy);
+  if (!speed) return;
+  const decel = onIce ? 1 : 4;
+  const elapsed = Math.min(DT, speed/decel);
+  const ratio = Math.max(0,speed-decel*DT)/speed;
+  const travel = (1+ratio)*elapsed/2;
+  stone.x += stone.vx*travel;
+  stone.y += stone.vy*travel;
+  stone.vx *= ratio;
+  stone.vy *= ratio;
+}
+
+// 每个时间片的火焰能量只释放一次，空烧的部分不积攒。此处只算一名过路者。
+function heat(from, to, tick, zones=terrain(fire)) {
+  if (!zones.fire) return 0;
+  return coverage(from,to,tick,zones.fire,zones.ice)*zones.fire.energy/zones.fire.duration*DT;
+}
+
+function iceFields(p,tick,zones) {
+  if (!zones.ice) return [];
+  const to = { x:p.x+p.vx*DT, y:p.y+p.vy*DT };
+  const active = coverage(p,to,tick,zones.ice,zones.fire);
+  if (!active) return [];
+  // motion 内部会再乘原圆内的路径比例，这里只调整其中仍是冰的部分。
+  const span = passage(p,to,zones.ice);
+  const ratio = active/(span[1]-span[0]);
+  return [
+    { ...zones.ice, kind:'friction', power:0.25**ratio },
+    { ...zones.ice, kind:'inertia', power:4**ratio }
+  ];
+}
+
+function run({ frost=false, flame=false, obstacle='none', release=false }={}) {
+  const stone = obstacle==='none' ? null : rock();
+  if (obstacle==='push') stone.vy = -50/stone.mass;
+  const zones = terrain(...[frost && ice, flame && fire].filter(Boolean));
+  // 控制组已经向右以 4 格/秒奔跑。角色只试直行，不自动寻路或沿石壁滑行。
+  let p = { x:2, y:5, vx:4, vy:0 }, loss = 0, blocked = false;
+  const frames = [];
+  for (let tick=0; tick<=5*HZ; tick++) {
+    frames.push({ x:p.x, y:stone?.y ?? null, loss, blocked });
+    if (tick===5*HZ) break;
+    if (stone) slide(stone,coverage(stone,stone,tick,zones.ice,zones.fire)>0);
+    const moving = !(release && tick>=2.25*HZ);
+    const next = motion(p, iceFields(p,tick,zones), {x:moving?1:0,y:0},4);
+    // 这条路线中，最早接触发生在石块已停稳后。
+    const span = obstruction(p,next,stone,0.5);
+    if (span) {
+      next.x = p.x+(next.x-p.x)*span[0];
+      next.vx = 0;
+      blocked = true;
+    }
+    loss += heat(p,next,tick,zones);
+    p = next;
+  }
+  return frames;
+}
+
+module.exports = { rock, slide, obstruction, rockImpact, roleContact, applyImpact, cancelAgainstRock, intercept, run, heat, terrain, coverage, ice, fire };
+
+return module.exports;})();
+modules["shares.cjs"]=(function(){const module={exports:{}};
+// 只在裁判侧保存归属。金额内部以 0.1 为一单位，球的 energy 仍是唯一的总量。
+'use strict';
+const owners=new WeakMap();
+const weights=new WeakMap();
+const fused=orb=>weights.has(orb);
+
+function setOwner(orb,owner){
+  if(fused(orb)) return;
+  if(owners.has(orb) && owners.get(orb)!==owner) throw Error('初始球归属冲突');
+  owners.set(orb,owner);
+}
+
+// 相消和撞石只减少总量。沿用上次融合或主动付款后的比例，避免多次小额损耗累积舍入误差。
+function balances(orb){
+  const total=Math.round(orb.energy*10);
+  if(!fused(orb)) return new Map([[owners.get(orb)??null,total]]);
+  const parts=weights.get(orb);
+  if(!total) return new Map();
+  const base=[...parts.values()].reduce((n,v)=>n+v,0);
+  if(base===total) return new Map(parts);
+  const rows=[...parts].map(([id,value])=>({
+    id,amount:Math.floor(value*total/base),remainder:value*total%base
+  }));
+  // 先取整数，再按最大余数分配余下的十分位。同余数用固定的选手 ID 顺序。
+  rows.sort((a,b)=>{
+    if(a.remainder!==b.remainder) return b.remainder-a.remainder;
+    const x=a.id??'', y=b.id??'';
+    return x<y?-1:x>y?1:0;
+  });
+  const extra=total-rows.reduce((n,row)=>n+row.amount,0);
+  return new Map(rows.map(({id,amount},i)=>[id,amount+(i<extra?1:0)]));
+}
+
+function mergeShares(out,a,b){
+  const parts=balances(a);
+  for(const [id,value] of balances(b)) parts.set(id,(parts.get(id)??0)+value);
+  weights.set(out,parts);
+}
+
+function shareOf(orb,owner){
+  return (balances(orb).get(owner)??0)/10;
+}
+
+function debit(source,tenths,owner){
+  if(!Number.isSafeInteger(tenths) || tenths<0) throw Error('无效费用');
+  if(owner!=null && owners.has(source) && owners.get(source)!==owner) throw Error('不能扣取对手的能量');
+  const total=Math.round(source.energy*10);
+  if(fused(source)){
+    const parts=balances(source);
+    const available=parts.get(owner)??0;
+    if(owner==null || tenths>available) throw Error('己方份额不足');
+    parts.set(owner,available-tenths);
+    weights.set(source,parts);
+  } else if(tenths>total) throw Error('余额不足');
+  source.energy=(total-tenths)/10;
+}
+
+module.exports={setOwner,fused,mergeShares,shareOf,debit};
+
+return module.exports;})();
+modules["flight.cjs"]=(function(){const module={exports:{}};
+// 独立试算：两次外力（含地面摩擦）作用之间的直线运动与接触。不改动对战裁判。
+'use strict';
+require('../engine/world.js');
+const { cancelAgainstRock,roleContact,applyImpact } = require('./terrain.cjs');
+const { mergeShares } = require('./shares.cjs');
+const { interval } = ArcaneWorld;
+const isRock = body => body.kind==='rock';
+const remainingValue = body => isRock(body) ? body.hp : body.energy;
+const active = body => remainingValue(body)>0;
+
+// 只记录哪颗球接替了旧球。程序和记忆留在各自的调度器中。
+const mergedInto=new WeakMap();
+function successor(body) {
+  let next=mergedInto.get(body);
+  while (next && mergedInto.has(next)) next=mergedInto.get(next);
+  return next;
+}
+
+function ball(kind, energy, { x=0, y=0, vx=0, vy=0, size=1 }={}) {
+  if (kind !== 'ice' && kind !== 'fire') throw Error('仅试算冰球和火球');
+  return {
+    kind, x, y, vx, vy, energy, size,
+    get mass() { return this.energy / 5; },
+    get radius() { return 0.5 * Math.sqrt(this.mass) * this.size; }
+  };
+}
+
+function drift(body, seconds) {
+  if (!active(body)) return;
+  body.x += body.vx * seconds;
+  body.y += body.vy * seconds;
+}
+
+// 取接触时刻由 a 指向 b 的法线。擦边、静止或已经分离的石块不再次弹开。
+function rockContact(a,b,dt) {
+  const vx=a.vx-b.vx, vy=a.vy-b.vy;
+  const dx=b.x-a.x-vx*dt, dy=b.y-a.y-vy*dt;
+  const length=Math.hypot(dx,dy);
+  if (!length) return null;
+  const nx=dx/length, ny=dy/length;
+  const closing=vx*nx+vy*ny;
+  return closing>1e-9 ? {nx,ny,closing} : null;
+}
+
+function collideRocks(a,b,{nx,ny,closing}) {
+  // 恢复系数暂取 0.5。先施加大小相等、方向相反的冲量，再判断破碎。
+  const impulse=1.5*closing/(1/a.mass+1/b.mass);
+  const wear=Math.max(1,Math.round(closing*10));
+  for (const [stone,sign] of [[a,-1],[b,1]]) {
+    stone.vx+=sign*nx*impulse/stone.mass;
+    stone.vy+=sign*ny*impulse/stone.mass;
+    stone.hp=Math.max(0,Math.round(stone.hp*10)-wear)/10;
+  }
+}
+
+function firstContact(bodies, seconds) {
+  let first = null;
+  for (let i=0; i<bodies.length; i++) {
+    const a = bodies[i];
+    if (!active(a)) continue;
+    for (let j=i+1; j<bodies.length; j++) {
+      const b = bodies[j];
+      if (!active(b)) continue;
+      const span = interval(a.x-b.x, a.y-b.y,
+        (a.vx-b.vx)*seconds, (a.vy-b.vy)*seconds, (a.radius ?? a.r)+(b.radius ?? b.r));
+      if (!span || (first && span[0]>=first.fraction)) continue;
+      const hit={i,j,fraction:span[0]};
+      if (isRock(a) && isRock(b)) {
+        hit.normal=rockContact(a,b,span[0]*seconds);
+        if (!hit.normal) continue;
+      }
+      first=hit;
+    }
+  }
+  return first;
+}
+
+function merge(a, b, energy) {
+  const mean = (u,v) => (a.mass*u + b.mass*v) / (a.mass+b.mass);
+  return ball(a.kind,energy,{
+    x:mean(a.x,b.x), y:mean(a.y,b.y),
+    vx:mean(a.vx,b.vx), vy:mean(a.vy,b.vy),
+    // 半径平方与质量和倍率平方的乘积成正比。新球保留两球总面积。
+    size:Math.sqrt(mean(a.size**2,b.size**2))
+  });
+}
+
+// 球穿过角色时也要检测整段轨迹。已经重叠（包括出生时）不算新接触。
+function entering(p,body,dt,touching){
+  if(!active(body)||p.hp<=0||dt<=0)return null;
+  const x=p.x-body.x,y=p.y-body.y,r=p.r+(body.radius??body.r);
+  const d=Math.hypot(x,y);
+  // 部分付款会立刻缩小球体。要真正离开本次接触范围后才可再次命中。
+  const locked=touching.get(body);
+  if(locked?.has(p)){
+    if(d<=locked.get(p)+1e-9)return null;
+    locked.delete(p);
+  }
+  if(d<=r+1e-9)return null;
+  const span=interval(x,y,(p.vx-body.vx)*dt,(p.vy-body.vy)*dt,r);
+  return span && {fraction:span[0],impact:0};
+}
+
+function fly(inputs, seconds, players=[], safeSpeed=4,events) {
+  // 只追加新实体，接触记录中的下标在本次试算内保持唯一。
+  const bodies = inputs.slice();
+  const contacts = [];
+  let remaining = seconds;
+  // 在区间终点也可能有多对同时接触。无新接触时退出。
+  for (;;) {
+    let hit = firstContact(bodies,remaining);
+    // 同时接触时物体间的碰撞优先，先破碎的石头不会穿透掩体。
+    for(const [side,p] of players.entries()){
+      for(const stone of bodies){
+        if(stone.bridge)continue;
+        const h=roleContact(p,stone,remaining,safeSpeed) ??
+          (events?.watched.has(stone) && entering(p,stone,remaining,events.touching));
+        if(h&&(!hit||h.fraction<hit.fraction))hit={...h,side,stone};
+      }
+    }
+    const dt = hit ? remaining*hit.fraction : remaining;
+    for (const b of bodies) drift(b,dt);
+    for(const p of players){p.x+=p.vx*dt;p.y+=p.vy*dt}
+    remaining -= dt;
+    if (!hit) break;
+    if(hit.stone){
+      const player=players[hit.side];
+      if(hit.impact){
+        const loss=applyImpact(player,hit.stone,hit.impact);
+        contacts.push({type:'impact',side:hit.side,time:seconds-remaining,loss});
+      }
+      if(active(hit.stone) && events?.watched.has(hit.stone)){
+        const locks=events.touching.get(hit.stone)??new Map();
+        locks.set(player,player.r+(hit.stone.radius??hit.stone.r));
+        events.touching.set(hit.stone,locks);
+        events.contact(hit.stone,player);
+      }
+      continue;
+    }
+
+    const a = bodies[hit.i], b = bodies[hit.j];
+    const contact = { time:seconds-remaining, pair:[hit.i,hit.j],point:{x:(a.x+b.x)/2,y:(a.y+b.y)/2} };
+    if (hit.normal) {
+      collideRocks(a,b,hit.normal);
+      if(events?.limit){events.limit(a);events.limit(b)}
+      contacts.push({ ...contact, type:'rock-impact', after:[a.hp,b.hp] });
+      if(active(a))events?.contact(a,b);
+      if(active(b))events?.contact(b,a);
+      continue;
+    }
+    if (isRock(a) || isRock(b)) {
+      const each=isRock(a) ? cancelAgainstRock(a,b) : cancelAgainstRock(b,a);
+      contacts.push({ ...contact, type:'rock-spell', each, after:[a,b].map(remainingValue) });
+      if(active(a))events?.contact(a,b);
+      if(active(b))events?.contact(b,a);
+      continue;
+    }
+    const left = Math.round(a.energy*10), right = Math.round(b.energy*10);
+    if (a.kind === b.kind) {
+      const out = merge(a,b,(left+right)/10);
+      mergeShares(out,a,b);
+      mergedInto.set(a,out);
+      mergedInto.set(b,out);
+      if(events && (events.watched.has(a)||events.watched.has(b)))events.watched.add(out);
+      a.energy = b.energy = 0;
+      contacts.push({ ...contact, type:'merge', result:bodies.length, energy:out.energy });
+      bodies.push(out);
+      continue;
+    }
+    const debit = Math.min(left,right);
+    a.energy = (left-debit)/10;
+    b.energy = (right-debit)/10;
+    contacts.push({ ...contact, type:'cancel', each:debit/10,
+      after:[a.energy,b.energy] });
+    if(active(a))events?.contact(a,b);
+    if(active(b))events?.contact(b,a);
+    // 幸存球的速度分量保持原值。半径已变，下一次接触必须重新求交。
+  }
+  return { survivors:bodies.filter(active), contacts };
+}
+
+module.exports = {ball, drift, fly, successor};
+
+return module.exports;})();
+modules["magic-tools.cjs"]=(function(){const module={exports:{}};
+// 供能与程序共用的独立试算。仅运行本地可信算例，不接收参赛代码。
+'use strict';
+const { ball } = require('./flight.cjs');
+const { rock } = require('./terrain.cjs');
+const { debit, setOwner } = require('./shares.cjs');
+const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+const role = () => ({kind:'role',x:0,y:0,vx:0,vy:0,mass:10,energy:100});
+
+// 先按十分位计算操作费用和传输损耗，再从付款方一次扣除总额。
+function quote(source,caster,localTenths) {
+  const loss=Math.ceil(localTenths*distance(source,caster)/20);
+  const total=localTenths+loss;
+  if(!Number.isSafeInteger(total)||total<0)throw Error('无效费用');
+  return {total,loss};
+}
+function pay(source, caster, target, localTenths, owner, price) {
+  if (source.kind==='rock') throw Error('岩石耐久不能供能');
+  if (!['role','fire','ice'].includes(source.kind)) throw Error('无效供能来源');
+  if ([caster,target].some(b=>b.kind==='rock' && b.hp<=0)) throw Error('岩石已破碎');
+  if ([source,caster,target].some(b=>b.mass===0)) throw Error('火球已消散');
+  const {total,loss}=price??quote(source,caster,localTenths);
+  debit(source,total,owner);
+  return {cost:total/10,loss:loss/10};
+}
+function createOrb(kind, caster, energy, size=1, source=caster, owner, price) {
+  if (!['fire','ice'].includes(kind) || !Number.isFinite(energy) || energy<=0 ||
+      !Number.isFinite(size) || size<=0) throw Error('无效的魔法球');
+  pay(source, caster, caster, 10 * Math.ceil(energy * size ** 2),owner,price);
+  const orb=ball(kind,energy,{x:caster.x,y:caster.y,size});
+  if(owner!=null) setOwner(orb,owner);
+  return orb;
+}
+const fireball=(...args)=>createOrb('fire',...args);
+
+// 将已有能量交给地面。位置和种类由球决定，位置取释放时的球心。
+function release(orb, amount, tick=0, owner) {
+  if (!orb || !['ice','fire'].includes(orb.kind) || !(orb.mass>0)) throw Error('需要存续的魔法球');
+  if (!Number.isSafeInteger(tick) || tick<0 || !Number.isFinite(amount) || !Number.isSafeInteger(amount*10) || amount<=0)
+    throw Error('释放量须为正数，精确到 0.1');
+  debit(orb,amount*10,owner);
+  return Object.freeze({kind:orb.kind,x:orb.x,y:orb.y,r:Math.sqrt(amount/5),energy:amount,start:tick,duration:4});
+}
+function createRock(caster, cost=20, source=caster, owner, price) {
+  const stone=rock(cost,caster);
+  pay(source,caster,caster,10*cost,owner,price);
+  return stone;
+}
+// 由谁施法和由谁付款可不同。试算默认由供能实体就地施法。
+function push(target, [x,y], impulse, source, caster=source, {owner,mass=target.mass,price}={}) {
+  if (target.mass===0) throw Error('火球已消散');
+  if (!Number.isFinite(mass) || mass<=0) throw Error('无法推动没有质量的目标');
+  const norm = Math.hypot(x,y);
+  if (!Number.isFinite(x)||!Number.isFinite(y)||!norm || !Number.isFinite(norm)) throw Error('方向无效');
+  if (!Number.isSafeInteger(impulse) || impulse<=0) throw Error('冲量大小须为正整数');
+  // 单次按施力前质量，融合球同一步的推力由调度器传入统一的步初质量。
+  const d = distance(caster,target);
+  const charge=pay(source,caster,target,Math.ceil(impulse * (20+d) / 20),owner,price);
+  target.vx += x / norm * impulse / mass;
+  target.vy += y / norm * impulse / mass;
+  return charge;
+}
+module.exports = { role, fireball, createOrb, createRock, push, release, pay, quote };
+
+return module.exports;})();
+modules["programs.cjs"]=(function(){const module={exports:{}};
+// 本地可信程序的调度器。同一回调的请求按数组顺序执行，失败不回滚已完成操作。
+'use strict';
+require('../engine/world.js');
+const { HZ } = ArcaneWorld;
+const { push, release } = require('./magic-tools.cjs');
+const { successor } = require('./flight.cjs');
+const { setOwner, fused, shareOf } = require('./shares.cjs');
+
+function alive(body,tick) {
+  if (!body || body.hp<=0 || tick<body.start || tick>=body.end) return false;
+  if (body.kind==='fire' || body.kind==='ice') return body.energy>0;
+  return true; // 角色 MP 归零仍可运行程序，岩石以耐久判定。
+}
+
+// 只复制公开的标量。实体以后新增的程序、内部状态等不会自动进入对手的观察。
+const publicNumbers = ['x','y','vx','vy','mass','radius','r','size','hp','maxHP',
+  'mp','maxMP','maxStamina','stamina','staminaMove','staminaSpell','energy','start','end','duration','overlapEnd','power','bridgeRadius','heat'];
+function observe(body) {
+  const view={};
+  if (typeof body.kind==='string') view.kind=body.kind;
+  if (body.kind==='rock') view.bridge=!!body.bridge;
+  for (const key of publicNumbers) {
+    if (Number.isFinite(body[key])) view[key]=body[key];
+  }
+  if (body.kind==='role') {
+    view.mp=body.energy;
+    delete view.energy;
+  }
+  return Object.freeze(view);
+}
+
+// 按调频以来的总步数算到期次数，避免把 60/7 这样的间隔取整后逐秒漂移。
+function due(script,tick) {
+  if (script.hz!==script.requested) {
+    script.hz=script.requested;
+    script.start=tick;
+    script.count=0;
+  }
+  if (!script.hz || (tick-script.start)*script.hz<script.count*HZ) return false;
+  script.count++;
+  return true;
+}
+
+function programs(owned,others={}, {budgetPerSecond=120,handle}={}) {
+  if (!Number.isSafeInteger(budgetPerSecond) || budgetPerSecond<0) throw Error('预算须为非负整数');
+  const bodies=new Map(Object.entries(owned));
+  for (const [id,body] of Object.entries(others)) {
+    if (bodies.has(id)) throw Error('重复实体 ID');
+    bodies.set(id,body);
+  }
+  // 1v1 用角色 ID 表示选手。没有角色的独立算例沿用首个己方实体 ID。
+  const ownIds=Object.keys(owned).sort();
+  const owner=ownIds.find(id=>owned[id].kind==='role')??ownIds[0];
+  for (const id of ownIds) {
+    const body=owned[id];
+    if (body.kind==='fire' || body.kind==='ice') setOwner(body,owner);
+  }
+  const scripts=[];
+  const names=new WeakMap([...bodies].map(([id,body])=>[body,id]));
+  // 每个实例代表一名选手的一局。记忆不挂到公开实体上。
+  const team=new Map();
+  const usage=Array(HZ).fill(0);
+  let tick=0, remaining=budgetPerSecond;
+  const originalIds=new Set(bodies.keys());
+  const mine=new Set(ownIds);
+  let fusionId=0;
+  function register(id,body,own=false) {
+    if(originalIds.has(id) || bodies.has(id) || /^fusion[0-9]+$/.test(id)) throw Error('实体 ID 不可复用');
+    originalIds.add(id);
+    bodies.set(id,body);
+    names.set(body,id);
+    if(own) {
+      mine.add(id);
+      if(body.kind==='fire'||body.kind==='ice') setOwner(body,owner);
+    }
+  }
+  function attach(host,decide,hz=HZ,{onCreate,onTimer,after,onHit,onNotice}={}) {
+    if (!bodies.has(host) || !mine.has(host)) throw Error('非己方实体不能挂载程序');
+    const script={host,decide,local:Object.create(null),born:tick,onCreate,onTimer,after,onHit,onNotice};
+    function setHz(rate) {
+      if (!Number.isFinite(rate) || rate<0 || rate>HZ) throw Error('执行频率超出模拟范围');
+      script.requested=rate;
+    }
+    setHz(hz);
+    scripts.push(script);
+    return setHz;
+  }
+  function snapshot() {
+    // 双方按旧 ID 排序，给同一步的多个融合结果分配一致的新 ID。
+    const replacements=new Map(), ids=new Map();
+    for (const [id,body] of bodies) {
+      const out=successor(body);
+      if (out) replacements.set(id,out);
+    }
+    for (const id of [...replacements.keys()].sort()) {
+      const out=replacements.get(id);
+      if (!ids.has(out)) {
+        let next;
+        // 已退出的旧 ID 也必须保留，不能让旧球的付款权限指向另一颗球。
+        do { next='fusion'+(++fusionId); } while (originalIds.has(next));
+        ids.set(out,next);
+        bodies.set(next,out);
+        names.set(out,next);
+      }
+      bodies.delete(id);
+    }
+    // 只迁移已有程序，不改变计时、记忆或预算。
+    for (const script of scripts) {
+      if (replacements.has(script.host)) script.host=ids.get(replacements.get(script.host));
+    }
+    for(const [id,body] of bodies) {
+      if(!alive(body,tick) && !(body.start>tick)) bodies.delete(id);
+    }
+    return Object.freeze(Object.fromEntries([...bodies]
+      .filter(([,body])=>alive(body,tick)).map(([id,body])=>[id,observe(body)])));
+  }
+  function shares(world){
+    return Object.freeze(Object.fromEntries([...bodies]
+      .filter(([id,body])=>world[id] && fused(body)).map(([id,body])=>[id,shareOf(body,owner)])));
+  }
+  // 决策与随后飞行中的命中共享一帧的预算和待提交记忆。
+  function begin(world=snapshot(),map,broadcast=false) {
+    // 只返还恰好一秒前用过的份额。无预算时也推进时钟，不补发错过的调用。
+    const slot=tick%HZ;
+    remaining+=usage[slot];
+    const available=remaining;
+    const scheduled=[];
+    for(const s of scripts){
+      if(!world[s.host] || !alive(bodies.get(s.host),tick))continue;
+      if(s.onCreate && s.born===tick)scheduled.push([s,'onCreate']);
+      if(broadcast && s.onNotice)scheduled.push([s,'onNotice']);
+      if(s.onTimer && tick-s.born===s.after)scheduled.push([s,'onTimer']);
+      if(s.decide && due(s,tick))scheduled.push([s,'decide']);
+    }
+    const initialShares=shares(world);
+    // 同一步只读上一步提交的计划。读写都复制数据，避免通过嵌套引用提前改写。
+    const writes=new Map();
+    const shared=Object.freeze({
+      get(key){return structuredClone(team.get(key));},
+      set(key,value){writes.set(key,structuredClone(value));},
+      delete(key){writes.set(key,undefined);}
+    });
+    const log=[];
+    function invoke(script,hook,world,myShares,hit){
+      const {host,local,born}=script;
+      const caster=bodies.get(host);
+      if (!remaining || !alive(caster,tick)) return;
+      remaining--;
+      const callback=script[hook];
+      const result=callback({tick,age:tick-born,host,world,self:world[host],local,shared,myShares,casting:null,hit,
+        map,notice:map?.notice??null});
+      // 只在当前回调中可用的造物别名，不可猜测对手本帧新获得的实体编号。
+      const aliases=new Map();
+      const resolve=id=>aliases.get(id)??id;
+      if (!result) return;
+      for (const request of Array.isArray(result)?result:[result]) {
+        if (!remaining || !alive(caster,tick)) break;
+        remaining--;
+        const target=resolve(request?.target),source=resolve(request?.source);
+        const {direction,impulse}=request??{};
+        const event={tick,host,target,source,cost:0,loss:0};
+        try {
+          const visible=id=>Object.hasOwn(world,id) || mine.has(id);
+          const payer=visible(source)?bodies.get(source):null,body=visible(target)?bodies.get(target):null;
+          if(handle){
+            const key=request.type==='create'?request.as:undefined;
+            if(key!==undefined && (typeof key!=='string'||!key.startsWith('$')||key.length<2||aliases.has(key)))throw Error('本次造物别名无效或已占用');
+            const result=handle({request,host,owner,caster,body,payer,tick,contact:!!hit && target===hit.target,
+              canPay:(mine.has(source)||fused(payer))&&alive(payer,tick),
+              canRelease:(mine.has(target)||fused(body))&&alive(body,tick),
+              mass:body&&(fused(body)?world[target]?.mass:body.mass)});
+            if(key!==undefined)aliases.set(key,result.createdId);
+            Object.assign(event,result);
+          }else if (request.type==='release') {
+            if (!mine.has(target) && !fused(body)) throw Error('不能释放对手的能量');
+            if (!alive(body,tick)) throw Error('目标已失效');
+            event.type='release';
+            event.field=release(body,request.amount,tick,owner);
+            log.push(event);
+            continue;
+          }else{
+            if (request.type && request.type!=='push')throw Error('未知操作');
+            if (!mine.has(source) && !fused(payer)) throw Error('非己方来源不可付款');
+            if (!alive(payer,tick) || !alive(body,tick)) throw Error('来源或目标已失效');
+            const mass=fused(body)?world[target].mass:body.mass;
+            Object.assign(event,push(body,direction,impulse,payer,caster,{owner,mass}));
+          }
+        } catch (err) {
+          event.error=err.message;
+        }
+        log.push(event);
+        // 新程序只能看到原观察和新造物自己。父程序的下一条请求在创建回调之后处理。
+        if(event.createdId){
+          const child=scripts.at(-1),id=event.createdId;
+          if(child?.host===id && child.onCreate){
+            invoke(child,'onCreate',Object.freeze({...world,[id]:observe(bodies.get(id))}),myShares);
+          }
+        }
+      }
+    }
+    for(const [script,hook] of scheduled)invoke(script,hook,world,initialShares);
+    function hit(body,target,point,direction,view){
+      const host=names.get(body);
+      if(!view[host])return;
+      const info=Object.freeze({target:names.get(target),kind:target.kind,
+        x:point.x,y:point.y,direction:Object.freeze(direction)});
+      const portions=shares(view);
+      for(const s of scripts){
+        if(s.host===host && s.onHit)invoke(s,'onHit',view,portions,info);
+      }
+    }
+    function finish(){
+      for(const [key,value] of writes){
+        if(value===undefined) team.delete(key);
+        else team.set(key,value);
+      }
+      usage[slot]=available-remaining;
+      tick++;
+    }
+    return {log,hit,finish};
+  }
+  function step(world){
+    const frame=begin(world);
+    frame.finish();
+    return frame.log;
+  }
+  return {attach,register,snapshot,begin,step,get used(){return budgetPerSecond-remaining;}};
+}
+
+// 双方先观察再结算，后执行的程序看不到对方本步刚施加的推力。
+function stepTogether(...players) {
+  const views=players.map(player=>player.snapshot());
+  return players.map((player,i)=>player.step(views[i]));
+}
+
+module.exports = { programs, stepTogether };
+
+return module.exports;})();
+modules["scenes.cjs"]=(function(){const module={exports:{}};
+// 小型、确定性的招式程序。渲染只读逐步结算结果，不决定命中或费用。
+'use strict';
+const {role,createOrb}=require('../analysis/magic-tools.cjs');
+const {fly}=require('../analysis/flight.cjs');
+const {terrain,heat,coverage}=require('../analysis/terrain.cjs');
+const {programs,stepTogether}=require('../analysis/programs.cjs');
+const {shareOf,fused}=require('../analysis/shares.cjs');
+const {HZ,DT,motion}=ArcaneWorld;
+const spells=[
+  {id:'ring',name:'焰环牢笼',amount:5,gap:21,focus:264,info:'火球绕行一周，沿途点燃地面。试着缩短间隔，让火焰在合围前耗尽。'},
+  {id:'chain',name:'五连焰爆',amount:10,gap:42,focus:195,info:'火球匀速穿过庭院，连续释放五次。增大间隔，火区就会离得更远。'},
+  {id:'road',name:'火焰之路',amount:1,gap:6,focus:265,info:'每次只释放一点能量，铺出一条火路。烬羽离开火区后会立即停止掉血。'},
+  {id:'slide',name:'冰雪滑道',amount:1,gap:6,focus:268,info:'冰球铺出低摩擦的路。烬羽松开方向后还会滑行，白色影子标出普通路面的刹停位置。'},
+  {id:'mine',name:'感应地雷',amount:50,gap:12,focus:248,info:'火球到达庭院中央后用反向推力刹停，等烬羽靠近才释放。'},
+  {id:'blast',name:'炎爆术',amount:50,gap:9,focus:200,info:'抵达目标再释放。减少单次用量，同一颗球就能在后方继续铺火。'},
+  {id:'clash',name:'冰火消融',amount:50,gap:90,focus:221,info:'地火先落地，冰面随后覆盖。在交叠处按剩余能量抵消，未重叠的部分继续生效。'},
+  {id:'share',name:'双星争焰',amount:30,gap:99,focus:225,info:'星弦投入 30，烬羽投入 20。两球融合后星弦先释放，余下的球保持速度，烬羽再释放自己的 20 点。'}
+];
+const TRIGGER=12, Y=13.6;
+const aim=(host,source,velocity,self)=>{
+  const dx=velocity[0]-self.vx,dy=velocity[1]-self.vy;
+  const impulse=Math.round(Math.hypot(dx,dy)*self.mass);
+  return impulse?{target:host,source,direction:[dx,dy],impulse}:null;
+};
+function simulate(id,amount,gap){
+  const preset=spells.find(s=>s.id===id);
+  if(!preset) throw Error('未知招式');
+  amount=amount??preset.amount;
+  gap=gap??preset.gap;
+  if(!Number.isSafeInteger(amount) || amount<1 || amount>(id==='share'?30:50) ||
+     !Number.isSafeInteger(gap) || gap<3 || gap>150 || gap%3) throw Error('释放参数无效');
+  const share=id==='share', clash=id==='clash', road=id==='road'||id==='slide';
+  const actor=x=>Object.assign(role(),{x,y:Y,hp:100,energy:400});
+  const a=actor(11), b=actor(share||clash?49:id==='ring'?37:id==='mine'||road?44:40);
+  const orb=createOrb(id==='slide'?'ice':'fire',a,share?30:50);
+  const other=share||clash?createOrb(share?'fire':'ice',b,share?20:50):null;
+  const left={a,orb},right=other?{b,other}:{b};
+  const p=programs(left,right),q=programs(right,left);
+  let balls=other?[orb,other]:[orb],fields=[],zones=[],events=[],frames=[],burned=0,cancelled=0;
+  let baseline={...b};
+  const maxTick=road?480:420;
+  // 两侧各自运行 20 Hz，自主程序只看本步的公开状态和自己的记忆。
+  function program(side){
+    return ({tick,world,self,host,local,myShares})=>{
+      const t=tick-TRIGGER, requests=[];
+      const steer=(vx,vy=0)=>{
+        const req=aim(host,side,[vx,vy],self);
+        if(req) requests.push(req);
+      };
+      const emit=n=>{
+        const available=myShares[host]??self.energy;
+        if(available>0) requests.push({type:'release',target:host,amount:Math.min(n,available)});
+      };
+      if(t<0) return;
+      if(share){
+        if(!t) steer(side==='a'?12:-8);
+        if(tick===(side==='a'?159:159+gap)) emit(side==='a'?amount:20);
+      } else if(clash){
+        const elapsed=t-(side==='b'?gap:0);
+        if(elapsed===0) steer(side==='a'?10:-10);
+        if(elapsed===(side==='a'?114:108)) emit(amount);
+      } else {
+        if(!t) steer(id==='ring'?15:road?7:10);
+        if(id==='ring' && tick>=93){
+          const theta=(tick-93+3)*Math.PI*2/210;
+          // 每三步预瞄下一个圆周点。转向也必须用角色 MP 支付冲量和传输损耗。
+          steer((37-5.75*Math.cos(theta)-self.x)*20,(Y-5.75*Math.sin(theta)-self.y)*20);
+        }
+        if(id==='mine' && t===120) steer(0);
+        if(id==='mine' && t>=120 && Math.hypot(world.b.x-self.x,world.b.y-self.y)<=2.6) local.triggered=true;
+        const first=id==='ring'?93:road?33:id==='chain'?60:id==='blast'?186:Infinity;
+        if(tick>=first || local.triggered){
+          if(local.next==null || tick>=local.next){
+            emit(amount);
+            local.next=tick+gap;
+          }
+        }
+        if(id!=='ring' && self.x>=51 && self.vx>0) steer(0);
+      }
+      return requests;
+    };
+  }
+  p.attach('orb',program('a'),20);
+  if(other) q.attach('other',program('b'),20);
+  function input(tick){
+    if(road && tick>=72 && tick<240) return {x:-1,y:0};
+    if(id==='mine' && tick>=60 && tick<275) return {x:-1,y:0};
+    if(id==='ring' && tick>=294 && tick<407) return {x:1,y:0};
+    if(id==='chain' && tick>=189 && tick<270) return {x:-1,y:0};
+    return {x:0,y:0};
+  }
+  for(let tick=0;tick<=maxTick;tick++){
+    const actions=stepTogether(p,q);
+    for(const [side,log] of actions.entries()) for(const event of log){
+      if(event.error) throw Error(id+' @ '+tick+' '+event.error);
+      if(!event.field) continue;
+      fields.push(event.field);
+      events.push({tick,side,kind:event.field.kind,amount:event.field.energy});
+      burned+=event.field.energy;
+      // 混合试验仅有一火一冰，同类多点按独立能量与寿命计。
+      zones=clash?[terrain(...fields)]:fields.map(f=>terrain(f));
+    }
+    const move=input(tick);
+    const ice=zones.some(z=>coverage(b,b,tick,z.ice,z.fire)>0);
+    const under=ice?[{kind:'inertia',x:b.x,y:b.y,r:1,power:4},{kind:'friction',x:b.x,y:b.y,r:1,power:0.25}]:[];
+    const next=motion(b,under,move,4);
+    const damage=zones.reduce((sum,z)=>sum+heat(b,next,tick,z),0);
+    const live=balls.filter(o=>o.energy>0);
+    frames.push({
+      tick,actors:[{...a},{...b}],ice,damage,baseline:baseline.x,
+      orbs:live.map(o=>({...o,merged:fused(o),portion:share?[shareOf(o,'a'),shareOf(o,'b')]:null})),
+      zones,energy:live.reduce((s,o)=>s+o.energy,0),released:burned,cancelled,
+      count:events.length,spent:400-a.energy
+    });
+    Object.assign(b,next);
+    b.hp=Math.max(0,b.hp-damage);
+    baseline=motion(baseline,[],move,4);
+    const {contacts,survivors}=fly(live,DT);
+    for(const e of contacts) if(e.type==='cancel') cancelled+=2*e.each;
+    balls=survivors;
+  }
+  return {frames,events,maxTick,initial:clash?100:50};
+}
+module.exports={spells,simulate};
+
+return module.exports;})();
+// 原创逐像素庭院。地表与树木一次绘制，波光、旗帜和花瓣按模拟步播放。
+function courtyard(W=480,H=216,terrain=null){
+  const {sprite,glow}=ArcaneArt;
+  const S=8,dx=W-480,dy=H-216;
+  const plate=document.createElement('canvas');
+  plate.width=W; plate.height=H;
+  let c=plate.getContext('2d'), seed=7305;
+  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const int=n=>Math.floor(rnd()*n),pick=a=>a[int(a.length)];
+  const box=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+  const dot=(x,y,k)=>box(x,y,1,1,k);
+  function path(x,y,u,v,k,w=1){
+    const n=Math.max(Math.abs(u-x),Math.abs(v-y),1);
+    for(let i=0;i<=n;i++)box(x+(u-x)*i/n,y+(v-y)*i/n,w,w,k);
+  }
+  function oval(x,y,rx,ry,k){
+    ry=Math.max(1,Math.round(ry));
+    for(let i=-ry;i<=ry;i++){
+      const w=Math.round(rx*Math.sqrt(1-(i/(ry+.24))**2));
+      box(x-w,y+i,2*w+1,1,k);
+    }
+  }
+  function ring(x,y,r,k,scale=1,phase=0,dash=0){
+    const n=Math.ceil(7*r);
+    for(let i=0;i<n;i++){
+      if(dash && (i+phase)%(2*dash)>dash) continue;
+      const a=i*2*Math.PI/n;
+      dot(x+Math.cos(a)*r,y+Math.sin(a)*r*scale,k);
+    }
+  }
+  function cross(x,y,k,s=2){
+    box(x-s,y,2*s+1,1,k);box(x,y-s,1,2*s+1,k);
+  }
+  function gem(x,y,r,k){
+    for(let i=-r;i<=r;i++)box(x-r+Math.abs(i),y+i,(r-Math.abs(i))*2+1,1,k);
+  }
+  const water=['#33aaaf','#3bb6b9','#51c7c0','#61d6ca','#7be2cf','#b0f4d7','#faffdc'];
+  box(0,0,W,H,water[2]);
+  for(let i=0;i<1200;i++){
+    const x=int(W),y=int(H),w=2+int(16);
+    box(x,y,w,1,pick(water.slice(0,5)));box(x+2,y+1,w/2,1,water[1+int(3)]);
+    if(i%6===0)box(x-2,y-1,w/3,1,water[5]);
+  }
+  for(let i=0;i<32;i++){
+    const x=int(W),y=int(H);
+    oval(x,y,4,2,'#2da098');oval(x,y-1,4,2,'#88cf5e');
+    box(x-2,y-2,3,1,'#d3f37b');box(x+1,y-1,4,1,water[1]);
+    if(i%4===0){cross(x,y-3,'#fff0be',2);box(x-1,y-4,3,2,'#ff9baa')}
+  }
+  function brick(x,y,w,h,face,top,bottom){
+    box(x,y,w,h,face);box(x+1,y,w-2,1,top);box(x,y+1,1,h-2,top);
+    box(x+1,y+h-1,w-2,1,bottom);box(x+w-1,y+1,1,h-2,bottom);
+  }
+  function archway(y,count){
+    c.save();c.translate(dx/2,0);
+    box(201,y,78,count*9,'#427d79');box(204,y,72,count*9,'#b1a682');
+    for(let j=0;j<count;j++){
+      for(let i=0;i<3;i++)brick(209+i*21,y+j*9,21,9,'#d4c6a2','#f4e8bb','#aea28a');
+      for(const x of [202,271])brick(x,y+j*9,7,9,'#bab997','#fbf3cb','#897f71');
+    }
+    c.restore();
+  }
+  archway(0,5);archway(185+dy,4);
+  function platform(x,y,w,h,e,k){
+    w+=dx;h+=dy;
+    for(let i=0;i<h;i++){
+      const d=Math.max(0,e-i,e-h+i+1);
+      box(x+d,y+i,w-2*d,1,k);
+    }
+  }
+  platform(21,33,438,165,28,'#269799');
+  platform(24,30,432,165,26,'#336c69');
+  platform(25,29,430,164,26,'#727d74');
+  for(let i=0;i<25+Math.ceil(dx/15);i++)brick(52+15*i,180+dy,15,13,pick(['#a69377','#9d9076','#948971']),'#efcb96','#6f7269');
+  for(let i=0;i<4;i++)for(const x of [52-7*i,413+dx+7*i]){
+    brick(x,179+dy-i*6,9,11,'#a09381','#c2ba98','#62756d');
+  }
+  platform(24,24,432,161,25,'#797e68');
+  platform(25,23,430,160,25,'#fff6ce');
+  platform(27,25,426,156,24,'#72b555');
+  for(let i=0;i<5800+dx*8+dy*23;i++){
+    const x=27+int(426+dx),y=25+int(154+dy);
+    if(Math.min(x-27,452+dx-x)+Math.min(y-25,180+dy-y)<25)continue;
+    box(x,y,1+int(4),1,pick(['#4d9950','#80cc56','#c5e673','#95cf57','#64b147']));
+  }
+  function tile(x,y,w,h){
+    const col=pick(['#eddcb6','#f3e1bf','#f4e3c1','#efdbb8','#f4e5c4','#efdebe']);
+    brick(x,y,w,h,col,'#fff0ca','#d4c8aa');
+    for(let k=0;k<5;k++){
+      const xx=x+2+int(w-6),yy=y+2+int(h-4);
+      box(xx,yy,1+int(4),1,pick(['#fff0d188','#cfae811f','#d7b78c34']));
+    }
+    if(rnd()<.14){
+      const dx=3+int(w-6);path(x+dx,y,x+dx+2,y+3,'#d4c09d');path(x+dx+2,y+3,x+dx,y+4,'#e1cba9');
+    }
+  }
+  platform(41,34,398,144,18,'#608754');
+  platform(40,31,400,144,18,'#8f9671');
+  platform(41,31,398,142,18,'#fff1cb');
+  platform(43,33,394,138,18,'#cfae7d');
+  c.save();
+  const corners=m=>[[44+m,51+m],[62+m,34+m],[W-62-m,34+m],[W-44-m,51+m],
+    [W-44-m,H-63-m],[W-62-m,H-46-m],[62+m,H-46-m],[44+m,H-63-m],[44+m,51+m]];
+  c.beginPath();
+  for(const [x,y] of corners(0))c.lineTo(x,y);
+  c.closePath();c.clip();
+  for(let j=0;j<9+dy/16;j++)for(let i=-1;i<18+dx/24;i++)tile(48+i*24-(j%2)*12,33+j*16,24,16);
+  c.restore();
+  const ochre='#c6a770',ivory='#fff0c5',fade='#7bb6a4';
+  function border(m,k){
+    const points=corners(m);
+    for(let i=1;i<points.length;i++)path(...points[i-1],...points[i],k);
+  }
+  border(0,'#ab9273');border(2,ivory);border(4,ochre);border(5,ivory);
+  const ornaments=Math.round((W-140)/34);
+  for(const y of [38,H-50])for(let i=0;i<=ornaments;i++){
+    const x=70+Math.round(i*(W-140)/ornaments);gem(x,y,3,ochre);gem(x,y,2,ivory);dot(x,y,'#5a9a8c');
+  }
+  for(const x of [48,W-48])for(let i=0;i<4+Math.floor(dy/28);i++){
+    gem(x,60+i*28,3,ochre);gem(x,60+i*28,2,ivory);
+  }
+  function compass(x,y,r){
+    ring(x,y,r,ochre);ring(x,y,r-1,ivory);
+    ring(x,y,r-4,fade);ring(x,y,r-9,ochre);ring(x,y,r-11,ivory);
+    for(let i=0;i<32;i++){
+      const a=Math.PI*i/16,dx=Math.cos(a),dy=Math.sin(a);
+      const mark=(d,s=0)=>[x+dx*d-dy*s,y+dy*d+dx*s];
+      path(...mark(r-8),...mark(r-6),ochre);
+      if(i%4)continue;
+      gem(...mark(r-4),2,ochre);dot(...mark(r-4),ivory);
+      const len=i%8?r*.48:r*.74;
+      for(let j=-5;j<=5;j++)path(...mark(5,j),...mark(len),j<0?'#f8eabd':ochre);
+      path(...mark(6,-5),...mark(len),ochre);
+    }
+    gem(x,y,11,ochre);gem(x,y,9,ivory);gem(x,y,6,fade);gem(x,y,3,ivory);
+  }
+  c.save();c.globalAlpha=.67;compass(W/2,dy?H/2:102,47);c.restore();
+  c.save();c.translate(dx/2,dy/2);
+  for(const x of [88,392]){
+    ring(x,107,20,ochre);ring(x,107,18,ivory);ring(x,107,14,'#cbaa7844');
+    for(let i=0;i<4;i++)gem(x+20*Math.cos(Math.PI*i/2),107+20*Math.sin(Math.PI*i/2),2,ochre);
+  }
+  c.restore();
+  function pillar(x,y,r=1){
+    c.save();c.translate(x,y);c.scale(r,r);
+    oval(3,0,14,4,'#425e4770');
+    for(const [a,b,w,h,k] of [[-10,-8,20,9,'#a09679'],[-9,-10,18,6,'#d3b987'],[-6,-26,12,17,'#c7b99b'],[-8,-26,16,5,'#b39975'],[-9,-31,18,7,'#ddd0a7']]){
+      box(a-1,b-1,w+2,h+2,'#746c59');brick(a,b,w,h,k,'#fff4ce','#998869');
+    }
+    box(-4,-20,2,9,'#eee2b9');box(3,-20,2,9,'#a99976');
+    box(-6,-30,12,2,'#fff6d4');gem(0,-16,3,'#ad855b');gem(0,-16,2,'#59b6a8');
+    for(let i=0;i<12;i++)box(int(9)-9,int(6)-8,2,2,pick(['#62a049','#adcd50']));
+    c.restore();
+  }
+  for(const x of [110,W-110])pillar(x,38);
+  for(const x of [W/2-41,W/2+41]){pillar(x,36,.72);pillar(x,191+dy,.72)}
+  for(const x of [45,W-45])pillar(x,157+dy,.85);
+  function bushes(x,y,r){
+    oval(x,y,r,r*.55,'#225d50');
+    for(let i=0;i<18;i++){
+      const a=rnd()*6.28,u=x+rnd()*r*Math.sin(a),v=y+rnd()*r*.53*Math.cos(a);
+      oval(u,v,3,2,'#328553');box(u-2,v-2,4,2,pick(['#a6db56','#89ca51','#67ae46']));
+    }
+  }
+  function tree(x,y,r){
+    oval(x+6,y+r*.75,r+3,r*.42,'#2c725b52');
+    brick(x-5,y,10,r,'#a36739','#f1b55a','#613c34');
+    box(x-3,y,2,r,'#ce8e48');box(x-7,y+r-1,14,2,'#6d5732');
+    function tuft(x,y,r,tone){
+      const pal=['#224e44','#256e4e','#368e51','#59ac49','#7fc947','#a0df50','#c8ed71','#eef99a'];
+      oval(x,y+1,r,r*.85,pal[tone]);
+      oval(x-1,y-2,r-1,r*.72,pal[tone+1]);
+      for(let i=0;i<r*2;i++){
+        const dx=int(2*r)-r,dy=Math.floor(Math.sqrt(r*r-dx*dx)*-.6)+int(r*.8)-3;
+        box(x+dx,y+dy,2+int(3),1+int(3),pal[tone+1+int(2)]);
+      }
+      for(let i=0;i<r;i++){
+        const dx=int(2*r)-r,dy=Math.floor(Math.sqrt(r*r-dx*dx)*-.65)-int(3);
+        box(x+dx,y+dy,2+int(2),2,pal[tone+3]);
+      }
+    }
+    oval(x,y,r,r*.85,'#1c674e');
+    for(let j=0;j<3;j++)for(let i=0;i<9;i++){
+      const a=i*6.28/9+.31*j, d=r*(.88-.26*j);
+      tuft(x+Math.sin(a)*d,y+Math.cos(a)*d*.76-5*j,Math.ceil(r*.39),j+int(2));
+    }
+    tuft(x-2,y-r*.53,r*.52,4);
+  }
+  function flowers(x,y,n){
+    for(let i=0;i<n;i++){
+      const u=x+int(30)-15,v=y+int(9)-4;
+      box(u,v,1,3,'#437f40');dot(u+1,v+1,'#c1dc56');
+      if(i%2===0){cross(u,v-1,pick(['#ffffe7','#ffd369','#fff7fa','#ff9070']),1);dot(u,v-1,'#fe9a48')}
+    }
+  }
+  for(const dir of [1,-1]){
+    c.save();if(dir<0){c.translate(W,0);c.scale(-1,1)}
+    for(const p of [[14,62,14],[31,73,9],[42,42,19],[71,27,12],[126,25,10],[182,24,9],[48,171,14],[95,179,11],[162,179,9],[20,193,20]])bushes(p[0],p[1]+(p[1]>140?dy:0),p[2]);
+    for(const p of [[7,36,32],[73,3,24],[31,11,35],[49,211,29],[9,179,30],[92,223,20]])tree(p[0],p[1]+(p[1]>140?dy:0),p[2]);
+    for(const [x,y] of [[36,67],[77,29],[132,27],[174,28],[75,177],[136,176],[175,180],[44,163],[32,125]])flowers(x,y+(y>140?dy:0),18);
+    c.restore();
+  }
+  for(const x of [W/2-41,W/2+41]){
+    gem(x,163+dy,5,'#805f44');gem(x,162+dy,4,'#fdad44');gem(x,161+dy,2,'#fff785');cross(x-1,160+dy,'#ffffd4',1);
+  }
+  const spark=Array.from({length:95},()=>[int(W),int(H),rnd()*10]).filter(([x,y])=>y<20||y>H-22||x<20||x>W-20);
+  const leaves=Array.from({length:15},()=>[int(W),int(H),rnd()*6]);
+  function alive(t){
+    for(const [x,y,z] of spark) if(Math.sin(t/13+z)>.74)cross(x,y,'#f1ffe2',Math.sin(t/13+z)>.95?2:1);
+    for(const [i,x] of [110,W-110].entries()){
+      const color=i?['#b44834','#e75c35','#ff9353']:['#126271','#15979b','#54d4be'];
+      box(x-1,-1,3,16,'#785037');box(x,-1,1,16,'#ffde80');
+      for(let j=0;j<26;j++){
+        const u=x+(i?-1:1)*(j+1), v=3+Math.round(1.6*Math.sin(t/12-j*.32)+j*.09);
+        box(u,v,1,16-Math.max(0,j-17),color[0]);box(u,v+1,1,13-Math.max(0,j-17),color[1]);dot(u,v+2,color[2]);
+        dot(u,v+12-Math.max(0,j-17),'#ffe593');
+      }
+      gem(x+(i?-1:1)*9,10+Math.sin(t/12-2)*2,3,'#ffeb9d');
+    }
+    for(const [x,y,s] of leaves){
+      const u=(x+t*.22+Math.sin(s+t*.04)*5)%W,v=(y+t*.12)%H;
+      box(u+2,v+4,3,1,'#5c6b3733'); box(u,v,3,1,'#8fc837');dot(u+1,v-1,'#dbec74');
+    }
+  }
+  function flame(x,y,h,t,s){
+    const w=Math.max(2,Math.round(h*.32)),shift=Math.sin(t*.14+s);
+    for(let i=0;i<h;i++){
+      const f=i/h, r=Math.max(0,Math.floor(w*(1-f)**.68+Math.sin(f*7+t*.25+s)*.8));
+      const dx=Math.round(shift*(f*f*4)+Math.sin(f*9+t*.16+s)*f*1.6);
+      box(x+dx-r,y-i,2*r+1,1,'#cc3820');
+      if(r>0)box(x+dx-r+1,y-i,2*r-1,1,f>.68?'#ff6b16':'#ff8812');
+      if(f<.64)box(x+dx-r/2,y-i,r+1,1,'#ffda37');
+      if(f<.35)box(x+dx-1,y-i,2,1,'#fff7aa');
+    }
+  }
+  function ground(z,other,t){
+    if(!z || t<z.start || t>=z.end)return;
+    const age=t-z.start, fire=z.kind==='fire',x=Math.round(z.x*S),y=Math.round(z.y*S);
+    const r=Math.max(2,Math.round(z.r*S)),k=Math.max(0,1-age/23);
+    c.save();
+    if(z.cuts?.length){
+      // 交叠部分提前结束。归并同一地块的多次抵消，避免重复剪裁。
+      const removed=new Set();
+      c.beginPath();c.rect(0,0,W,H);
+      for(const tile of z.cuts){
+        const key=tile.y*512+tile.x;
+        if(t>=tile.end && !removed.has(key)){
+          removed.add(key);c.rect(tile.x*2,tile.y*2,2,2);
+        }
+      }
+      if(removed.size===z.tiles){c.restore();return}
+      c.clip('evenodd');
+    }
+    // 重叠区的有效时间直接来自裁判，冰火不同步落地也不会把过期的火画回来。
+    if(other && t>=other.start && t>=z.overlapEnd){
+      c.beginPath();c.rect(0,0,W,H);c.arc(other.x*S,other.y*S,S*other.r,0,Math.PI*2);
+      c.clip('evenodd');
+    }
+    c.globalAlpha=Math.min(1,(z.end-t)/24);
+    const wobble=Math.sin(t*.18+x);
+    if(!fire){
+      oval(x,y+1,r,r,'#3089ad');oval(x,y,r,r,'#8df2fe');oval(x,y,r-1,r-1,'#57cbed');
+      for(let i=0;i<r*1.5;i++){
+        const a=i*2.4,d=(i%8)/9*r;
+        const u=x+Math.cos(a)*d,v=y+Math.sin(a)*d;
+        path(u-2,v+1,u+1,v-1,i%3?'#9fefff':'#d9ffff');
+      }
+      const h=3+r*.47;
+      for(let j=0;j<h;j++)box(x-j*.25,y-j,Math.max(1,Math.min(j+1,h-j)*.65),1,j<h*.45?'#489bc7':'#ddffff');
+      cross(x+r*.4,y-r*.5,'#fff',wobble>0?2:1);
+    } else {
+      oval(x,y,r,r,'#d5572955');oval(x,y,r,r*.85,'#c54320');
+      oval(x,y,r-1,r*.8,'#fa6e16');oval(x,y,r-2,r*.6,'#ffbf24');
+      glow(c,x,y-3,r*2.3,'#ff8500',.42);
+      const n=Math.max(2,Math.floor(r*.48));
+      for(let i=0;i<n;i++){
+        const u=(i/(n-1)-.5)*1.5;
+        flame(x+r*u,y+Math.cos(i*5)*r*.21,(r*.66+3)*(1+Math.sin(t*.11+x+i*2)*.23),t,x+i);
+      }
+      flame(x,y+2,Math.min(29,r*1.2+4+k*r),t,x+4);
+      if(r>6)flame(x+r*.16,y+r*.49,6+r*.5,t,x);
+    }
+    if(k>0){
+      ring(x,y,r*(1.7-k*.65),fire?'#ff7830':'#40a9ce',1,0,4);
+      ring(x,y,r*(1.7-k*.65)-1,'#fff8cd',1,0,4);
+    }
+    for(let i=0;i<Math.max(3,r*.6);i++){
+      const n=(t+17*i+x)%31,u=x+Math.cos(x+i*12.7+n/15)*(r+2),v=y-2-n*(.42+r*.019);
+      box(u,v,n<14?2:1,2,fire?(i%2?'#ff6519':'#ffe465'):'#ecffff');
+    }
+    c.restore();
+  }
+  function mage(actor,i,t,hit,sliding,ghost=false){
+    const x=actor.x*S,y=actor.y*S;
+    const moving=Math.hypot(actor.vx,actor.vy)>.15;
+    c.save();
+    if(ghost)c.globalAlpha=.29;
+    oval(x,y+8,11,4,'#7b633d44');
+    oval(x,y+8,9,3,'#644c3c55');
+    if(hit)glow(c,x,y,23,'#ff681e',.76);
+    if(sliding){
+      for(let j=0;j<7;j++)box(x+6+(j*5+t)%17,y+7-j%4,3,1,'#eaffff');
+      ring(x,y+7,13,'#52e2fb',.33);
+    }
+    c.translate(x,y-2+(moving?-1.4*Math.abs(Math.cos(t*.33)):.75*Math.sin(t*.12+i)));
+    if(actor.flip)c.scale(-1,1);
+    if(terrain)c.scale(1.23,1.23);
+    sprite(c,i,t,moving);
+    c.restore();
+  }
+  function projectile(o,t){
+    const x=o.x*S,y=o.y*S,fire=o.kind==='fire';
+    const r=Math.max(2,Math.round(o.radius*S)),d=Math.atan2(o.vy,o.vx);
+    const colors=fire?['#9e321f','#ef4a16','#ff9023','#ffdf52','#ffffc5']:['#1763a3','#168bd5','#44ceff','#96f1ff','#f7ffff'];
+    if(o.vx || o.vy)for(let i=0;i<14;i++){
+      const s=(i*7+t*.6)%23,h=3*Math.sin(i*12.31+t*.06);
+      const u=x-(s+r*.47)*Math.cos(d)+h*Math.sin(d),v=y-(s+r*.47)*Math.sin(d)-h*Math.cos(d);
+      box(u,v,Math.max(1,4-s/6),Math.max(1,4-s/6),colors[1+i%3]);
+    }
+    if(fire){
+      // 同源火球保留炽热的核心。轨道、倒钩、余烬与地面符号标明各自行为。
+      if(o.visual==='焰环'||o.visual==='地雷'){
+        const mine=o.visual==='地雷',radius=mine?Math.sqrt(o.energy/5)*S:r+6;
+        ring(x,y,radius,'#943a48',mine?.7:1,t*.4,4);
+        for(let j=0;j<(mine?4:3);j++){
+          const a=j*Math.PI*2/(mine?4:3)+(mine?0:t*.13);
+          const u=x+radius*Math.cos(a),v=y+radius*Math.sin(a)*(mine?.7:1);
+          gem(u,v,3,'#96392d');gem(u,v,2,'#ffd447');
+        }
+      }else if(o.visual==='追焰'){
+        for(const sign of [-1,1]){
+          const a=d+sign*.73,u=x+(r+6)*Math.cos(a),v=y+(r+6)*Math.sin(a);
+          path(u,v,u-6*Math.cos(d),v-6*Math.sin(d),'#b53128');
+          path(u,v,u-5*Math.cos(a),v-5*Math.sin(a),'#fffac9');
+        }
+      }else if(o.visual==='火径'||o.visual==='连焰'){
+        for(let j=1;j<=3;j++){
+          const u=x-(r+j*6)*Math.cos(d),v=y-(r+j*6)*Math.sin(d);
+          gem(u,v,5-j,'#c73c27');gem(u,v,4-j,'#ffff8d');
+        }
+      }else if(o.visual==='炎爆'){
+        for(let j=0;j<8;j++){
+          const a=j*Math.PI/4+t*.045;
+          gem(x+(r+1)*Math.cos(a),y+(r+1)*Math.sin(a),3,'#ec3523');
+        }
+      }
+    }
+    glow(c,x,y,26,colors[2],.9);
+    if(!fire){
+      c.save();c.translate(x,y);c.rotate(d);
+      const size=r+3;
+      for(let j=0;j<3;j++){
+        const w=size-j*2;
+        ArcaneArt.poly(c,[[w*1.6,0],[-w*.5,-w*.85],[-w*1.15,0],[-w*.5,w*.85]],colors[j*2]);
+      }
+      path(-r,0,r+3,0,'#faffff');c.restore();
+      if(o.merged)ring(x,y,r+6,'#2967c8',1,t,4);
+      return;
+    }
+    oval(x,y,r+1,r+1,colors[0]);oval(x,y,r,r,colors[1]);
+    oval(x,y-1,r-1,r-1,colors[2]);oval(x-1,y-1,r*.68,r*.68,colors[3]);
+    if(fire)flame(x,y+1,r+5,t,1);
+    gem(x-1,y-2,Math.max(1,Math.floor(r*.5)),colors[4]);
+    cross(x-2,y-3,'#fff',2);
+    if(o.merged){ring(x,y,r+4,'#be5024',1,t,5);ring(x,y,r+5,'#fff1a7',1,t,5)}
+  }
+  // 原生石障。八角岩台的底座对应碰撞范围，苔藓与断纹在重播时不随帧抖动。
+  function outcrop(o){
+    const r=Math.round(o.r*S);
+    c.save();c.translate(Math.round(o.x*S),Math.round(o.y*S));
+    const slab=(size,offset,fill)=>{
+      const h=Math.round(size*.72);
+      for(let j=-h;j<=h;j++){
+        const w=size-Math.max(0,Math.abs(j)-Math.round(h*.4));
+        box(-w,j+offset,w*2+1,1,fill);
+      }
+    };
+    oval(3,7,r+3,r*.68,'#5b553c52');
+    slab(r,4,'#404959');slab(r-1,3,'#727788');slab(r-2,1,'#a5aaae');
+    slab(r-3,0,'#475462');slab(r-4,-1,'#788998');
+    box(-r*.49,1,3,7,'#bcc4bc');box(-r*.22,2,2,6,'#5d6770');
+    box(r*.34,2,3,6,'#525e6b');
+    slab(r-1,-5,'#485463');slab(r-2,-6,'#98a6ab');slab(r-2,-8,'#f9f1ce');
+    slab(r-3,-8,'#c5cebd');slab(r-5,-8,'#89999b');slab(r-6,-8,'#e2ddc4');
+    gem(0,-8,6,'#ac895a');gem(0,-8,5,'#ffe8a0');gem(0,-8,4,'#337671');
+    gem(0,-8,2,'#6ce1c4');box(-1,-10,2,2,'#f3ffdc');
+    path(4,-4,8,-2,'#536c71');path(8,-2,9,1,'#536c71');
+    for(const [a,b] of [[-r+3,-10],[-r+6,-13],[-r+6,-5],[-r+5,-2],[r-6,5],[r-2,3],[r-4,7]]){
+      box(a-2,b,6,4,'#437152');box(a-2,b-1,5,3,'#75a947');box(a-1,b-2,3,2,'#bedc68');
+    }
+    if(o.hp<o.maxHP*.6){
+      path(-3,-8,-6,-4,'#4b5762');path(-6,-4,-4,1,'#4b5762');path(-4,1,-6,6,'#4b5762');
+    }
+    box(-r,r+2,2*r,3,'#475054');box(1-r,r+2+1,(2*r-2)*o.hp/o.maxHP,1,'#ffce60');
+    c.restore();
+  }
+  function boulder(o){
+    if(o.natural)return outcrop(o);
+    const x=Math.round(o.x*S),y=Math.round(o.y*S);
+    const r=Math.round(o.r*S);
+    oval(x+2,y+3,r+2,r*.74,'#51382755');
+    oval(x,y,r,r,'#524956');
+    oval(x,y-1,r-1,r-2,'#7f7580');
+    oval(x-2,y-3,r-3,r-4,'#a7a4ae');
+    box(x-r+3,y-5,r,3,'#dfdbca');box(x-r+4,y-6,r-2,1,'#eaf0dc');
+    path(x,y-1,x+2,y+3,'#594957');path(x+2,y+3,x+r-2,y,'#594957');
+    for(let j=0;j<r;j+=2)box(x-r+3+j,y-7+(j%3),3,2,j%4?'#96c450':'#4a944c');
+    box(x-r,y+r+1,2*r,2,'#584c4b');box(x-r,y+r+1,2*r*o.hp/o.maxHP,1,'#ffc768');
+  }
+  function wake(o,t){
+    const rock=o.kind==='rock',ice=o.kind==='ice',v=Math.hypot(o.vx,o.vy);
+    if(v<3)return;
+    const length=Math.min(42,4+v*1.1),w=rock?3:Math.min(7,o.radius*S*.7);
+    c.save();c.translate(o.x*S,o.y*S+(rock?5:0));c.rotate(Math.atan2(o.vy,o.vx));
+    for(let j=0;j<3;j++){
+      const a=w*(1-j*.32),b=length*(1-j*.24);
+      c.globalAlpha=.43+.15*j;
+      const color=(rock?['#ae7846','#f0ba73','#ffe1a8']:ice?['#297bc9','#67eeff','#faffff']:['#d53819','#ff8f14','#fff284'])[j];
+      ArcaneArt.poly(c,[[-b,0],[-b*.33,-a],[0,-a],[0,a],[-b*.33,a]],color);
+    }
+    if(rock)for(let i=0;i<6;i++)gem(-((t+i*7)%length),i%2?4:-4,1,'#865233');
+    c.restore();
+  }
+  function burst(e,t){
+    const p=e.at??e.point,age=t-e.tick;
+    if(!p||age<0||age>16)return;
+    const k=age/16,x=p.x*S,y=p.y*S,r=(p.r??1.3)*S;
+    const ice=p.kind==='ice',fire=p.kind==='fire';
+    const color=ice?'#28abdf':fire?'#f75b16':e.type==='merge'?'#8a48c5':'#ad7140';
+    c.save();c.globalAlpha=1-k*k;
+    const wave=5+(r+9)*(1-(1-k)**3);
+    ring(x,y,wave,color,1,t,5);ring(x,y,wave-1,'#fffde3',1,t,5);
+    for(let j=0;j<10;j++){
+      const angle=j*Math.PI/5;
+      const u=Math.cos(angle),v=Math.sin(angle),d=wave+(j%3)*4*k;
+      const ax=x+u*d,ay=y+v*d;
+      path(ax,ay,ax+u*6*(1-k),ay+v*6*(1-k),color);
+      if(ice)cross(ax,ay,'#ecffff',2);else gem(ax,ay,k<.6?2:1,fire?'#fff792':'#ffefd4');
+    }
+    c.restore();
+  }
+  return function draw(canvas,data,frame,id,state,recent=[]){
+    c=canvas.getContext('2d');
+    const f=state??data.frames[frame],t=f.tick;
+    c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    c.imageSmoothingEnabled=false;
+    if(f.stage && terrain)terrain.paint(c,plate,f);
+    else{c.drawImage(plate,0,0);alive(t)}
+    // 仅画已经实际走过的轨迹。手动回放时按同一帧重绘。
+    if(id==='ring' && f.energy>0){
+      for(let i=12;i<t;i+=3){
+        const o=data.frames[i].orbs[0];
+        if(o){dot(o.x*S,o.y*S,'#e88f38');dot(o.x*S,o.y*S-1,'#fff2a5')}
+      }
+    }
+    if(id==='mine' && f.energy>0 && t>=132)ring(31*S,f.actors[0].y*S,2.6*S,'#c04d26',1,t,4);
+    for(const z of f.zones){ground(z.ice,z.fire,t);ground(z.fire,z.ice,t)}
+    if(id==='match'){
+      for(const o of f.rocks){
+        if(o.bridge && terrain)terrain.stone(c,o);
+        else{wake(o,t);boulder(o)}
+      }
+      for(const e of recent)burst(e,t);
+      for(const o of f.orbs)wake(o,t);
+      // 新球在角色中心凝聚，保持角色轮廓清晰。
+      for(const o of f.orbs)projectile(o,t);
+      const flip=f.actors[0].x>f.actors[1].x;
+      f.actors.forEach((a,i)=>{
+        const x=a.x*S,y=a.y*S;
+        ring(x,y+8,12,i?'#cf5428':'#1b80bd',.38);
+        const event=recent.find(e=>e.side===i&&['create','push','exchange'].includes(e.type));
+        if(event && t-event.tick<15){
+          const k=(t-event.tick)/15,direction=(i===0)!==flip?1:-1;
+          const color=event.type==='exchange'?'#ae2b5f':event.type==='push'?'#078687':i?'#da4d18':'#234cbd';
+          c.save();c.globalAlpha=1-k;
+          ring(x,y+7,13+k*9,color,.58,t,5);
+          for(let j=0;j<3;j++)cross(x+direction*(13+k*10),y-5+(j-1)*7,'#fffed6',2);
+          c.restore();
+        }
+        mage({...a,flip},i,t,a.hit,a.ice);
+        if(a.hit)cross(x+10,y-10-(t%15)*.54,'#e14f26',2);
+      });
+      // 明示施法进度，色环随物理帧推进。
+      f.casting?.forEach((spell,i)=>{
+        if(!spell?.total)return;
+        const a=f.actors[i],x=a.x*S,y=a.y*S+7;
+        const color=spell.type==='push'?'#fff9bc':spell.kind==='fire'?'#ff8b3c':spell.kind==='ice'?'#65faff':'#fff2c5';
+        for(let k=0;k<spell.elapsed/spell.total*40;k++){
+          const angle=k*Math.PI/20;
+          box(x+16*Math.cos(angle),y+6*Math.sin(angle),2,2,'#305860');
+          dot(x+16*Math.cos(angle),y+6*Math.sin(angle),color);
+        }
+      });
+      return;
+    }
+    if(id==='slide'&&t>=240)mage({...f.actors[1],x:f.baseline},1,t,false,false,true);
+    mage(f.actors[0],0,t,false,false);
+    mage(f.actors[1],1,t,f.damage>0,f.ice);
+    for(const o of f.orbs)projectile(o,t);
+    if(f.damage>0 && t%30<24){
+      const u=f.actors[1].x*S+10,v=f.actors[1].y*S-10-(t%30)*.4;
+      cross(u,v,'#de4926');cross(u-4,v-6,'#ff952f',1);
+    }
+    if(id==='clash' && data.events[1]){
+      const age=t-data.events[1].tick;
+      if(age>=0&&age<55)for(let i=0;i<14;i++){
+        const u=240+Math.cos(i*2.4)*17+age*.12,v=108+Math.sin(i*2.4)*13-age*.64;
+        oval(u,v,2+Math.floor(age*.08),3,'rgba(255,255,247,'+(1-age/55)*.84+')');
+      }
+    }
+  };
+}
+
+function mount(root,inline){
+  const {spells,simulate}=require('./scenes.cjs');
+  const el=Object.fromEntries([...root.querySelectorAll('[data-el]')].map(e=>[e.dataset.el,e]));
+  const hints={
+    ring:'绕行施力，沿圆周留下地火',chain:'匀速飞行，等间隔释放',road:'沿飞行轨迹逐段铺火',slide:'沿路结冰，观察刹停距离',
+    mine:'在中央刹停，靠近才触发',blast:'到达烬羽的位置再释放',clash:'交叠的冰与火等量抵消',share:'融合后各自释放己方份额'
+  };
+  glyph(el.book,'book');
+  el.old.hidden=inline;
+  const draw=courtyard(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let preset,data,frame=0,playing=false,first=true,speed=1,last=0,rest=0,request=0,watch=0;
+  let sound=null,enabled=false;
+  function tone(hz,volume=.022,duration=.18){
+    if(!sound || !enabled || sound.state!=='running')return;
+    const osc=sound.createOscillator(),gain=sound.createGain(),now=sound.currentTime;
+    osc.type='triangle';osc.frequency.value=hz;
+    gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.013);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    osc.connect(gain);gain.connect(sound.destination);osc.start(now);osc.stop(now+duration+.02);
+  }
+  const seconds=n=>(n/60).toFixed(2);
+  const fmt=n=>Number(n.toFixed(1));
+  function paintRange(input){
+    input.style.setProperty('--pct',100*(+input.value-input.min)/(input.max-input.min)+'%');
+  }
+  function drawFrame(n){
+    frame=Math.max(0,Math.min(n,data.maxTick));
+    const f=data.frames[frame],b=f.actors[1];
+    draw(el.canvas,data,frame,preset.id);
+    el.hp.textContent=String(Math.ceil(b.hp));
+    el.life.style.width=b.hp+'%';
+    el.rival.style.left=(50+(b.x/60*100-50)*(root.clientWidth<=640?1.19:1))+'%';
+    el.rival.style.bottom=(59.5-(b.y-13.6)*8/216*100)+'%';
+    el.time.value=frame;paintRange(el.time);
+    el.clock.textContent=seconds(frame)+' / '+seconds(data.maxTick)+'s';
+    el.energy.textContent=fmt(f.energy)+' / '+data.initial;
+    el.meter.setAttribute('aria-valuenow',f.energy);
+    el.fill.style.width=(f.energy/data.initial*100)+'%';
+    el.fill.style.background=preset.id==='slide'?'#258cbd':'#f09c38';
+    el.count.textContent='已释放 '+f.count+' 次';
+    const o=f.orbs[0];
+    el.ledger.textContent=preset.id==='share' && o?.merged?'星弦 '+fmt(o.portion[0])+' · 烬羽 '+fmt(o.portion[1]):
+      '已释放 '+fmt(f.released)+' · 总质量 '+fmt(f.energy/5);
+    if(!el.guide.hidden){
+      const velocity=o?fmt(Math.hypot(o.vx,o.vy)):0;
+      el.stats.textContent='星弦已用 '+fmt(f.spent)+' MP　球速 '+velocity+' 格/秒　烬羽损失 '+fmt(100-b.hp)+' HP'+
+        (preset.id==='slide'?'　额外滑行 '+fmt(f.baseline-b.x)+' 格':'')+(f.cancelled?'　空中抵消 '+f.cancelled+' 点':'');
+    }
+  }
+  function activity(active){
+    playing=active;
+    el.play.classList.toggle('sun-on',playing);
+    el.playtxt.textContent=playing?'暂停':first?'演示':frame===data.maxTick?'重播':'播放';
+    cancelAnimationFrame(request);
+    if(active){last=performance.now();rest=0;request=requestAnimationFrame(animate)}
+  }
+  function animate(now){
+    if(!playing)return;
+    rest+=Math.min(100,Math.max(0,now-last))*.06*speed;last=now;
+    const steps=Math.floor(rest);
+    if(steps){
+      rest-=steps;
+      const old=data.frames[frame].count;
+      drawFrame(frame+steps);
+      const count=data.frames[frame].count;
+      if(count>old)tone((data.events[count-1].kind==='ice'?660:330)*[1,1.25,1.5,2,1.5][(count-1)%5]);
+      if(frame===data.maxTick){activity(false);return}
+    }
+    request=requestAnimationFrame(animate);
+  }
+  function save(){
+    if(!inline || !window.openai?.setWidgetState)return;
+    window.openai.setWidgetState({modelContent:{spell:preset.name,amount:+el.amount.value,interval:seconds(+el.gap.value)},
+      privateContent:{id:preset.id,frame,speed,amount:+el.amount.value,gap:+el.gap.value,guide:!el.guide.hidden}})?.catch(()=>{});
+  }
+  function seek(t){first=false;drawFrame(t);activity(false);save()}
+  function launch(){
+    first=false;drawFrame(0);activity(true);tone(440);save();
+  }
+  function toggle(){
+    if(first || frame===data.maxTick)return launch();
+    activity(!playing);save();
+  }
+  function rebuild(){
+    data=simulate(preset.id,+el.amount.value,+el.gap.value);
+    el.time.max=data.maxTick;
+    el.meter.setAttribute('aria-valuemax',data.initial);
+    el.anum.textContent=el.amount.value+' 点';
+    el.gnum.textContent=seconds(el.gap.value)+' s';
+    el.formula.textContent='release(球, '+el.amount.value+')  ·  '+
+      (preset.id==='share'?'烬羽在 '+seconds(+el.gap.value)+' 秒后释放 20 点':preset.id==='clash'?'冰球延迟 '+seconds(+el.gap.value)+' 秒发射':'每隔 '+seconds(+el.gap.value)+' 秒尝试释放，余量不足时只释放余量');
+    paintRange(el.amount);paintRange(el.gap);
+    el.log.replaceChildren();el.ticks.replaceChildren();
+    for(const e of data.events){
+      const mark=document.createElement('i');
+      mark.style.left=100*e.tick/data.maxTick+'%';
+      if(e.kind==='ice')mark.style.background='#329ac2';
+      el.ticks.append(mark);
+      const button=document.createElement('button');
+      button.textContent=seconds(e.tick)+'s · '+(e.kind==='ice'?'冰':'火')+' '+e.amount;
+      button.dataset.kind=e.kind;
+      button.onclick=()=>{seek(e.tick);el.canvas.scrollIntoView({block:'nearest'})};
+      el.log.append(button);
+    }
+    drawFrame(frame);
+  }
+  function choose(s,autoplay,settings={}){
+    cancelAnimationFrame(watch);
+    preset=s;
+    for(const button of el.spells.children) button.setAttribute('aria-pressed',button.dataset.spell===s.id);
+    el.title.textContent=s.name;el.info.textContent=s.info;
+    el.desc.textContent=hints[s.id];
+    const pair=['share','clash'].includes(s.id);
+    el.alabel.textContent=s.id==='share'?'星弦释放':'每次释放';
+    el.glabel.textContent=s.id==='share'?'双方间隔':s.id==='clash'?'冰球延迟':'释放间隔';
+    el.amount.setAttribute('aria-label',el.alabel.textContent);el.gap.setAttribute('aria-label',el.glabel.textContent);
+    el.amount.max=s.id==='share'?30:50;
+    el.amount.value=settings.amount??s.amount;
+    el.gap.min=pair?30:3;el.gap.max=pair?150:72;el.gap.value=settings.gap??s.gap;
+    el.speed.textContent=speed+'×';
+    el.canvas.setAttribute('aria-label','像素庭院演示 · '+s.name+'，'+hints[s.id]);
+    frame=settings.frame??s.focus;
+    rebuild();
+    first=settings.frame==null;
+    if(autoplay && !reduced)launch();else activity(false);
+    el.status.textContent='当前招式 '+s.name;
+  }
+  for(const s of spells){
+    const b=document.createElement('button'),icon=document.createElement('canvas');
+    icon.width=icon.height=32;icon.setAttribute('aria-hidden','true');
+    glyph(icon,s.id);
+    b.dataset.spell=s.id;b.append(icon,document.createTextNode(s.name));
+    b.onclick=()=>{choose(s,true);save()};
+    el.spells.append(b);
+  }
+  function guide(open){
+    el.guide.hidden=!open;el.manual.setAttribute('aria-expanded',open);
+    if(open)drawFrame(frame);
+  }
+  el.manual.onclick=()=>{
+    guide(el.guide.hidden);
+    if(!el.guide.hidden && !inline)el.guide.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'});
+    save();
+  };
+  el.close.onclick=()=>{guide(false);el.manual.focus();save()};
+  el.play.onclick=toggle;el.replay.onclick=launch;
+  el.speed.onclick=()=>{
+    const rates=[1,0.5,0.25,2];
+    speed=rates[(rates.indexOf(speed)+1)%rates.length];
+    el.speed.textContent=speed+'×';save();
+  };
+  el.time.oninput=()=>seek(+el.time.value);
+  for(const input of [el.amount,el.gap]){
+    input.oninput=()=>{
+      activity(false);first=true;cancelAnimationFrame(watch);
+      watch=requestAnimationFrame(()=>{rebuild();activity(false);save()});
+    };
+    input.onchange=()=>{cancelAnimationFrame(watch);rebuild();activity(false);save()};
+  }
+  el.reset.onclick=()=>{choose(preset,false);save()};
+  el.sound.onclick=async()=>{
+    try{
+      if(!sound)sound=new AudioContext();
+      if(sound.state==='suspended')await sound.resume();
+      enabled=!enabled;
+      el.sound.setAttribute('aria-pressed',enabled);
+      el.sound.setAttribute('aria-label',enabled?'关闭音效':'开启音效');
+      el.soundtxt.textContent=enabled?'音效开':'音效关';tone(660);
+    }catch{el.sound.disabled=true;el.soundtxt.textContent='无音效'}
+  };
+  function keys(e){
+    if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('input,button,a'))return;
+    if(e.code==='Space')toggle();
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight')seek(frame+(e.key==='ArrowLeft'?-1:1));
+    else return;
+    e.preventDefault();
+  }
+  (inline?root:document).addEventListener('keydown',keys);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)activity(false)});
+  new ResizeObserver(()=>drawFrame(frame)).observe(root);
+  function restore(state){
+    const ui=state?.privateContent;
+    const s=spells.find(x=>x.id===ui?.id);
+    const safe=s&&Number.isInteger(ui.frame)&&Number.isInteger(ui.amount)&&Number.isInteger(ui.gap);
+    speed=safe&&[.25,.5,1,2].includes(ui.speed)?ui.speed:1;
+    choose(s||spells[0],false,safe?ui:{});
+    guide(Boolean(ui?.guide));
+  }
+  restore(inline?window.openai?.widgetState:null);
+  if(inline)window.addEventListener('openai:set_globals',e=>{
+    if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);
+  });
+}
+
+mount(document.getElementById("arcane-sun"),false);
+})();
+</script>
+</body>
+</html>

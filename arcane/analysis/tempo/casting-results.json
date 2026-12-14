@@ -1,0 +1,1541 @@
+{
+  "preset": {
+    "original": {},
+    "cap": {
+      "cap": true
+    },
+    "noTeleport": {
+      "allow": "none"
+    },
+    "selfOnly": {
+      "allow": "self"
+    },
+    "noTeleportCap": {
+      "allow": "none",
+      "cap": true
+    },
+    "selfOnlyCap": {
+      "allow": "self",
+      "cap": true
+    },
+    "noTeleportSerial": {
+      "allow": "none",
+      "cap": true,
+      "serial": true,
+      "base": 6
+    },
+    "selfOnlySerial": {
+      "allow": "self",
+      "cap": true,
+      "serial": true,
+      "base": 6
+    },
+    "gates": {
+      "cap": true,
+      "warp": true
+    },
+    "serial": {
+      "cap": true,
+      "warp": true,
+      "serial": true,
+      "base": 6
+    },
+    "serialFlash": {
+      "cap": true,
+      "warp": true,
+      "serial": true,
+      "base": 6,
+      "flash": 6
+    },
+    "serialOnly": {
+      "warp": true,
+      "serial": true,
+      "base": 6
+    }
+  },
+  "probes": [
+    {
+      "defense": "still",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": null,
+      "first": 20,
+      "damage": 92,
+      "attackMP": 13.1,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.1,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "wall",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": 20,
+      "damage": 92,
+      "attackMP": 13.1,
+      "defenseMP": 1,
+      "failed": [],
+      "beforeContact": [
+        {
+          "kind": "rock",
+          "x": 51.95950849718748,
+          "y": 17.5,
+          "vx": 110.80000000000001,
+          "vy": 0,
+          "r": 0.2795084971874737,
+          "mass": 1,
+          "hp": 1,
+          "maxHP": 1
+        },
+        {
+          "kind": "rock",
+          "x": 53.47049150281253,
+          "y": 17.5,
+          "vx": 0,
+          "vy": 0,
+          "r": 0.2795084971874737,
+          "mass": 1,
+          "hp": 1,
+          "maxHP": 1
+        }
+      ],
+      "push": 1
+    },
+    {
+      "defense": "still",
+      "warp": false,
+      "delay": null,
+      "serial": true,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": null,
+      "first": 32,
+      "damage": 92,
+      "attackMP": 13.1,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 13
+    },
+    {
+      "defense": "step",
+      "warp": false,
+      "delay": null,
+      "serial": true,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 14,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.1,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 13
+    },
+    {
+      "defense": "wall",
+      "warp": false,
+      "delay": null,
+      "serial": true,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 14,
+      "first": 32,
+      "damage": 92,
+      "attackMP": 13.1,
+      "defenseMP": 1,
+      "failed": [],
+      "push": 13
+    },
+    {
+      "defense": "still",
+      "warp": true,
+      "delay": 12,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": null,
+      "first": 14,
+      "damage": 92,
+      "attackMP": 14.6,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": true,
+      "delay": 12,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": 14,
+      "damage": 89.4,
+      "attackMP": 14.6,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "wall",
+      "warp": true,
+      "delay": 12,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.1,
+      "defenseMP": 1,
+      "failed": [
+        "传送落点被阻挡"
+      ],
+      "push": 1
+    },
+    {
+      "defense": "flash",
+      "warp": true,
+      "delay": 12,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 14.6,
+      "defenseMP": 5.5,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "still",
+      "warp": true,
+      "delay": 18,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": null,
+      "first": 20,
+      "damage": 92,
+      "attackMP": 13.5,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": true,
+      "delay": 18,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": 20,
+      "damage": 32.5,
+      "attackMP": 13.5,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "wall",
+      "warp": true,
+      "delay": 18,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.1,
+      "defenseMP": 1,
+      "failed": [
+        "传送落点被阻挡"
+      ],
+      "push": 1
+    },
+    {
+      "defense": "flash",
+      "warp": true,
+      "delay": 18,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.5,
+      "defenseMP": 5.5,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "still",
+      "warp": true,
+      "delay": 24,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": null,
+      "first": 26,
+      "damage": 92,
+      "attackMP": 13.9,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": true,
+      "delay": 24,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.9,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "wall",
+      "warp": true,
+      "delay": 24,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.1,
+      "defenseMP": 1,
+      "failed": [
+        "传送落点被阻挡"
+      ],
+      "push": 1
+    },
+    {
+      "defense": "flash",
+      "warp": true,
+      "delay": 24,
+      "serial": false,
+      "impulse": 112,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 13.9,
+      "defenseMP": 5.5,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 112,
+      "interval": 6,
+      "reacted": 6,
+      "first": 21,
+      "damage": 71.8,
+      "attackMP": 13.1,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "step",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 60,
+      "interval": 1,
+      "reacted": 2,
+      "first": null,
+      "damage": 0,
+      "attackMP": 7.5,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    },
+    {
+      "defense": "still",
+      "warp": false,
+      "delay": null,
+      "serial": false,
+      "impulse": 60,
+      "interval": 1,
+      "reacted": null,
+      "first": 37,
+      "damage": 50.7,
+      "attackMP": 7.5,
+      "defenseMP": 0,
+      "failed": [],
+      "push": 1
+    }
+  ],
+  "games": {
+    "original": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "5e422060305a5b2b3423c5803930c5b9b19e9340af8d2e1115e29530f7e03a31",
+        "tick": 2,
+        "winner": "astra",
+        "hp": [
+          0,
+          84
+        ],
+        "received": [
+          92,
+          0
+        ],
+        "first": 2,
+        "shifts": [
+          1,
+          1
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          1,
+          6
+        ],
+        "callbacks": [
+          2,
+          2
+        ],
+        "starts": [
+          4,
+          13
+        ],
+        "teleports": 7
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "174c8e2b7ac3383872800a49f73d874f68a28ac4f75618c9861ca74d9fa25fcf",
+        "tick": 2,
+        "winner": "astra",
+        "hp": [
+          84,
+          0
+        ],
+        "received": [
+          0,
+          92
+        ],
+        "first": 2,
+        "shifts": [
+          1,
+          1
+        ],
+        "failed": [
+          0,
+          1
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          10,
+          1
+        ],
+        "callbacks": [
+          2,
+          2
+        ],
+        "starts": [
+          24,
+          4
+        ],
+        "teleports": 13
+      }
+    ],
+    "cap": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "9ee29afdad09afd6257ba6509277c6cfa5937d75604f6d998dfd52c83313d30b",
+        "tick": 19,
+        "winner": "astra",
+        "hp": [
+          0,
+          1
+        ],
+        "received": [
+          6,
+          3
+        ],
+        "first": 2,
+        "shifts": [
+          17,
+          4
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 12,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          4,
+          10
+        ],
+        "callbacks": [
+          19,
+          19
+        ],
+        "starts": [
+          41,
+          33
+        ],
+        "teleports": 38
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "aba0bc976e64b3ab30427cafbfbf45679a510c238b4f744b1ea4a98f81e14a1f",
+        "tick": 11,
+        "winner": "neon",
+        "hp": [
+          0,
+          24
+        ],
+        "received": [
+          6,
+          2
+        ],
+        "first": 2,
+        "shifts": [
+          2,
+          7
+        ],
+        "failed": [
+          0,
+          2
+        ],
+        "exchanges": 8,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          13,
+          1
+        ],
+        "callbacks": [
+          11,
+          11
+        ],
+        "starts": [
+          37,
+          29
+        ],
+        "teleports": 30
+      }
+    ],
+    "noTeleport": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "9b8c9f73655439402f44abf6544fbcc75bfdae852140f477e855ba36d93f2ebd",
+        "tick": 2,
+        "evidence": [
+          {
+            "maxHP": 92,
+            "loss": 92,
+            "actor": [
+              17.006609792165882,
+              17.51101632027647
+            ],
+            "rock": [
+              18.529508497187475,
+              17.5
+            ],
+            "velocity": [
+              -112,
+              0
+            ]
+          },
+          {
+            "maxHP": 84,
+            "loss": 45.3,
+            "actor": [
+              55.012847126718064,
+              17.5
+            ],
+            "rock": [
+              53.85010674904478,
+              16.491465541304457
+            ],
+            "velocity": [
+              0.032463824510544484,
+              111.99999529508963
+            ]
+          }
+        ],
+        "winner": "astra",
+        "hp": [
+          0,
+          38.7
+        ],
+        "received": [
+          92,
+          45.3
+        ],
+        "first": 2,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          0,
+          1
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          1,
+          5
+        ],
+        "callbacks": [
+          2,
+          2
+        ],
+        "starts": [
+          2,
+          8
+        ],
+        "teleports": 0
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "189f635e2f7b8b85fdda8e2b5b4e95556fc689c9c74f952740f464cd1e0eb60b",
+        "tick": 2,
+        "evidence": [
+          {
+            "maxHP": 92,
+            "loss": 92,
+            "actor": [
+              54.99339020783412,
+              17.51101632027647
+            ],
+            "rock": [
+              53.47049150281253,
+              17.5
+            ],
+            "velocity": [
+              112,
+              -1.3716044150450356e-14
+            ]
+          }
+        ],
+        "winner": "astra",
+        "hp": [
+          84,
+          0
+        ],
+        "received": [
+          0,
+          92
+        ],
+        "first": 2,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          2,
+          0
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          9,
+          1
+        ],
+        "callbacks": [
+          2,
+          2
+        ],
+        "starts": [
+          12,
+          2
+        ],
+        "teleports": 0
+      }
+    ],
+    "selfOnly": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "83cbc6a62a516f43b31188244be356f9c6dc1ffaa38bc3a5e9b9112e88c6d361",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          6,
+          6
+        ],
+        "received": [
+          0,
+          0
+        ],
+        "first": null,
+        "shifts": [
+          155,
+          63
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 26,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          2,
+          29
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          174,
+          723
+        ],
+        "teleports": 222
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "a345e40aa3f1d743cd87e1d7808ba37ba248c3edda16f67302a926e0ad83df0c",
+        "tick": 326,
+        "winner": "astra",
+        "hp": [
+          47.8,
+          0
+        ],
+        "received": [
+          22.2,
+          2
+        ],
+        "first": 127,
+        "shifts": [
+          18,
+          47
+        ],
+        "failed": [
+          4,
+          0
+        ],
+        "exchanges": 13,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          27,
+          1
+        ],
+        "callbacks": [
+          326,
+          326
+        ],
+        "starts": [
+          170,
+          61
+        ],
+        "teleports": 69
+      }
+    ],
+    "noTeleportCap": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "86cfa338b28377fe98aba85f7fc85756755f69e3c49f5682c7e2cc834785434d",
+        "tick": 1440,
+        "winner": "neon",
+        "hp": [
+          92,
+          17
+        ],
+        "received": [
+          11,
+          3
+        ],
+        "first": 2,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          16,
+          126
+        ],
+        "exchanges": 19,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          19,
+          28
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          59,
+          386
+        ],
+        "teleports": 0
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "b193e4364e22a753c2de027cbaf3856d1282f9c6155f02f518067ffc8d552e5a",
+        "tick": 979,
+        "winner": "neon",
+        "hp": [
+          0,
+          71
+        ],
+        "received": [
+          4,
+          19
+        ],
+        "first": 2,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          152,
+          17
+        ],
+        "exchanges": 7,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          42,
+          21
+        ],
+        "callbacks": [
+          979,
+          979
+        ],
+        "starts": [
+          290,
+          60
+        ],
+        "teleports": 0
+      }
+    ],
+    "selfOnlyCap": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "83cbc6a62a516f43b31188244be356f9c6dc1ffaa38bc3a5e9b9112e88c6d361",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          6,
+          6
+        ],
+        "received": [
+          0,
+          0
+        ],
+        "first": null,
+        "shifts": [
+          155,
+          63
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 26,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          2,
+          29
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          174,
+          723
+        ],
+        "teleports": 222
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "fc9d187ff30b99848f8f007dbb04ecf726b0ed8102ba8ad5d9d441646f056a6f",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          84,
+          7
+        ],
+        "received": [
+          8,
+          1
+        ],
+        "first": 127,
+        "shifts": [
+          20,
+          158
+        ],
+        "failed": [
+          6,
+          0
+        ],
+        "exchanges": 21,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          38,
+          2
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          609,
+          179
+        ],
+        "teleports": 183
+      }
+    ],
+    "noTeleportSerial": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "0eb1691751cae8e5c3c8e7f0e61a65ca8d8f2af5de756817234b93cb78d5a23b",
+        "tick": 1440,
+        "winner": "draw",
+        "hp": [
+          92,
+          84
+        ],
+        "received": [
+          4,
+          0
+        ],
+        "first": 14,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          3,
+          32
+        ],
+        "exchanges": 2,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          23,
+          14
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          51,
+          82
+        ],
+        "teleports": 0
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "c820bc28fbfcef206b10db4c53e62b54bb4add4c278d704d57a032d58c809b14",
+        "tick": 1440,
+        "winner": "neon",
+        "hp": [
+          81,
+          92
+        ],
+        "received": [
+          3,
+          8
+        ],
+        "first": 34,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          23,
+          0
+        ],
+        "exchanges": 3,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          23,
+          24
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          79,
+          51
+        ],
+        "teleports": 0
+      }
+    ],
+    "selfOnlySerial": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "5ee079c2a36ed277f257da35f19b3ba569a03d474c3e3a267e685405c1c5b242",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          3,
+          84
+        ],
+        "received": [
+          1,
+          1
+        ],
+        "first": 14,
+        "shifts": [
+          169,
+          12
+        ],
+        "failed": [
+          0,
+          4
+        ],
+        "exchanges": 20,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          4,
+          13
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          196,
+          129
+        ],
+        "teleports": 182
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "c91088e35d8a47fdb97b67f8a82e021f120c4fd938fa3984179bb413b4b76464",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          84,
+          4
+        ],
+        "received": [
+          3,
+          0
+        ],
+        "first": 145,
+        "shifts": [
+          5,
+          153
+        ],
+        "failed": [
+          3,
+          0
+        ],
+        "exchanges": 22,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          20,
+          3
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          96,
+          181
+        ],
+        "teleports": 158
+      }
+    ],
+    "gates": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "6581317f1ddc980c7dd7c3786e94e7fb2fccff85be74c48d659cc7302da84e61",
+        "tick": 242,
+        "winner": "neon",
+        "hp": [
+          2,
+          0
+        ],
+        "received": [
+          2,
+          2
+        ],
+        "first": 101,
+        "shifts": [
+          38,
+          11
+        ],
+        "failed": [
+          52,
+          32
+        ],
+        "exchanges": 21,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          2,
+          24
+        ],
+        "callbacks": [
+          226,
+          242
+        ],
+        "starts": [
+          120,
+          229
+        ],
+        "teleports": 121
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "5c358c7b7e94591c8a699d272f11f62287a626814c9194f451ec114de957f9a1",
+        "tick": 559,
+        "winner": "neon",
+        "hp": [
+          0,
+          1
+        ],
+        "received": [
+          2,
+          1
+        ],
+        "first": 439,
+        "shifts": [
+          13,
+          65
+        ],
+        "failed": [
+          69,
+          40
+        ],
+        "exchanges": 26,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          59,
+          1
+        ],
+        "callbacks": [
+          559,
+          559
+        ],
+        "starts": [
+          429,
+          162
+        ],
+        "teleports": 238
+      }
+    ],
+    "serial": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "8ed1dcd7f5749e9882ce9b4ec1cad31d4ebb5c89514af6600f1b25b78ec4658f",
+        "tick": 1070,
+        "winner": "astra",
+        "hp": [
+          0,
+          83
+        ],
+        "received": [
+          4,
+          1
+        ],
+        "first": 14,
+        "shifts": [
+          100,
+          25
+        ],
+        "failed": [
+          7,
+          8
+        ],
+        "exchanges": 14,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          8,
+          8
+        ],
+        "callbacks": [
+          1070,
+          1070
+        ],
+        "starts": [
+          142,
+          101
+        ],
+        "teleports": 161
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "12b1410d1f7069de57bf6d4964944903110ba1bbb5bc8a560a4c87a104d1f208",
+        "tick": 1413,
+        "winner": "astra",
+        "hp": [
+          82,
+          0
+        ],
+        "received": [
+          2,
+          5
+        ],
+        "first": 14,
+        "shifts": [
+          28,
+          111
+        ],
+        "failed": [
+          10,
+          18
+        ],
+        "exchanges": 16,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          14,
+          11
+        ],
+        "callbacks": [
+          1413,
+          1413
+        ],
+        "starts": [
+          119,
+          177
+        ],
+        "teleports": 182
+      }
+    ],
+    "serialFlash": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "11505700740be26ab115f06e9f7b247ab3f39f83d39fc02807c17d8291ac15b4",
+        "tick": 1440,
+        "winner": "astra",
+        "hp": [
+          33,
+          78
+        ],
+        "received": [
+          3,
+          2
+        ],
+        "first": 14,
+        "shifts": [
+          121,
+          38
+        ],
+        "failed": [
+          15,
+          12
+        ],
+        "exchanges": 11,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          10,
+          16
+        ],
+        "callbacks": [
+          1440,
+          1440
+        ],
+        "starts": [
+          169,
+          124
+        ],
+        "teleports": 193
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "d6218aedd9a88cfbee1d5a793ccf421c09b4fb0bde23a3ca42dff5c6eceaa2fc",
+        "tick": 1047,
+        "winner": "astra",
+        "hp": [
+          84,
+          0
+        ],
+        "received": [
+          2,
+          5
+        ],
+        "first": 14,
+        "shifts": [
+          20,
+          83
+        ],
+        "failed": [
+          13,
+          8
+        ],
+        "exchanges": 20,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          12,
+          9
+        ],
+        "callbacks": [
+          1047,
+          1047
+        ],
+        "starts": [
+          83,
+          130
+        ],
+        "teleports": 123
+      }
+    ],
+    "serialOnly": [
+      {
+        "order": [
+          "neon",
+          "astra"
+        ],
+        "hash": "2f5b90a2dda229d3ed2db8a794e88add89757b8bb2e8f1202cd12b5c81493845",
+        "tick": 14,
+        "winner": "astra",
+        "hp": [
+          0,
+          84
+        ],
+        "received": [
+          92,
+          0
+        ],
+        "first": 14,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          1,
+          2
+        ],
+        "callbacks": [
+          14,
+          14
+        ],
+        "starts": [
+          3,
+          4
+        ],
+        "teleports": 1
+      },
+      {
+        "order": [
+          "astra",
+          "neon"
+        ],
+        "hash": "8ebd546e782c3b539b85b39609f18aae499bf72cd8075714ff67ef33f212207f",
+        "tick": 14,
+        "winner": "astra",
+        "hp": [
+          84,
+          0
+        ],
+        "received": [
+          0,
+          92
+        ],
+        "first": 14,
+        "shifts": [
+          0,
+          0
+        ],
+        "failed": [
+          0,
+          0
+        ],
+        "exchanges": 0,
+        "fields": [
+          0,
+          0
+        ],
+        "casts": [
+          0,
+          1
+        ],
+        "callbacks": [
+          14,
+          14
+        ],
+        "starts": [
+          1,
+          3
+        ],
+        "teleports": 0
+      }
+    ]
+  },
+  "contactOrder": {
+    "wall": 0.5155050602437379,
+    "role": 0.9265250932987622
+  }
+}

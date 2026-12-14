@@ -1,0 +1,248 @@
+html,body{margin:0;background:#e4f3e4}
+body #arcane-sun{min-height:100svh;border-radius:0}
+#arcane-sun .sun-wrap{width:96%;max-width:clamp(940px,calc((100svh - 328px) / .4861),1500px)}
+#arcane-sun .sun-tools #change,#arcane-sun .advance,#arcane-sun .confirm{
+ background:var(--jade);border:1px solid #215a4a;border-radius:8px;color:#fffef1;font-weight:650;
+ padding:9px 15px;box-shadow:0 2px 0 #124534;white-space:nowrap}
+#arcane-sun .advance{background:#fff3cb;color:#784b16;border:1px solid #e3c17c;box-shadow:0 2px 0 #cfb881}
+#arcane-sun :is(#change,.advance,.confirm):hover{filter:brightness(1.08)}
+#arcane-sun button:disabled{opacity:.55;cursor:default}
+#arcane-sun .score{display:grid;grid-template-columns:1fr 14% 1fr;padding:10px 17px;gap:8px;align-items:center;border-bottom:2px solid #376659;background:linear-gradient(100deg,#e5f8ff,#fffef4 45% 55%,#ffedde)}
+#arcane-sun .side{display:flex;gap:12px;align-items:center;--tint:#165684;--plate:#c5ebf8}
+#arcane-sun .amber{--tint:#aa451e;--plate:#ffdc9b;flex-direction:row-reverse}
+#arcane-sun .side canvas{width:64px;border-radius:11px;background:var(--plate);border:2px solid var(--tint)}
+#arcane-sun .bars{flex:auto;min-width:0}
+#arcane-sun .name{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--tint);font-weight:800;margin-bottom:3px}
+#arcane-sun .name span{font-size:12px;font-weight:600;letter-spacing:.03em}
+#arcane-sun .bar{display:flex;align-items:center;gap:8px;font:600 12px/18px var(--mono)}
+#arcane-sun .bar b{min-width:54px;text-align:right;font-weight:650}
+#arcane-sun .bar i{flex:1;background:#d4e3d9;height:10px;border-radius:3px;overflow:hidden}
+#arcane-sun .bar u{display:block;background:#46b879;height:100%;border-bottom:2px solid #2c9861}
+#arcane-sun .bar.mp u{background:#5cb7eb;border-color:#3595d3}
+#arcane-sun .bar.critical{color:#a3251d}
+#arcane-sun .bar.critical u{background:#ef5343;border-color:#b02921}
+#arcane-sun .amber :is(.bar,.name){flex-direction:row-reverse}
+#arcane-sun .amber .bar b{text-align:left}
+#arcane-sun .amber u{margin-left:auto}
+#arcane-sun .center{text-align:center;font-weight:650;color:var(--soft);font-size:12px;letter-spacing:.065em}
+#arcane-sun #clock{display:block;font:800 26px/1.15 var(--mono);color:var(--ink);letter-spacing:-.055em}
+#arcane-sun #arrival{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #0087af;box-shadow:0 0 0 2px #fff8;border-radius:50%;pointer-events:none}
+#arcane-sun #message{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);max-width:90%;padding:6px 14px;background:#183f37eb;color:#fff9df;border-radius:8px;font-weight:600;text-align:center;pointer-events:none;white-space:nowrap}
+#arcane-sun .dispatch{border-top:1px solid #aac5ac;margin-top:19px;padding:12px 1px 0;display:flex;gap:15px;align-items:center;font-size:13px}
+#arcane-sun #feed,#arcane-sun .controls{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+#arcane-sun #feed b{color:var(--jade);white-space:nowrap}
+#arcane-sun #feed em{font-style:normal;color:var(--jade);white-space:nowrap;font-weight:650;margin-left:auto}
+#arcane-sun #news{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#arcane-sun #load{color:var(--soft)}
+#arcane-sun #export{border-left:1px solid #97b4a3;padding-left:16px;color:var(--soft)}
+#arcane-sun .pad{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+#arcane-sun .pad button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a0bcaa;background:var(--paper);padding:9px 4px;border-radius:9px;box-shadow:0 2px #9ebea5;font-weight:700}
+#arcane-sun .pad .low{background:#e6ebe2;color:#657570;border-color:#c1ccbf;box-shadow:0 2px #bccdbc}
+#arcane-sun .pad .low canvas{filter:grayscale(.8);opacity:.65}
+#arcane-sun .pad .low small{color:#924d35}
+#arcane-sun .pad button:hover{background:#ffefbc}
+#arcane-sun .pad button:active{background:#fdd480}
+#arcane-sun .pad canvas{width:34px}
+#arcane-sun .pad small{display:block;color:var(--soft);font:600 11px var(--mono);margin-top:3px}
+#arcane-sun .pad kbd{color:#62836f;position:absolute;top:4px;left:7px;font:600 11px var(--mono)}
+#arcane-sun .controls{justify-content:center;color:var(--soft);font-size:12px}
+#arcane-sun #finish{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdea;border:1px solid #d8c591;border-radius:11px;padding:12px 15px}
+#arcane-sun #finish strong{font-size:18px;color:#805119}
+#arcane-sun #finish span{font-weight:500}
+#arcane-sun #finish button{color:#156956;padding:6px 10px;background:#ecf5df;border-radius:6px}
+#arcane-sun dialog{padding:0;width:min(560px,94vw);max-height:90svh;background:var(--paper);border:2px solid #365f53;color:var(--ink);border-radius:18px;box-shadow:0 18px 75px #133a3744}
+#arcane-sun dialog::backdrop{background:#14393077;backdrop-filter:blur(3px)}
+#arcane-sun .modal-title{position:sticky;top:0;z-index:1;background:var(--paper);padding:15px 20px 12px;font-size:21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+#arcane-sun #close{font-size:23px;width:34px;height:34px;background:#eef2df;border-radius:8px}
+#arcane-sun #dialogBody{padding:16px 21px 22px;line-height:1.65}
+#arcane-sun #dialogBody p{margin:0 0 13px}
+#arcane-sun .config{margin:16px 0;padding:10px 0;border-top:1px solid var(--line)}
+#arcane-sun .config strong{font-size:17px}
+#arcane-sun .config select{background:white;border:1px solid #b3cbb5;border-radius:8px;color:var(--ink);font:inherit;padding:5px 9px;min-height:36px}
+#arcane-sun .config>div{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:8px}
+#arcane-sun .config small{font-size:13px;color:var(--soft)}
+#arcane-sun .config input[type=range]{flex:1}
+#arcane-sun .confirm{width:100%;padding:12px}
+#arcane-sun .logrow{display:flex;align-items:center;gap:16px;width:100%;padding:11px 4px;border-bottom:1px solid var(--line);text-align:left}
+#arcane-sun .logrow:hover{background:#f4f1d3}
+#arcane-sun .logrow b{color:var(--jade);font:600 13px var(--mono)}
+#arcane-sun .logrow small{margin-left:auto;font-size:12px}
+@container arcane (max-width:890px){
+ #arcane-sun .sun-location{display:none}
+ #arcane-sun .side{gap:7px}
+ #arcane-sun .side canvas{width:50px}
+ #arcane-sun .pad kbd{display:none}
+ #arcane-sun .pad button{font-size:13px}
+ #arcane-sun .name{font-size:15px;gap:5px}
+ #arcane-sun .sun-tools{gap:5px}
+ #arcane-sun .sun-tools :is(button,a){font-size:12px;padding:7px 8px}
+}
+@container arcane (max-width:640px){
+ #arcane-sun .sun-head{flex-wrap:wrap;justify-content:space-between;gap:10px}
+ #arcane-sun .sun-tools{margin:0;flex:1 0 100%;justify-content:space-between;gap:4px}
+ #arcane-sun .sun-tools :is(a,button),#arcane-sun .sun-tools #change{padding:8px 7px}
+ #arcane-sun .score{grid-template-columns:1fr 16% 1fr;gap:4px;padding:7px}
+ #arcane-sun .sun-game{width:110%;margin-left:-5%}
+ #arcane-sun .side canvas{display:none}
+ #arcane-sun .name{font-size:13px}
+ #arcane-sun .name span{font-size:11px}
+ #arcane-sun .bar{font-size:10px;gap:3px}
+ #arcane-sun .bar b{min-width:45px}
+ #arcane-sun .bar i{height:7px}
+ #arcane-sun .center{font-size:11px;letter-spacing:0}
+ #arcane-sun #clock{font-size:15px}
+ #arcane-sun .sun-film{grid-template-columns:auto auto 1fr auto}
+ #arcane-sun #speed{justify-self:center}
+ #arcane-sun .advance{font-size:12px;padding:8px}
+ #arcane-sun .controls{display:block;text-align:center}
+ #arcane-sun .controls span{display:block}
+ #arcane-sun .pad{grid-template-columns:repeat(3,1fr)}
+ #arcane-sun .dispatch,#arcane-sun #feed{gap:6px;font-size:12px}
+ #arcane-sun #export{padding-left:6px}
+ #arcane-sun #message{font-size:12px;white-space:normal}
+}
+@container arcane (max-width:370px){
+ #arcane-sun .sun-tools #sound{display:none}
+ #arcane-sun .name span{font-size:10px}
+ #arcane-sun .bar b{min-width:39px}
+ #arcane-sun .bar{font-size:10px}
+}
+@container arcane (min-width:641px){
+ #arcane-sun .pad kbd{font-size:10px;left:4px;top:3px}
+ #arcane-sun .pad button{gap:4px;font-size:13px}
+ #arcane-sun .pad canvas{width:30px}
+}
+@container arcane (min-width:641px) and (max-width:1020px){
+ #arcane-sun .pad button{flex-direction:column;gap:2px}
+ #arcane-sun .pad kbd{display:block}
+}
+@media(min-width:920px) and (max-height:850px){
+ #arcane-sun .sun-wrap{max-width:clamp(876px,calc((100svh - 249px) / .4861),1260px);padding:8px 0}
+ #arcane-sun .sun-head{margin-bottom:8px}
+ #arcane-sun .score{padding:5px 14px}
+ #arcane-sun .dispatch{margin-top:10px;padding-top:7px}
+ #arcane-sun .pad{margin-top:11px}
+}
+
+@media(min-width:920px){
+ #arcane-sun .sun-wrap:has(#pilot:not([hidden])){max-width:clamp(876px,calc((100svh - 394px) / .4861),1440px)}
+}
+
+#arcane-sun .casting{display:flex;align-items:center;gap:7px;height:16px;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
+#arcane-sun .casting i{flex:1;height:5px;background:#cfdcd6;border-radius:3px;overflow:hidden}
+#arcane-sun .casting u{display:block;height:100%;width:100%}
+#arcane-sun .casting span{white-space:nowrap;min-width:72px;text-align:right}
+#arcane-sun .amber .casting{flex-direction:row-reverse}
+#arcane-sun .amber .casting span{text-align:left}
+#arcane-sun .amber .casting u{margin-left:auto}
+#arcane-sun :is(#blood,#freeze){border:1px solid #a8bfad;border-radius:7px;background:#fffdf2;padding:5px 10px;color:#244e41;font-weight:600}
+#arcane-sun .controls{align-items:center;gap:5px;flex-wrap:wrap}
+@media(max-width:590px){#arcane-sun .casting{font-size:10px;gap:3px}#arcane-sun .casting span{min-width:52px}#arcane-sun :is(#blood,#freeze){padding:4px 8px}}
+@media(max-width:640px){#arcane-sun .pad{grid-template-columns:repeat(5,minmax(0,1fr))}#arcane-sun .pad button{flex-direction:column;padding:6px 1px}#arcane-sun .pad small{font-size:10px}}
+#arcane-sun #tide{padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff9e4;background:#285348;font-size:13px;line-height:1.4;border-bottom:2px solid #214636;font-variant-numeric:tabular-nums}
+#arcane-sun #stage{border-radius:4px;padding:1px 8px;color:#164f44;background:#d6efad;white-space:nowrap}
+#arcane-sun #countdown{font-weight:700;color:#fff0b2;white-space:nowrap}
+#arcane-sun #tide.warning{background:#96411e;border-color:#772a16}
+#arcane-sun #tide.surge{background:#922d28}
+#arcane-sun :is(.warning,.surge) #stage{background:#ffe38a;color:#732e18}
+#arcane-sun .sun-ticks i.collapse{height:14px;width:3px;top:-4px}
+#arcane-sun #freeze{background:#dbf5ff;border-color:#74adbd;color:#195c75}
+@media(max-width:540px){
+ #arcane-sun #tide{font-size:11px;padding:5px 6px;gap:4px}
+ #arcane-sun #stage{padding:1px 4px}
+ #arcane-sun #forecast{font-size:10px}
+}
+/* 熔心圆庭 */
+#arcane-sun .sun-wrap,#arcane-sun .sun-wrap:has(#pilot:not([hidden])){width:96%;max-width:clamp(900px,calc(100svh + 182px),1190px)}
+#arcane-sun #board{grid-area:board;aspect-ratio:1;width:100%;align-self:start;background:#a53427}
+#arcane-sun #screen{width:100%;margin:0;aspect-ratio:1}
+#arcane-sun .sun-film{grid-area:film}
+#arcane-sun .sun-player{display:grid;grid-template-columns:minmax(0,1fr) 338px;grid-template-areas:"board rail" "film film"}
+#arcane-sun .rail{grid-area:rail;display:flex;flex-direction:column;contain:size;overflow:auto;border-left:2px solid #38695e;background:#fffcf1;min-width:0}
+#arcane-sun .rail .score{padding:0;gap:0;display:flex;flex-direction:column;background:none;align-items:stretch;border:none}
+#arcane-sun .rail .center{display:flex;order:-1;padding:16px 20px;justify-content:space-between;align-items:center;border-bottom:1px solid #c1d4be;font-size:14px}
+#arcane-sun .rail .side{padding:15px 16px;background:#edf7f6;gap:14px;border-bottom:1px solid #cfdccc}
+#arcane-sun .rail .side.amber{background:#fef1dc;flex-direction:row}
+#arcane-sun .rail .side canvas{width:68px}
+#arcane-sun .rail .amber :is(.bar,.name,.casting){flex-direction:row}
+#arcane-sun .rail .amber :is(.casting span,.bar b){text-align:right}
+#arcane-sun .rail .amber :is(.casting,.bar) u{margin-left:0}
+#arcane-sun .rail .name{justify-content:space-between}
+#arcane-sun #points{font:750 15px var(--mono);background:#e1eedf;color:var(--ink);border-radius:6px;padding:4px 8px}
+#arcane-sun #tide{display:grid;grid-template-columns:auto 1fr;position:relative;gap:12px;align-items:center;padding:18px 16px;letter-spacing:.02em}
+#arcane-sun #radius{justify-self:end}
+#arcane-sun #stage{justify-self:start}
+#arcane-sun #countdown{justify-self:end;font-size:15px}
+#arcane-sun #rings{display:flex;gap:4px;grid-column:1/-1}
+#arcane-sun #rings i{height:5px;background:#ffffff45;border-radius:2px;flex:1}
+#arcane-sun #rings i.now{background:#ffdc70}
+#arcane-sun #rings i.past{background:#e78645}
+#arcane-sun .rail .dispatch{margin:0;padding:15px 16px;display:grid;grid-template-columns:1fr 1fr;align-content:stretch;gap:15px 9px;flex:1;grid-template-rows:1fr auto;border:0}
+#arcane-sun .rail #feed{display:grid;grid-column:1/-1;align-self:stretch;grid-template-columns:auto 1fr;text-align:left;align-content:start;gap:10px}
+#arcane-sun .rail #feed b{font-size:15px}
+#arcane-sun .rail #feed :is(#news,#recent){grid-column:1/-1;line-height:1.5;font-size:12px;text-align:left;word-spacing:3px}
+#arcane-sun .rail #news{background:#e4f1e1;border-radius:6px;padding:7px 9px;color:#175c4d;font-weight:650}
+#arcane-sun #recent{color:#52706d;display:grid;gap:7px;padding:0 9px;grid-auto-rows:18px;max-height:round(down,clamp(0px,calc(100svh - 720px),125px),25px);overflow:hidden}
+#arcane-sun #recent span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#arcane-sun .rail :is(#export,#load){border:1px solid #bdcdb9;color:#375c52;border-radius:7px;background:#fffef8;padding:9px}
+#arcane-sun .rail .controls{display:flex;justify-content:space-between;font-size:11px}
+#arcane-sun .rail .controls span{width:100%;text-align:center}
+#arcane-sun .rail .controls button{padding:6px;flex:auto}
+#arcane-sun .rail #pilot{padding:0 12px}
+#arcane-sun .rail .pad{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+#arcane-sun .rail .pad button{font-size:12px;flex-direction:column;gap:2px;padding:5px 0 3px}
+#arcane-sun .rail .pad canvas{width:26px}
+#arcane-sun .rail .pad small{font-size:10px}
+#arcane-sun .rail .pad kbd{font-size:10px;left:3px;top:2px}
+#arcane-sun .rail:has(#pilot:not([hidden])) #recent{display:none}
+@media(max-height:825px) and (min-width:880px){
+ #arcane-sun .rail .center{padding:10px 16px}
+ #arcane-sun .rail .side{padding:9px 16px}
+ #arcane-sun #tide{padding:11px 16px;gap:7px}
+ #arcane-sun .rail .dispatch{gap:7px;padding:10px 16px}
+ #arcane-sun .rail .pad button{gap:0;padding:3px}
+}
+@media(min-width:880px) and (max-width:955px){
+ #arcane-sun .sun-player{grid-template-columns:minmax(0,1fr) 310px}
+}
+@media(max-width:879px){
+ #arcane-sun .sun-wrap,#arcane-sun .sun-wrap:has(#pilot:not([hidden])){max-width:620px}
+ #arcane-sun .sun-player{display:flex;flex-direction:column}
+ #arcane-sun .rail{display:contents}
+ #arcane-sun .rail .score{display:grid;grid-template-columns:1fr 16% 1fr;align-items:center}
+ #arcane-sun .rail .center{order:0;display:block;padding:0;font-size:11px;border:0}
+ #arcane-sun #points{padding:0;background:none;font-size:12px}
+ #arcane-sun .rail .side{padding:7px;display:block;border:none}
+ #arcane-sun .rail .side canvas{display:none}
+ #arcane-sun .rail #tide{display:flex;justify-content:space-between;gap:4px;font-size:12px;padding:6px}
+ #arcane-sun #countdown{font-size:12px}
+ #arcane-sun #rings,#arcane-sun #recent{display:none}
+ #arcane-sun #pilot{order:1}
+ #arcane-sun .rail .dispatch{order:2;padding:10px;gap:8px}
+ #arcane-sun .rail .controls{justify-content:center}
+}
+@media(max-width:470px){
+ #arcane-sun .rail #tide,#arcane-sun #countdown{font-size:10px}
+ #arcane-sun .rail .name{gap:2px}
+ #arcane-sun .rail .name span{font-size:10px}
+ #arcane-sun #tide.warning #radius,#arcane-sun #tide.surge #radius{display:none}
+}
+/* 高清石环用连续采样，角色头像和技能快捷键仍保留原始像素。 */
+#arcane-sun #screen{image-rendering:auto}
+#arcane-sun #camera{position:absolute;right:11px;top:11px;border:1px solid #b8e5ec72;color:#defcff;letter-spacing:.04em;background:#101e30cf;box-shadow:0 2px 9px #090b1747;font-size:12px;padding:7px 11px;border-radius:7px}
+#arcane-sun #camera:hover{background:#183d57}
+#arcane-sun #camera::before{content:'⌖';font-size:14px;margin-right:5px}
+#arcane-sun .sun-player{border:1px solid #2b414f;box-shadow:0 9px 34px #182f4824,0 2px 5px #081b2229}
+#arcane-sun .rail{border-left:1px solid #253649}
+#arcane-sun .sun-film{border-top:1px solid #263949}
+#arcane-sun #tide{background:linear-gradient(110deg,#202637,#29394e);border-color:#161c2d;color:#d8f9ff}
+#arcane-sun #stage{background:#a4e9e6;color:#1b3647}
+#arcane-sun #tide.warning{background:linear-gradient(120deg,#802f1e,#b64522)}
+#arcane-sun #rings i.now{background:#84effa}
+#arcane-sun #rings i.past{background:#e39450}
+#arcane-sun #tide.warning #rings i.now{background:#ffe8ae}
+@media(min-width:880px){
+ #arcane-sun .sun-wrap,#arcane-sun .sun-wrap:has(#pilot:not([hidden])){max-width:clamp(888px,calc(100svh + 193px),1500px);padding:12px 0 10px}
+ #arcane-sun .sun-head{margin-bottom:10px}
+}
+@media(max-width:540px){#arcane-sun #camera{font-size:10px;right:5px;top:5px;padding:3px 6px}}

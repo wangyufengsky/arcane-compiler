@@ -1,0 +1,5 @@
+《奥术编译器》熔心圆庭 v0.1.8 · 统一物理复测
+
+你代表 Neon 参加复测。保留角色「折跃星陨」，导出 name 为「折跃星陨」且 hp 为 50，即 92 HP / 90 MP。可以从零重写技能和战斗决策。请只提交新版 bot.cjs。
+
+请在全新目录解压随附的 Arcane-Compiler-0.1.8-Neon.zip，按包内 PROMPT.txt 的完整规则出战。每帧 100 体力由移动和施力共用，旧版 impulse 已移除。用 Node.js 24 执行 node workspace/training/check.cjs bot.cjs 完成两侧的四局自检。技能与战术自由设计。

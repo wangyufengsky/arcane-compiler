@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Neon 对阵 Astra · 晴空庭院邀请赛</title>
+<style>/* css */</style>
+<body>
+<main>
+<header>
+  <div class="title">
+    <svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#204f45" d="M5 2H19V4H23V10H21V12H18V14H16V16H14V19H18V21H20V23H4V21H6V19H10V16H8V14H6V12H3V10H1V4H5ZM5 6H3V9H5ZM19 6V9H21V6Z" fill-rule="evenodd"/><path fill="#f1a731" d="M7 4H17V12H15V14H9V12H7ZM11 14H13V20H11ZM8 20H16V21H8Z"/><path fill="#ffe689" d="M7 4H17V6H15V11H13V13H9V11H7Z"/><path fill="#fffdf1" d="M10 6H12V8H14V9H12V11H10V9H8V8H10Z"/></svg>
+    <div><small>奥术编译器　/　双人邀请赛 · 复测</small><h1>晴空庭院 <span>对战回放</span></h1></div>
+  </div>
+  <div class="total"><span>Neon</span><b id="score">VS</b><span>Astra</span></div>
+</header>
+<nav aria-label="选择对局"><div class="tabs">
+  <button id="g1">第 1 局<span> Neon 执蓝</span></button>
+  <button id="g2">第 2 局<span> Astra 执蓝</span></button>
+</div><span id="length">两局换边 · 每局 24 秒</span></nav>
+<div class="grid">
+<section class="field" aria-label="比赛场地">
+  <div class="hud"><div class="person" id="blue"></div><div class="clock"><b id="tick"></b><span id="time"></span></div><div class="person amber" id="amber"></div></div>
+  <div class="board">
+    <canvas width="576" height="280" id="map" aria-label="晴空庭院像素地图"></canvas>
+    <div id="tag0"></div><div id="tag1"></div>
+  </div>
+  <div class="controls">
+    <button id="play">播放</button>
+    <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM16 3 7 10l9 7Z"/></svg></button>
+    <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 20 20"><path d="M16 3h-2v14h2zM4 3l9 7-9 7Z"/></svg></button>
+    <input aria-label="回放进度" id="seek" type="range" min="0" max="1440" step="1" value="0">
+    <output id="progress"></output>
+    <select aria-label="播放速度" id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+  <div class="caption"><h2 id="title"></h2><p id="desc"></p></div>
+  <div class="trend">
+    <div class="head"><h2>剩余生命比例</h2><span id="ratio"></span></div>
+    <div id="plot" title="点击曲线跳到该帧">
+      <svg viewBox="0 0 840 94" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8H840 M0 33H840 M0 58H840 M0 83H840" stroke="#cadbcf" stroke-dasharray="4 4" fill="none"/>
+        <path id="line0" stroke="#187abb"/><path id="line1" stroke="#c25b1e"/>
+        <path id="cursor" stroke="#185844" stroke-width="2" d="M0 0V94"/>
+      </svg>
+      <div class="scale"><span>100%</span><span>90%</span><span>80%</span><span>70%</span></div>
+    </div>
+    <div class="ticks"><span>0s</span><span>6s</span><span>12s</span><span>18s</span><span>24s</span></div>
+  </div>
+</section>
+<aside>
+  <div class="head"><h2>关键回合</h2><span>点击定位</span></div>
+  <div id="list"></div>
+  <div class="detail"><b id="fact"></b><p id="why"></p></div>
+  <button id="other">下一局 →</button>
+</aside>
+</div>
+<details id="logs"><summary>本局事件记录 <span id="count"></span></summary><div id="actions"></div></details>
+<footer><span>晴空庭院 v0.1.3　·　60 帧 / 秒　·　离线回放</span><span>空格播放或暂停　← → 逐帧查看　Shift + 方向键跳一秒</span></footer>
+</main>
+<script>/* js */</script>
+</body>
+</html>

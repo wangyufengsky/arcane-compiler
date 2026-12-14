@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto'),assert=require('node:assert/strict');
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
+const scores=JSON.parse(read('results/results.json'));
+const rounds=scores.games.map(({digest},i)=>{
+  const raw=read('results/game-'+(i+1)+'.json');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),digest);
+  const game=JSON.parse(raw),trace=JSON.parse(read('results/trace-'+(i+1)+'.json'));
+  assert.equal(game.tick,2);
+  assert.equal(trace.length,2);
+  assert.equal(game.order[game.winner],'astra');
+  assert.equal(trace[1].hits.length,1);
+  assert.equal(trace[1].hits[0].rock,i?'e13':'e8');
+  for(const frame of trace)for(const turn of frame.turns)assert.equal(turn.requests.length,turn.log.length);
+  return {...game,trace};
+});
+const data=JSON.stringify(rounds).replace(/</g,'\\u003c');
+const js=[read('../../web-play/art.js'),read('../../release/courtyard.js'),'const rounds='+data+';',read('viewer/replay.js')].join('\n');
+const output=read('viewer/page.html').replace('/* css */',()=>read('viewer/style.css')).replace('/* js */',()=>js);
+fs.writeFileSync(path.join(__dirname,'replay.html'),output);

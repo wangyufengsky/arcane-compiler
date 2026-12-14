@@ -1,0 +1,111 @@
+// Optional browser acceptance test. Needs Playwright (or playwright-core) and local Chromium.
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright-core');
+
+async function check() {
+  const browser=await chromium.launch({headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:1440,height:900},offline:true});
+    page.setDefaultTimeout(5000);
+    const errors=[], requests=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+    const url=pathToFileURL(path.join(__dirname,'index.html')).href;
+    const loc=s=>page.locator(s);
+    const click=s=>loc(s).click();
+    const text=s=>loc(s).textContent();
+    const tick=async()=>Number(await loc('#timeline').inputValue());
+    const slide=(s,value)=>loc(s).evaluate((el,n)=>{
+      el.value=n;el.dispatchEvent(new Event('input',{bubbles:true}));
+    },value);
+    const seek=t=>slide('#timeline',t);
+    const viewport=async(width,height,desktop=true)=>{
+      await page.setViewportSize({width,height});
+      const dimensions=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]);
+      assert.ok(dimensions[0]<=width,'horizontal overflow '+dimensions);
+      if(desktop)assert.ok(dimensions[1]<=height,'vertical overflow '+dimensions);
+    };
+    await page.goto(url);
+    await page.waitForFunction(()=>Number(document.querySelector('#timeline').value)>4);
+    await click('#toggle');
+    const position=await tick();
+    await page.waitForTimeout(140);
+    assert.equal(await tick(),position);
+    await click('#step');assert.equal(await tick(),position+1);
+    await loc('#speed').selectOption('2');
+    await seek(40);
+    await click('#active button:first-child');
+    assert.match(await text('dialog'),/引力井.*3 m \/ 9 MP/s);
+    await page.keyboard.press('Escape');
+    await click('#trails');assert.equal(await loc('#trails').getAttribute('aria-pressed'),'false');
+    await click('#trails');
+    await seek(700);await click('#history');await loc('.logLine').first().click();
+    assert.equal(await tick(),698);
+    await click('#restart');assert.ok(await tick()<60);
+    await seek(1440);assert.match(await text('#endText'),/星弦胜/);
+    await click('#advance');
+    assert.match(await text('dialog'),/星弦引力牵引78456\/102/);
+    assert.equal(await loc('.choice input:checked').count(),2);
+    await click('#continue');
+    await seek(0);
+    assert.equal(await text('#period'),'下半场');
+    assert.equal(await text('#strategy0'),'双环预判');
+    assert.equal(await text('#hp0'),'102/102');assert.equal(await text('#mp0'),'118/118');
+    await seek(1435);await click('#toggle');
+    await loc('#advance').waitFor({state:'visible'});
+    await click('#advance');assert.match(await text('dialog'),/平局.*双环预判33440\/102/s);
+    await click('#reprogram');
+    await click('input[name=bot0][value="0"]');
+    await click('input[name=bot1][value="1"]');
+    await click('#continue');assert.equal(await text('#strategy1'),'临界偏折');
+    console.log('✓ 播放、暂停、逐帧、拖动、轨迹、效果详情、定位记录、重开、中场换版和赛果');
+    await click('#builds');
+    await slide('#allocationInput0',55);
+    await click('#newMatch');
+    await seek(0);
+    assert.equal(await text('#hp0'),'135/135');assert.equal(await text('#mp0'),'85/85');
+    await click('#half');assert.match(await text('dialog'),/已锁定.*135.*85/);
+    await click('#continue');await seek(0);
+    assert.equal(await text('#hp0'),'135/135');assert.equal(await text('#mp0'),'85/85');
+    await click('#restart');await seek(40);
+    assert.equal(await text('#period'),'上半场');assert.equal(await text('#hp0'),'135/135');
+    await click('#rules');await click('#closeModal');
+    assert.equal(await tick(),40);
+    console.log('✓ 自定义加点开赛锁定、跨中场保留、重开保留');
+    await click('#labTab');
+    assert.match(await text('#outcome'),/落空 → 命中.*7 MP/);
+    await click('#stack');assert.match(await text('#outcome'),/落空 → 落空.*14 MP/);
+    await click('#stack');
+    const box=await loc('#live').boundingBox();
+    await page.mouse.move(box.x+box.width*.5,box.y+box.height*.61);
+    await page.mouse.down();
+    await page.mouse.move(box.x+box.width*.5,box.y+box.height*.875,{steps:5});
+    await page.mouse.up();
+    assert.match(await text('#outcome'),/落空 → 落空/);
+    await click('#restart');assert.match(await text('#outcome'),/落空 → 命中/);
+    await click('[data-mode=push]');assert.match(await text('#outcome'),/落空 → 命中/);
+    await click('[data-mode=friction]');assert.match(await text('#outcome'),/3.46 m/);
+    await click('[data-mode=inertia]');assert.match(await text('#outcome'),/2.16 m/);
+    await slide('#radius',3.2);await slide('#power',2.1);await slide('#duration',1.2);
+    assert.equal(await text('#radiusVal'),'3.2 m');assert.equal(await text('#powerVal'),'×2.1');
+    assert.equal(await text('#durationVal'),'1.2 s');
+    await click('#duelTab');assert.equal(await tick(),40);
+    console.log('✓ 四种场地、叠加相消、拖放移动、三项参数、实验重置与对局恢复');
+    for(const [w,h] of [[1440,900],[1280,720],[1366,768],[1512,982],[390,844],[360,800]]){
+      await viewport(w,h,w>900);
+      await click('#labTab');await viewport(w,h,w>900);
+      await click('#duelTab');
+    }
+    await page.goto(url+'#lab');await page.reload();
+    assert.ok(await loc('#labInfo').isVisible());
+    await click('#duelTab');await click('#half');await click('#continue');
+    assert.equal(await text('#period'),'下半场');
+    assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+    console.log('✓ 6 种窗口、窄屏切换、离线直开，无外部请求和页面错误');
+  } finally {await browser.close();}
+}
+check().catch(err=>{console.error(err);process.exitCode=1;});

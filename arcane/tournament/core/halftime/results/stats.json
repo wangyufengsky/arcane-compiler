@@ -1,0 +1,2974 @@
+[
+  {
+    "n": 1,
+    "official": false,
+    "tick": 1492,
+    "seconds": 24.866667,
+    "radius": 14,
+    "sides": [
+      {
+        "id": "neon",
+        "atEnd": 0,
+        "mp": 24.8,
+        "spent": 710,
+        "failed": 0,
+        "peak": 112,
+        "full": 0,
+        "lost": {
+          "rock": 87.076364,
+          "fire": 4.923636,
+          "lava": 0
+        },
+        "stone": {
+          "created": 15,
+          "connect": 11,
+          "immediate": 9,
+          "contacts": 11,
+          "gap": [
+            0.068026,
+            0.885168
+          ],
+          "damage": 49.1,
+          "hosts": {
+            "折跃瞬陨针": 15
+          }
+        },
+        "contacts": [
+          {
+            "id": "e100",
+            "label": "折跃瞬陨",
+            "birth": 422,
+            "end": 467,
+            "loss": 5.9,
+            "push": [
+              423,
+              463,
+              464,
+              465,
+              466,
+              467
+            ]
+          }
+        ],
+        "stones": [
+          {
+            "id": "e67",
+            "at": 155,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.151075,
+            "energy": 3,
+            "hit": 155,
+            "damage": 3
+          },
+          {
+            "id": "e84",
+            "at": 248,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.622003,
+            "energy": 5,
+            "hit": 249,
+            "damage": 5
+          },
+          {
+            "id": "e90",
+            "at": 326,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.068026,
+            "energy": 6,
+            "hit": 326,
+            "damage": 6
+          },
+          {
+            "id": "e100",
+            "at": 422,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.296285,
+            "energy": 6,
+            "hit": 423,
+            "damage": 0.1
+          },
+          {
+            "id": "e104",
+            "at": 500,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.885168,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e113",
+            "at": 581,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.070338,
+            "energy": 6,
+            "hit": 581,
+            "damage": 6
+          },
+          {
+            "id": "e125",
+            "at": 674,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.143681,
+            "energy": 5,
+            "hit": 674,
+            "damage": 5
+          },
+          {
+            "id": "e129",
+            "at": 740,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.103955,
+            "energy": 4,
+            "hit": 740,
+            "damage": 4
+          },
+          {
+            "id": "e137",
+            "at": 794,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.806811,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e146",
+            "at": 871,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.085122,
+            "energy": 5,
+            "hit": 871,
+            "damage": 5
+          },
+          {
+            "id": "e154",
+            "at": 944,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.136821,
+            "energy": 4,
+            "hit": 944,
+            "damage": 4
+          },
+          {
+            "id": "e166",
+            "at": 1040,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.482604,
+            "energy": 6,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e240",
+            "at": 1317,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.147771,
+            "energy": 6,
+            "hit": 1317,
+            "damage": 6
+          },
+          {
+            "id": "e247",
+            "at": 1380,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.142037,
+            "energy": 5,
+            "hit": 1380,
+            "damage": 5
+          },
+          {
+            "id": "e255",
+            "at": 1448,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.830518,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          }
+        ]
+      },
+      {
+        "id": "astraOld",
+        "atEnd": 32.7,
+        "mp": 5.4,
+        "spent": 737.4,
+        "failed": 0,
+        "peak": 100,
+        "full": 5,
+        "lost": {
+          "rock": 49.1,
+          "fire": 2.2,
+          "lava": 0
+        },
+        "stone": {
+          "created": 33,
+          "connect": 33,
+          "immediate": 33,
+          "contacts": 47,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 81.176364,
+          "hosts": {
+            "晷针": 32,
+            "回星": 1
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e63",
+            "at": 113,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 113,
+            "damage": 3
+          },
+          {
+            "id": "e64",
+            "at": 113,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 113,
+            "damage": 2
+          },
+          {
+            "id": "e71",
+            "at": 164,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 164,
+            "damage": 2.1
+          },
+          {
+            "id": "e72",
+            "at": 164,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 164,
+            "damage": 3
+          },
+          {
+            "id": "e75",
+            "at": 224,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 224,
+            "damage": 1.2
+          },
+          {
+            "id": "e76",
+            "at": 224,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 224,
+            "damage": 3
+          },
+          {
+            "id": "e91",
+            "at": 326,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 326,
+            "damage": 3
+          },
+          {
+            "id": "e92",
+            "at": 326,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 326,
+            "damage": 3
+          },
+          {
+            "id": "e96",
+            "at": 386,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 386,
+            "damage": 1.9
+          },
+          {
+            "id": "e97",
+            "at": 386,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 386,
+            "damage": 3
+          },
+          {
+            "id": "e109",
+            "at": 542,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 542,
+            "damage": 2
+          },
+          {
+            "id": "e110",
+            "at": 542,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 542,
+            "damage": 2.3
+          },
+          {
+            "id": "e117",
+            "at": 596,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 596,
+            "damage": 2
+          },
+          {
+            "id": "e118",
+            "at": 596,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 596,
+            "damage": 2.9
+          },
+          {
+            "id": "e121",
+            "at": 662,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 662,
+            "damage": 1.9
+          },
+          {
+            "id": "e122",
+            "at": 662,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 662,
+            "damage": 2.4
+          },
+          {
+            "id": "e133",
+            "at": 752,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 752,
+            "damage": 1.9
+          },
+          {
+            "id": "e134",
+            "at": 752,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 752,
+            "damage": 3
+          },
+          {
+            "id": "e142",
+            "at": 835,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 835,
+            "damage": 2
+          },
+          {
+            "id": "e143",
+            "at": 835,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 835,
+            "damage": 3.1
+          },
+          {
+            "id": "e150",
+            "at": 920,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 920,
+            "damage": 0.9
+          },
+          {
+            "id": "e151",
+            "at": 920,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 920,
+            "damage": 3.7
+          },
+          {
+            "id": "e158",
+            "at": 982,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 982,
+            "damage": 2
+          },
+          {
+            "id": "e159",
+            "at": 982,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 982,
+            "damage": 2.8
+          },
+          {
+            "id": "e170",
+            "at": 1101,
+            "host": "回星",
+            "delay": 2,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1101,
+            "damage": 3
+          },
+          {
+            "id": "e177",
+            "at": 1158,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1158,
+            "damage": 2
+          },
+          {
+            "id": "e178",
+            "at": 1158,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1158,
+            "damage": 3
+          },
+          {
+            "id": "e244",
+            "at": 1352,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 5,
+            "hit": 1352,
+            "damage": 4.9
+          },
+          {
+            "id": "e251",
+            "at": 1412,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1412,
+            "damage": 2
+          },
+          {
+            "id": "e252",
+            "at": 1412,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1412,
+            "damage": 3
+          },
+          {
+            "id": "e260",
+            "at": 1466,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1466,
+            "damage": 2
+          },
+          {
+            "id": "e261",
+            "at": 1466,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1466,
+            "damage": 2
+          },
+          {
+            "id": "e264",
+            "at": 1490,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1490,
+            "damage": 1.176364
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "official": false,
+    "tick": 1508,
+    "seconds": 25.133333,
+    "radius": 14,
+    "sides": [
+      {
+        "id": "astraOld",
+        "atEnd": 16.8,
+        "mp": 8.4,
+        "spent": 742.2,
+        "failed": 0,
+        "peak": 97,
+        "full": 5,
+        "lost": {
+          "rock": 65,
+          "fire": 2.2,
+          "lava": 0
+        },
+        "stone": {
+          "created": 38,
+          "connect": 38,
+          "immediate": 38,
+          "contacts": 55,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 88.2,
+          "hosts": {
+            "晷针": 38
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e63",
+            "at": 113,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 113,
+            "damage": 2
+          },
+          {
+            "id": "e64",
+            "at": 113,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 113,
+            "damage": 3
+          },
+          {
+            "id": "e73",
+            "at": 189,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 189,
+            "damage": 1.4
+          },
+          {
+            "id": "e74",
+            "at": 189,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 189,
+            "damage": 3
+          },
+          {
+            "id": "e81",
+            "at": 248,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 248,
+            "damage": 2
+          },
+          {
+            "id": "e82",
+            "at": 248,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 248,
+            "damage": 3
+          },
+          {
+            "id": "e89",
+            "at": 356,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 356,
+            "damage": 1.9
+          },
+          {
+            "id": "e90",
+            "at": 356,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 356,
+            "damage": 2.9
+          },
+          {
+            "id": "e98",
+            "at": 416,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 416,
+            "damage": 2
+          },
+          {
+            "id": "e99",
+            "at": 416,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 416,
+            "damage": 3
+          },
+          {
+            "id": "e106",
+            "at": 500,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 500,
+            "damage": 2
+          },
+          {
+            "id": "e107",
+            "at": 500,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 500,
+            "damage": 3
+          },
+          {
+            "id": "e114",
+            "at": 572,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 572,
+            "damage": 1.7
+          },
+          {
+            "id": "e115",
+            "at": 572,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 572,
+            "damage": 2.8
+          },
+          {
+            "id": "e122",
+            "at": 650,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 650,
+            "damage": 1.5
+          },
+          {
+            "id": "e123",
+            "at": 650,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 650,
+            "damage": 2.3
+          },
+          {
+            "id": "e126",
+            "at": 710,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 710,
+            "damage": 2
+          },
+          {
+            "id": "e127",
+            "at": 710,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 710,
+            "damage": 2.2
+          },
+          {
+            "id": "e134",
+            "at": 788,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 788,
+            "damage": 1
+          },
+          {
+            "id": "e135",
+            "at": 788,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 788,
+            "damage": 2.8
+          },
+          {
+            "id": "e147",
+            "at": 861,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 861,
+            "damage": 2
+          },
+          {
+            "id": "e148",
+            "at": 861,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 861,
+            "damage": 2.9
+          },
+          {
+            "id": "e156",
+            "at": 986,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 986,
+            "damage": 2.4
+          },
+          {
+            "id": "e157",
+            "at": 986,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 986,
+            "damage": 3
+          },
+          {
+            "id": "e164",
+            "at": 1082,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1082,
+            "damage": 2.9
+          },
+          {
+            "id": "e165",
+            "at": 1082,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1082,
+            "damage": 3
+          },
+          {
+            "id": "e172",
+            "at": 1168,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1168,
+            "damage": 2.9
+          },
+          {
+            "id": "e173",
+            "at": 1168,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1168,
+            "damage": 3
+          },
+          {
+            "id": "e180",
+            "at": 1244,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1244,
+            "damage": 2
+          },
+          {
+            "id": "e181",
+            "at": 1244,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1244,
+            "damage": 3
+          },
+          {
+            "id": "e188",
+            "at": 1298,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1298,
+            "damage": 0.9
+          },
+          {
+            "id": "e189",
+            "at": 1298,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1298,
+            "damage": 3
+          },
+          {
+            "id": "e194",
+            "at": 1370,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1370,
+            "damage": 0.9
+          },
+          {
+            "id": "e195",
+            "at": 1370,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1370,
+            "damage": 3
+          },
+          {
+            "id": "e206",
+            "at": 1442,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 1442,
+            "damage": 3.2
+          },
+          {
+            "id": "e211",
+            "at": 1490,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1490,
+            "damage": 1
+          },
+          {
+            "id": "e212",
+            "at": 1490,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1490,
+            "damage": 3
+          },
+          {
+            "id": "e217",
+            "at": 1508,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1508,
+            "damage": 0.6
+          }
+        ]
+      },
+      {
+        "id": "neon",
+        "atEnd": 0,
+        "mp": 21.4,
+        "spent": 721.2,
+        "failed": 0,
+        "peak": 90,
+        "full": 0,
+        "lost": {
+          "rock": 91.2,
+          "fire": 0.8,
+          "lava": 0
+        },
+        "stone": {
+          "created": 16,
+          "connect": 12,
+          "immediate": 11,
+          "contacts": 12,
+          "gap": [
+            0.038098,
+            0.791618
+          ],
+          "damage": 65,
+          "hosts": {
+            "折跃瞬陨针": 16
+          }
+        },
+        "contacts": [
+          {
+            "id": "e67",
+            "label": "折跃瞬陨",
+            "birth": 158,
+            "end": 332,
+            "loss": 3,
+            "push": [
+              159,
+              327,
+              328,
+              329,
+              330,
+              331,
+              332
+            ]
+          }
+        ],
+        "stones": [
+          {
+            "id": "e67",
+            "at": 158,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.62173,
+            "energy": 3,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e77",
+            "at": 233,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.142259,
+            "energy": 6,
+            "hit": 233,
+            "damage": 6
+          },
+          {
+            "id": "e85",
+            "at": 326,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.12076,
+            "energy": 5,
+            "hit": 326,
+            "damage": 5
+          },
+          {
+            "id": "e93",
+            "at": 386,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.791618,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e102",
+            "at": 470,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.069927,
+            "energy": 5,
+            "hit": 470,
+            "damage": 5
+          },
+          {
+            "id": "e110",
+            "at": 542,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.23633,
+            "energy": 6,
+            "hit": 542,
+            "damage": 6
+          },
+          {
+            "id": "e118",
+            "at": 638,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.312459,
+            "energy": 6,
+            "hit": 638,
+            "damage": 6
+          },
+          {
+            "id": "e130",
+            "at": 734,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.143748,
+            "energy": 5,
+            "hit": 734,
+            "damage": 5
+          },
+          {
+            "id": "e142",
+            "at": 839,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.618874,
+            "energy": 5,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e151",
+            "at": 926,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.645822,
+            "energy": 5,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e160",
+            "at": 1010,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.053721,
+            "energy": 6,
+            "hit": 1010,
+            "damage": 6
+          },
+          {
+            "id": "e168",
+            "at": 1100,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.171952,
+            "energy": 6,
+            "hit": 1100,
+            "damage": 6
+          },
+          {
+            "id": "e176",
+            "at": 1178,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.488314,
+            "energy": 4,
+            "hit": 1179,
+            "damage": 4
+          },
+          {
+            "id": "e190",
+            "at": 1298,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.183963,
+            "energy": 6,
+            "hit": 1298,
+            "damage": 6
+          },
+          {
+            "id": "e202",
+            "at": 1414,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.038098,
+            "energy": 6,
+            "hit": 1414,
+            "damage": 6
+          },
+          {
+            "id": "e213",
+            "at": 1490,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.141232,
+            "energy": 4,
+            "hit": 1490,
+            "damage": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "official": false,
+    "tick": 1068,
+    "seconds": 17.8,
+    "radius": 19,
+    "sides": [
+      {
+        "id": "neonOld",
+        "atEnd": 0,
+        "mp": 17.6,
+        "spent": 535.2,
+        "failed": 0,
+        "peak": 78,
+        "full": 2,
+        "lost": {
+          "rock": 71,
+          "fire": 21,
+          "lava": 0
+        },
+        "stone": {
+          "created": 0,
+          "connect": 0,
+          "immediate": 0,
+          "contacts": 0,
+          "gap": null,
+          "damage": 0,
+          "hosts": {}
+        },
+        "contacts": [],
+        "stones": []
+      },
+      {
+        "id": "astra",
+        "atEnd": 82,
+        "mp": 10,
+        "spent": 548.2,
+        "failed": 0,
+        "peak": 96,
+        "full": 8,
+        "lost": {
+          "rock": 0,
+          "fire": 2,
+          "lava": 0
+        },
+        "stone": {
+          "created": 26,
+          "connect": 26,
+          "immediate": 26,
+          "contacts": 28,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 71,
+          "hosts": {
+            "晷针": 26
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e41",
+            "at": 67,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 67,
+            "damage": 2
+          },
+          {
+            "id": "e42",
+            "at": 67,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 67,
+            "damage": 3
+          },
+          {
+            "id": "e51",
+            "at": 108,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 108,
+            "damage": 3
+          },
+          {
+            "id": "e52",
+            "at": 108,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 108,
+            "damage": 3
+          },
+          {
+            "id": "e57",
+            "at": 175,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 175,
+            "damage": 3
+          },
+          {
+            "id": "e58",
+            "at": 175,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 175,
+            "damage": 3
+          },
+          {
+            "id": "e64",
+            "at": 247,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 247,
+            "damage": 3
+          },
+          {
+            "id": "e65",
+            "at": 247,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 247,
+            "damage": 3
+          },
+          {
+            "id": "e71",
+            "at": 319,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 319,
+            "damage": 1.1
+          },
+          {
+            "id": "e72",
+            "at": 319,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 319,
+            "damage": 3
+          },
+          {
+            "id": "e77",
+            "at": 392,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 392,
+            "damage": 2
+          },
+          {
+            "id": "e78",
+            "at": 392,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 392,
+            "damage": 3
+          },
+          {
+            "id": "e81",
+            "at": 451,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 451,
+            "damage": 2
+          },
+          {
+            "id": "e82",
+            "at": 451,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 451,
+            "damage": 3.8
+          },
+          {
+            "id": "e87",
+            "at": 523,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 523,
+            "damage": 3
+          },
+          {
+            "id": "e88",
+            "at": 523,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 523,
+            "damage": 3
+          },
+          {
+            "id": "e93",
+            "at": 584,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 584,
+            "damage": 2
+          },
+          {
+            "id": "e94",
+            "at": 584,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 584,
+            "damage": 3
+          },
+          {
+            "id": "e99",
+            "at": 655,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 655,
+            "damage": 1.6
+          },
+          {
+            "id": "e100",
+            "at": 655,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 655,
+            "damage": 4
+          },
+          {
+            "id": "e105",
+            "at": 716,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 716,
+            "damage": 2
+          },
+          {
+            "id": "e106",
+            "at": 716,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 716,
+            "damage": 3
+          },
+          {
+            "id": "e109",
+            "at": 775,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 775,
+            "damage": 3
+          },
+          {
+            "id": "e110",
+            "at": 775,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 775,
+            "damage": 3
+          },
+          {
+            "id": "e115",
+            "at": 859,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 859,
+            "damage": 2.9
+          },
+          {
+            "id": "e116",
+            "at": 859,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 859,
+            "damage": 2.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "official": false,
+    "tick": 1002,
+    "seconds": 16.7,
+    "radius": 19,
+    "sides": [
+      {
+        "id": "astra",
+        "atEnd": 82,
+        "mp": 10.4,
+        "spent": 519.2,
+        "failed": 0,
+        "peak": 96,
+        "full": 8,
+        "lost": {
+          "rock": 0,
+          "fire": 2,
+          "lava": 0
+        },
+        "stone": {
+          "created": 23,
+          "connect": 23,
+          "immediate": 23,
+          "contacts": 23,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 66.4,
+          "hosts": {
+            "晷针": 22,
+            "blue": 1
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e39",
+            "at": 63,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 63,
+            "damage": 3
+          },
+          {
+            "id": "e40",
+            "at": 63,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 63,
+            "damage": 3
+          },
+          {
+            "id": "e51",
+            "at": 122,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 122,
+            "damage": 2
+          },
+          {
+            "id": "e52",
+            "at": 122,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 122,
+            "damage": 3
+          },
+          {
+            "id": "e57",
+            "at": 170,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 170,
+            "damage": 3
+          },
+          {
+            "id": "e58",
+            "at": 170,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 170,
+            "damage": 3
+          },
+          {
+            "id": "e64",
+            "at": 242,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 242,
+            "damage": 2
+          },
+          {
+            "id": "e65",
+            "at": 242,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 242,
+            "damage": 3
+          },
+          {
+            "id": "e71",
+            "at": 302,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 302,
+            "damage": 1.4
+          },
+          {
+            "id": "e72",
+            "at": 302,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 302,
+            "damage": 3
+          },
+          {
+            "id": "e75",
+            "at": 362,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 362,
+            "damage": 2
+          },
+          {
+            "id": "e76",
+            "at": 362,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 362,
+            "damage": 3
+          },
+          {
+            "id": "e80",
+            "at": 421,
+            "host": "blue",
+            "delay": null,
+            "gap": 0.003,
+            "energy": 6,
+            "hit": 421,
+            "damage": 6
+          },
+          {
+            "id": "e86",
+            "at": 517,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 517,
+            "damage": 3
+          },
+          {
+            "id": "e87",
+            "at": 517,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 517,
+            "damage": 3
+          },
+          {
+            "id": "e93",
+            "at": 589,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 589,
+            "damage": 3
+          },
+          {
+            "id": "e94",
+            "at": 589,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 589,
+            "damage": 3
+          },
+          {
+            "id": "e100",
+            "at": 661,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 661,
+            "damage": 2
+          },
+          {
+            "id": "e101",
+            "at": 661,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 661,
+            "damage": 3
+          },
+          {
+            "id": "e106",
+            "at": 721,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 721,
+            "damage": 3
+          },
+          {
+            "id": "e107",
+            "at": 721,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 721,
+            "damage": 3
+          },
+          {
+            "id": "e114",
+            "at": 794,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 794,
+            "damage": 3
+          },
+          {
+            "id": "e115",
+            "at": 794,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 794,
+            "damage": 3
+          }
+        ]
+      },
+      {
+        "id": "neonOld",
+        "atEnd": 0,
+        "mp": 26,
+        "spent": 498.2,
+        "failed": 0,
+        "peak": 75,
+        "full": 0,
+        "lost": {
+          "rock": 67.4,
+          "fire": 24.6,
+          "lava": 0
+        },
+        "stone": {
+          "created": 0,
+          "connect": 0,
+          "immediate": 0,
+          "contacts": 0,
+          "gap": null,
+          "damage": 0,
+          "hosts": {}
+        },
+        "contacts": [],
+        "stones": []
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "official": true,
+    "tick": 1387,
+    "seconds": 23.116667,
+    "radius": 14,
+    "sides": [
+      {
+        "id": "neon",
+        "atEnd": 0,
+        "mp": 20.4,
+        "spent": 670.2,
+        "failed": 0,
+        "peak": 102,
+        "full": 0,
+        "lost": {
+          "rock": 92,
+          "fire": 0,
+          "lava": 0
+        },
+        "stone": {
+          "created": 13,
+          "connect": 10,
+          "immediate": 9,
+          "contacts": 10,
+          "gap": [
+            0.035562,
+            0.840118
+          ],
+          "damage": 55,
+          "hosts": {
+            "折跃瞬陨针": 13
+          }
+        },
+        "contacts": [
+          {
+            "id": "e118",
+            "label": "折跃瞬陨",
+            "birth": 698,
+            "end": 963,
+            "loss": 6,
+            "push": [
+              699,
+              961,
+              962
+            ]
+          }
+        ],
+        "stones": [
+          {
+            "id": "e60",
+            "at": 165,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.03561,
+            "energy": 4,
+            "hit": 165,
+            "damage": 4
+          },
+          {
+            "id": "e68",
+            "at": 230,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.840118,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e77",
+            "at": 315,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.035562,
+            "energy": 6,
+            "hit": 315,
+            "damage": 6
+          },
+          {
+            "id": "e89",
+            "at": 410,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.192516,
+            "energy": 6,
+            "hit": 410,
+            "damage": 6
+          },
+          {
+            "id": "e97",
+            "at": 506,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.228854,
+            "energy": 6,
+            "hit": 506,
+            "damage": 6
+          },
+          {
+            "id": "e105",
+            "at": 608,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.061941,
+            "energy": 5,
+            "hit": 608,
+            "damage": 5
+          },
+          {
+            "id": "e118",
+            "at": 698,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.349195,
+            "energy": 6,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e133",
+            "at": 856,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.244999,
+            "energy": 6,
+            "hit": 856,
+            "damage": 6
+          },
+          {
+            "id": "e143",
+            "at": 932,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.217983,
+            "energy": 6,
+            "hit": 932,
+            "damage": 6
+          },
+          {
+            "id": "e151",
+            "at": 1025,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.620457,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e160",
+            "at": 1100,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.139756,
+            "energy": 5,
+            "hit": 1100,
+            "damage": 5
+          },
+          {
+            "id": "e169",
+            "at": 1178,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.499903,
+            "energy": 5,
+            "hit": 1179,
+            "damage": 5
+          },
+          {
+            "id": "e199",
+            "at": 1370,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.224691,
+            "energy": 6,
+            "hit": 1370,
+            "damage": 6
+          }
+        ]
+      },
+      {
+        "id": "astra",
+        "atEnd": 28,
+        "mp": 17.8,
+        "spent": 678.2,
+        "failed": 0,
+        "peak": 95,
+        "full": 8,
+        "lost": {
+          "rock": 55,
+          "fire": 1,
+          "lava": 0
+        },
+        "stone": {
+          "created": 35,
+          "connect": 35,
+          "immediate": 35,
+          "contacts": 45,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 86,
+          "hosts": {
+            "晷针": 32,
+            "fusion1": 1,
+            "回星": 1,
+            "amber": 1
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e33",
+            "at": 67,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 67,
+            "damage": 0.7
+          },
+          {
+            "id": "e34",
+            "at": 67,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 67,
+            "damage": 2
+          },
+          {
+            "id": "e37",
+            "at": 80,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 80,
+            "damage": 1.1
+          },
+          {
+            "id": "e38",
+            "at": 80,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 80,
+            "damage": 2.6
+          },
+          {
+            "id": "e64",
+            "at": 187,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 187,
+            "damage": 3
+          },
+          {
+            "id": "e65",
+            "at": 187,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 187,
+            "damage": 3
+          },
+          {
+            "id": "e73",
+            "at": 236,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 236,
+            "damage": 2
+          },
+          {
+            "id": "e74",
+            "at": 236,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 236,
+            "damage": 3
+          },
+          {
+            "id": "e81",
+            "at": 319,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 319,
+            "damage": 2
+          },
+          {
+            "id": "e82",
+            "at": 319,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 319,
+            "damage": 2.9
+          },
+          {
+            "id": "e85",
+            "at": 379,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 379,
+            "damage": 2.8
+          },
+          {
+            "id": "e86",
+            "at": 379,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 379,
+            "damage": 3
+          },
+          {
+            "id": "e93",
+            "at": 476,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 476,
+            "damage": 3
+          },
+          {
+            "id": "e94",
+            "at": 476,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 476,
+            "damage": 3
+          },
+          {
+            "id": "e101",
+            "at": 536,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 536,
+            "damage": 2
+          },
+          {
+            "id": "e102",
+            "at": 536,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 536,
+            "damage": 3
+          },
+          {
+            "id": "e109",
+            "at": 620,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 620,
+            "damage": 2
+          },
+          {
+            "id": "e110",
+            "at": 620,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 620,
+            "damage": 2.9
+          },
+          {
+            "id": "e115",
+            "at": 680,
+            "host": "fusion1",
+            "delay": null,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 680,
+            "damage": 3.9
+          },
+          {
+            "id": "e122",
+            "at": 799,
+            "host": "回星",
+            "delay": 2,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 799,
+            "damage": 2.9
+          },
+          {
+            "id": "e139",
+            "at": 883,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 883,
+            "damage": 2.9
+          },
+          {
+            "id": "e140",
+            "at": 883,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 883,
+            "damage": 3
+          },
+          {
+            "id": "e147",
+            "at": 946,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 946,
+            "damage": 1.8
+          },
+          {
+            "id": "e148",
+            "at": 946,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 946,
+            "damage": 2.2
+          },
+          {
+            "id": "e156",
+            "at": 1051,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1051,
+            "damage": 2.9
+          },
+          {
+            "id": "e157",
+            "at": 1051,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1051,
+            "damage": 3
+          },
+          {
+            "id": "e164",
+            "at": 1124,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1124,
+            "damage": 2
+          },
+          {
+            "id": "e165",
+            "at": 1124,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1124,
+            "damage": 2.9
+          },
+          {
+            "id": "e166",
+            "at": 1150,
+            "host": "amber",
+            "delay": null,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 1150,
+            "damage": 3.4
+          },
+          {
+            "id": "e173",
+            "at": 1243,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1243,
+            "damage": 2.2
+          },
+          {
+            "id": "e174",
+            "at": 1243,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1243,
+            "damage": 2.2
+          },
+          {
+            "id": "e189",
+            "at": 1327,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1327,
+            "damage": 1
+          },
+          {
+            "id": "e190",
+            "at": 1327,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 1327,
+            "damage": 3.6
+          },
+          {
+            "id": "e203",
+            "at": 1387,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1387,
+            "damage": 0.1
+          },
+          {
+            "id": "e204",
+            "at": 1387,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1387,
+            "damage": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "official": true,
+    "tick": 1467,
+    "seconds": 24.45,
+    "radius": 14,
+    "sides": [
+      {
+        "id": "astra",
+        "atEnd": 19.8,
+        "mp": 7,
+        "spent": 722.8,
+        "failed": 0,
+        "peak": 106,
+        "full": 8,
+        "lost": {
+          "rock": 62,
+          "fire": 2.2,
+          "lava": 0
+        },
+        "stone": {
+          "created": 36,
+          "connect": 36,
+          "immediate": 35,
+          "contacts": 48,
+          "gap": [
+            0.003,
+            0.003
+          ],
+          "damage": 82.636364,
+          "hosts": {
+            "晷针": 36
+          }
+        },
+        "contacts": [],
+        "stones": [
+          {
+            "id": "e33",
+            "at": 61,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 61,
+            "damage": 0.8
+          },
+          {
+            "id": "e34",
+            "at": 61,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 61,
+            "damage": 1.1
+          },
+          {
+            "id": "e37",
+            "at": 85,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 86,
+            "damage": 0.9
+          },
+          {
+            "id": "e38",
+            "at": 85,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 85,
+            "damage": 3
+          },
+          {
+            "id": "e75",
+            "at": 194,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 194,
+            "damage": 3
+          },
+          {
+            "id": "e76",
+            "at": 194,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 194,
+            "damage": 3
+          },
+          {
+            "id": "e79",
+            "at": 242,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 242,
+            "damage": 2
+          },
+          {
+            "id": "e80",
+            "at": 242,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 242,
+            "damage": 2.1
+          },
+          {
+            "id": "e88",
+            "at": 314,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 314,
+            "damage": 2
+          },
+          {
+            "id": "e89",
+            "at": 314,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 314,
+            "damage": 2.1
+          },
+          {
+            "id": "e96",
+            "at": 386,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 386,
+            "damage": 1.9
+          },
+          {
+            "id": "e97",
+            "at": 386,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 386,
+            "damage": 3
+          },
+          {
+            "id": "e104",
+            "at": 472,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 472,
+            "damage": 2
+          },
+          {
+            "id": "e105",
+            "at": 472,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 472,
+            "damage": 2.9
+          },
+          {
+            "id": "e110",
+            "at": 541,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 541,
+            "damage": 1.9
+          },
+          {
+            "id": "e111",
+            "at": 541,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 541,
+            "damage": 3
+          },
+          {
+            "id": "e118",
+            "at": 601,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 601,
+            "damage": 1.5
+          },
+          {
+            "id": "e119",
+            "at": 601,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 601,
+            "damage": 2.5
+          },
+          {
+            "id": "e127",
+            "at": 685,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 685,
+            "damage": 2.2
+          },
+          {
+            "id": "e128",
+            "at": 685,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 685,
+            "damage": 2.1
+          },
+          {
+            "id": "e135",
+            "at": 746,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 746,
+            "damage": 2
+          },
+          {
+            "id": "e136",
+            "at": 746,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 746,
+            "damage": 2.9
+          },
+          {
+            "id": "e139",
+            "at": 806,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 806,
+            "damage": 1.9
+          },
+          {
+            "id": "e140",
+            "at": 806,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 806,
+            "damage": 3
+          },
+          {
+            "id": "e147",
+            "at": 865,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 865,
+            "damage": 2.3
+          },
+          {
+            "id": "e148",
+            "at": 865,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 865,
+            "damage": 3
+          },
+          {
+            "id": "e155",
+            "at": 951,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 951,
+            "damage": 3
+          },
+          {
+            "id": "e156",
+            "at": 951,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 951,
+            "damage": 2.9
+          },
+          {
+            "id": "e223",
+            "at": 1298,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1298,
+            "damage": 1
+          },
+          {
+            "id": "e224",
+            "at": 1298,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 4,
+            "hit": 1298,
+            "damage": 4
+          },
+          {
+            "id": "e231",
+            "at": 1358,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1358,
+            "damage": 2
+          },
+          {
+            "id": "e232",
+            "at": 1358,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1358,
+            "damage": 3
+          },
+          {
+            "id": "e235",
+            "at": 1417,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1417,
+            "damage": 2.9
+          },
+          {
+            "id": "e236",
+            "at": 1417,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 3,
+            "hit": 1417,
+            "damage": 3
+          },
+          {
+            "id": "e243",
+            "at": 1465,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 1,
+            "hit": 1465,
+            "damage": 0.9
+          },
+          {
+            "id": "e244",
+            "at": 1465,
+            "host": "晷针",
+            "delay": 1,
+            "gap": 0.003,
+            "energy": 2,
+            "hit": 1465,
+            "damage": 1.836364
+          }
+        ]
+      },
+      {
+        "id": "neon",
+        "atEnd": 0,
+        "mp": 24.2,
+        "spent": 700.2,
+        "failed": 0,
+        "peak": 104,
+        "full": 0,
+        "lost": {
+          "rock": 88.536364,
+          "fire": 3.463636,
+          "lava": 0
+        },
+        "stone": {
+          "created": 14,
+          "connect": 11,
+          "immediate": 9,
+          "contacts": 11,
+          "gap": [
+            0.028033,
+            0.803094
+          ],
+          "damage": 62,
+          "hosts": {
+            "折跃瞬陨针": 14
+          }
+        },
+        "contacts": [
+          {
+            "id": "e159",
+            "label": "折跃瞬陨",
+            "birth": 992,
+            "end": 1226,
+            "loss": 4.9,
+            "push": [
+              993,
+              1155,
+              1222,
+              1223,
+              1224,
+              1225,
+              1226
+            ]
+          }
+        ],
+        "stones": [
+          {
+            "id": "e71",
+            "at": 182,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.178297,
+            "energy": 5,
+            "hit": 182,
+            "damage": 5
+          },
+          {
+            "id": "e83",
+            "at": 262,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.803094,
+            "energy": 4,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e92",
+            "at": 350,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.078552,
+            "energy": 6,
+            "hit": 350,
+            "damage": 6
+          },
+          {
+            "id": "e100",
+            "at": 446,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.22846,
+            "energy": 6,
+            "hit": 446,
+            "damage": 6
+          },
+          {
+            "id": "e114",
+            "at": 542,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.335275,
+            "energy": 5,
+            "hit": 543,
+            "damage": 5
+          },
+          {
+            "id": "e122",
+            "at": 626,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.657781,
+            "energy": 5,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e131",
+            "at": 716,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.028033,
+            "energy": 6,
+            "hit": 716,
+            "damage": 6
+          },
+          {
+            "id": "e143",
+            "at": 812,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.557798,
+            "energy": 5,
+            "hit": 813,
+            "damage": 5
+          },
+          {
+            "id": "e151",
+            "at": 902,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.352692,
+            "energy": 5,
+            "hit": 902,
+            "damage": 5
+          },
+          {
+            "id": "e159",
+            "at": 992,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.52099,
+            "energy": 5,
+            "hit": null,
+            "damage": 0
+          },
+          {
+            "id": "e169",
+            "at": 1124,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.234663,
+            "energy": 6,
+            "hit": 1124,
+            "damage": 6
+          },
+          {
+            "id": "e219",
+            "at": 1252,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.117147,
+            "energy": 6,
+            "hit": 1252,
+            "damage": 6
+          },
+          {
+            "id": "e227",
+            "at": 1328,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.095914,
+            "energy": 6,
+            "hit": 1328,
+            "damage": 6
+          },
+          {
+            "id": "e239",
+            "at": 1418,
+            "host": "折跃瞬陨针",
+            "delay": 1,
+            "gap": 0.246047,
+            "energy": 6,
+            "hit": 1418,
+            "damage": 6
+          }
+        ]
+      }
+    ]
+  }
+]

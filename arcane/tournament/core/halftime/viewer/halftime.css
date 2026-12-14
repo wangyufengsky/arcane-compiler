@@ -1,0 +1,20 @@
+nav{display:flex;align-items:center;gap:2px}
+nav button{padding-inline:11px;white-space:nowrap}
+#series{font-size:13px;color:#183b4b;background:#e1efeb;height:32px;padding:3px 7px}
+#indicator{font-size:11px;text-align:center;white-space:normal;width:max-content}
+#story p{line-height:1.6}
+#items button{grid-template-columns:58px 58px 1fr}
+.person .id small{white-space:nowrap}
+@media(min-width:960px) and (max-width:1100px){.series{left:45%}}
+@media(min-width:641px) and (max-width:959px){
+ header{display:grid;height:auto;grid-template-columns:1fr auto;gap:4px;padding:6px 0}
+ nav{grid-column:1/-1}
+ #series,nav button{flex:1}
+ .series{position:static;transform:none}
+}
+@media(max-width:640px){
+ #series{font-size:12px;min-width:0;padding:2px;flex:1}
+ nav button{padding-inline:9px;font-size:12px}
+ .id small{font-size:10px}
+ #indicator{font-size:10px;max-width:96%}
+}

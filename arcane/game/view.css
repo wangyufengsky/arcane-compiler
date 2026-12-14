@@ -1,0 +1,28 @@
+.overhead{position:absolute;left:0;top:0;width:96px;display:flex;align-items:center;flex-direction:column;pointer-events:none;will-change:transform;color:white;line-height:1.15;--team:#135588;font-size:12px;font-weight:750}
+.overhead.team1{--team:#a83f16}
+.overhead .who{background:var(--team);padding:1px 7px 2px;border-radius:4px 4px 0 0;box-shadow:0 -1px #fffcdf}
+.overhead .gaugesMini{display:grid;gap:2px;padding:2px;width:100%;background:#112338;border-radius:3px;box-shadow:0 0 0 1px #fffeed,0 2px 0 #432f2640}
+.overhead .gaugesMini>div{height:4px;background:#425269;overflow:hidden}
+.overhead .amount{transform-origin:left;height:100%;background:#5dea82}
+.overhead.danger .health .amount{background:#ff5949}
+.overhead .mana .amount{background:#4ec5ff}
+.overhead .gaugesMini .pulse{height:2px}
+.overhead .pulse .amount{background:#ffc940}
+.overhead .lost,.overhead .signal{position:absolute;white-space:nowrap;border-radius:4px;padding:2px 5px;box-shadow:0 1px 2px #543f3344}
+.overhead .lost{top:100%;margin-top:4px;left:80%;color:white;background:#b63323}
+.overhead .lost:empty{display:none}
+.overhead .signal{bottom:100%;margin-bottom:4px;color:#633312;background:#fff5caed;border:1px solid #cb944e;font-size:11px}
+@media(max-width:680px){
+ .overhead{width:66px;font-size:10px}.overhead .gaugesMini{gap:1px}.overhead .gaugesMini>div{height:3px}
+ .overhead .signal{font-size:9px;padding:1px 3px;margin-bottom:2px}
+}
+#board .overhead{width:78px;--team:#123c61;text-shadow:0 1px 1px #081722;font-size:11px}
+#board .overhead.team1{--team:#843218}
+#board .overhead .who{color:#cbf8ff;box-shadow:none;background:#0f172bec;border-radius:4px 4px 0 0}
+#board .overhead.team1 .who{color:#ffd398}
+#board .overhead .gaugesMini{gap:1px;background:#0b1220;box-shadow:0 0 0 1px #96d8ee82}
+#board .overhead .gaugesMini>div{height:3px;background:#293548}
+#board .overhead .gaugesMini .pulse{height:3px}
+#board .overhead .signal{background:#142034ec;color:#e0f7ff;border-color:#98e0f780}
+#board .overhead.team1 .signal{color:#ffdeba;border-color:#ffb17299}
+@media(max-width:680px){#board .overhead{width:58px;font-size:10px}}

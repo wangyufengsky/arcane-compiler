@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>奥术编译器 · 1v1 竞技场</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="arena" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10m-5-8 5 3 5-3M8 5l4 2 4-2"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8M10 3v6l-6 9a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-6-9V3M7 13q3-1 5 0t5 0m-7 4h.1m4 1h.1"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9q2-.6 4 .2M5 12q2-.6 4 .2M15 9q2-.8 4-.2m-4 3.4q2-.8 4-.2"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5v14l10-7z"/></symbol>
+  <symbol id="redo" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.6 6M4 5v6h6"/></symbol>
+  <symbol id="trace" viewBox="0 0 24 24"><path d="M3 17Q7 4 18 6M4 21q5-9 14-10"/><path d="m17 3 5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="log" viewBox="0 0 24 24"><path d="M8 6h13M8 12h10M8 18h13M3 6h.3M3 12h.3M3 18h.3" stroke-width="2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrowdown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="magic" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7zM4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="pull" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M3 12h5m-3-3 3 3-3 3m16-3h-5m3-3-3 3 3 3M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol>
+  <symbol id="push" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 12H2m3-3-3 3 3 3m11-3h6m-3-3 3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3"/></symbol>
+  <symbol id="friction" viewBox="0 0 24 24"><path d="M3 19h18M4 15l5-9M10 15l5-9M16 15l5-9"/></symbol>
+  <symbol id="inertia" viewBox="0 0 24 24"><path d="M3 12h11M3 7h6m-6 10h6"/><circle cx="17" cy="12" r="5"/></symbol>
+</svg>
+<canvas id="sky" aria-hidden="true" width="576" height="324"></canvas>
+<header>
+  <div class="head">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 42 31 24 43 6 31ZM7 12l17 32 17-32-17 6ZM2 24h44M24 4v39" stroke-width="1.35"/><path fill="#0d1427" d="m24 7 5 12 11 5-11 5-5 12-5-12-11-5 11-5z"/><path fill="currentColor" stroke="none" d="m24 12 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+      <div><h1>奥术编译器</h1><small>ARCANE COMPILER</small></div>
+    </div>
+    <nav aria-label="切换模式">
+      <button id="duelTab" aria-pressed="true"><svg><use href="#arena"/></svg>对战现场</button>
+      <button id="labTab" aria-pressed="false"><svg><use href="#flask"/></svg>物理实验室</button>
+      <a class="sunLink" href="release.html"><svg><use href="#magic"/></svg>晴空庭院</a>
+    </nav>
+    <div class="tools">
+      <button id="builds" aria-label="加点设置" title="加点设置"><svg><use href="#sliders"/></svg><span>加点设置</span></button>
+      <button id="rules" aria-label="规则手册" title="规则手册"><svg><use href="#book"/></svg><span>规则手册</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hud" id="hud" aria-label="双方生命与魔法"></section>
+  <section id="labHead" hidden>
+    <div class="labModes" id="presets"></div>
+    <div class="instruction"><b id="experiment"></b><span id="hint"></span></div>
+  </section>
+  <div class="board">
+    <canvas width="448" height="207" id="stage" aria-hidden="true"></canvas>
+    <canvas width="1344" height="620" id="live" aria-label="俯视二维像素竞技场"></canvas>
+  </div>
+  <section class="console" aria-label="播放与对战信息">
+    <div id="endBar" hidden><strong id="endText"></strong><button id="advance" class="primary"></button></div>
+    <div class="transport">
+      <button class="primary square" title="暂停或继续（空格）" id="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+      <button id="step" title="下一帧（方向右键）" aria-label="下一帧"><svg><use href="#next"/></svg></button>
+      <button id="restart" title="从上半场重开" aria-label="重开"><svg><use href="#redo"/></svg><span>重开</span></button>
+      <div class="speed"><select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><svg><use href="#arrowdown"/></svg></div>
+      <div class="seek"><input type="range" min="0" max="1440" value="0" step="1" id="timeline" aria-label="回看时间轴"><span id="readout"></span></div>
+      <button id="trails" aria-pressed="true" title="显示或隐藏运动轨迹"><svg><use href="#trace"/></svg>轨迹</button>
+      <button id="half" class="outline" title="跳到中场，保留角色和加点">中场调整<svg><use href="#chev"/></svg></button>
+      <button id="stack" hidden class="outline" aria-pressed="false"></button>
+    </div>
+    <div class="info" id="info">
+      <div class="effects"><span class="eyebrow"><svg><use href="#magic"/></svg>场上效果</span><div id="active"></div></div>
+      <span id="flash"></span>
+      <button id="history"><svg><use href="#log"/></svg>战斗记录</button>
+    </div>
+    <div class="labInfo" id="labInfo" hidden>
+      <div class="controls">
+        <label>半径 <input id="radius" type="range" min="1" max="4.5" step=".1"><b id="radiusVal"></b></label>
+        <label>强度 <input id="power" type="range"><b id="powerVal"></b></label>
+        <label>时长 <input id="duration" type="range" min=".3" max="4" step=".1"><b id="durationVal"></b></label>
+      </div>
+      <div class="comparison"><span class="normal">普通</span><span class="changed">施法后</span><strong id="outcome"></strong></div>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button aria-label="关闭" id="closeModal"><svg><use href="#close"/></svg></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<script src="../engine/world.js"></script>
+<script src="../engine/match.js"></script>
+<script src="../engine/lab.js"></script>
+<script src="../bots/star.js"></script>
+<script src="../bots/ember.js"></script>
+<script src="art.js"></script>
+<script src="scenery.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+.credits{margin:18px 0;color:#c3ccda;font-size:12px}
+.credits summary{cursor:pointer;color:var(--gold)}
+.credits pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 system-ui}
+dialog.lineup{width:min(984px,96vw);background:linear-gradient(120deg,#132136,#0a101e 48%,#211a28)}
+.lineup #dialogBody{padding:14px 22px 20px}
+.lineup #dialogBody p{font-size:13px;margin:0 0 13px;color:#c3cede}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.config{display:flex;flex-direction:column;border:1px solid #546277;border-radius:6px;padding:0 16px 14px;background:linear-gradient(155deg,#162840,#0b1423);overflow:hidden}
+.config+.config{background:linear-gradient(210deg,#352231,#181521)}
+.config.picked{border-color:var(--team);box-shadow:0 0 16px #266ab433}
+.config>div{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.config>div+div{margin-top:6px}
+.config .costume{margin-top:12px}
+.config>div strong{color:#e1e7ef;font-size:13px;font-weight:500}
+.config select{font-size:13px;line-height:1.3;width:68%;min-width:0;padding:6px 8px}
+.config small{display:block;min-height:3.1em;margin:8px 0;color:#adbbcf;font-size:12px;line-height:1.5}
+.config b{font:600 13px var(--mono);color:#fbdeab;white-space:nowrap}
+.config input{min-width:30px;flex:1;margin:0;accent-color:var(--team)}
+.config .banner{isolation:isolate;position:relative;display:block;height:clamp(144px,21vh,206px);padding:0;margin:0 -16px;overflow:hidden;background:linear-gradient(160deg,var(--gem) -120%,#111729 70%);border-radius:0;border:0;border-bottom:1px solid var(--team)}
+.config .banner:focus-visible{outline-offset:-4px}
+.banner:disabled{opacity:1}
+.banner canvas,.banner:after{position:absolute;top:0;height:100%}
+.banner .bust{left:0;width:72%;object-fit:cover;object-position:50% 49%;mask-image:linear-gradient(103deg,black 61%,transparent 94%)}
+.banner .miniature{right:-1%;width:44%;object-fit:contain;filter:drop-shadow(3px 6px 5px #0107126b)}
+.config+.config .banner .bust{left:auto;right:0;mask-image:linear-gradient(257deg,black 61%,transparent 94%)}
+.config+.config .banner .miniature{left:-1%;right:auto}
+.banner:after{content:"";inset:0;background:linear-gradient(transparent 51%,#06122130 63%,#050a16de)}
+.banner .identity,.teamBadge{position:absolute;left:15px;z-index:1;color:#fff}
+.banner .identity{bottom:10px;display:flex;gap:9px;align-items:baseline;font:900 32px/1.2 system-ui;text-shadow:0 2px 6px #040912}
+.config+.config :is(.identity,.teamBadge){left:auto;right:15px}
+.banner em{font:600 12px var(--mono);color:var(--gem)}
+.teamBadge{top:11px;padding:2px 9px;border-left:2px solid var(--team);background:#07101fe6;font-size:12px;color:var(--team);letter-spacing:.08em}
+.rosterTitle{margin:14px 0 9px;display:flex;align-items:baseline;gap:14px;color:var(--team);font-weight:600}
+.rosterTitle span{font-size:12px;font-weight:400;color:#a8b6c8}
+.roster{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.candidate{display:block;position:relative;padding:0;border:1px solid #45536b;background:#101b2c;font-size:12px;color:#cdd9ea;overflow:hidden}
+.candidate canvas{width:100%;height:auto;display:block}
+.candidate span{display:block;line-height:24px}
+.candidate:hover{border-color:#f6dc9a}
+.candidate[aria-pressed=true]{border-color:var(--team);outline:1px solid var(--team);outline-offset:1px}
+.candidate[aria-pressed=true] span{background:var(--team);color:#061322;font-weight:700}
+.candidate.opponent:after{content:"";position:absolute;top:0;right:0;border:6px solid var(--other);border-left-color:transparent;border-bottom-color:transparent}
+.lineup .confirm{margin-top:18px;font-size:16px;letter-spacing:.2em;padding:8px}
+@media(max-width:755px){
+ .lineup #dialogBody{padding:12px}
+ .teams{gap:9px}
+ .roster{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .config{padding:0 9px 9px}
+ .config .banner{height:137px;margin:0 -9px}
+ .banner .identity{font-size:23px;left:9px;bottom:6px}
+ .config+.config :is(.identity,.teamBadge){right:9px}
+ .teamBadge{left:9px;top:6px;font-size:10px}
+ .config>div{gap:5px}
+ .config b,.config>div strong{font-size:11px}
+ .config select{font-size:12px;padding:6px 3px;width:72%}
+ .candidate{font-size:11px}
+}
+@media(max-width:535px){
+ .lineup #dialogBody{padding:9px}
+ .lineup #dialogBody p{margin-bottom:9px;font-size:11px}
+ .teams{gap:6px}
+ .config{padding:0 7px 9px}
+ .config .banner{height:110px;margin:0 -7px}
+ .banner .bust,.config+.config .banner .bust{width:77%;object-fit:cover}
+ .banner .miniature{top:19%;width:50%;height:65%}
+ .banner .identity{font-size:17px;gap:4px}
+ .banner em{font-size:9px}
+ .config small{min-height:0;flex:1;font-size:11px;margin:6px 0}
+ .config>div strong{display:none}
+ .config>div strong:only-child,.config>div strong:has(+select[hidden]){display:block}
+ .config select{width:100%}
+ .config>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+ .config input{grid-row:1;grid-column:span 2;width:100%}
+ .config b:last-child{text-align:right}
+ .config b{font-size:10px}
+ .roster{gap:5px}
+ .candidate{font-size:10px}
+ .candidate span{line-height:19px}
+ .rosterTitle{font-size:12px;margin:10px 0 7px;gap:8px}
+ .rosterTitle span{font-size:10px}
+ .lineup .confirm{margin-top:11px;padding:6px}
+}
+@media(max-height:735px) and (min-width:756px){
+ .config .banner{height:121px}
+ .config small{min-height:0;flex:1}
+ .lineup .confirm{margin-top:12px;padding:6px}
+ .rosterTitle{margin:8px 0}
+ .lineup #dialogBody{padding:10px 17px 12px}
+}

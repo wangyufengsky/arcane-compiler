@@ -1,7 +1,7 @@
-// 烬羽 · 在敌人转向时抢进，用快慢不同的两种攻击预判落点。
+// Opus · 在敌人转向时抢进，用快慢不同的两种攻击预判落点。
 'use strict';
 module.exports={
-  name:'烬羽',hp:38,
+  name:'Opus',ai:'opus',hp:38,
   create(side){
     const me=side?'amber':'blue',enemy=side?'blue':'amber';
     let next=0,shots=0;

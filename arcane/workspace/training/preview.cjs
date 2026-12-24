@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {controller,validate}=require('./check.cjs');
 const {match}=require('../../game/arena.cjs');
+const {declared}=require('../../game/stage/identities.cjs');
 const {cleanBook}=require('../../game/stage/effects.cjs');
 const template=path.join(__dirname,'viewer.tpl');
 const sample=name=>path.resolve(__dirname,'../examples/'+name+'.cjs');
@@ -13,7 +14,8 @@ function preview(entries){
   for(const id of ['a','b']){
     const entry=entries[id];
     validate(entry);
-    meta.players[id]={name:entry.name,label:'练习 '+id.toUpperCase(),
+    const ai=declared(entry);
+    meta.players[id]={name:entry.name,...(ai?{ai}:{}),label:'练习 '+id.toUpperCase(),
       effects:cleanBook(Object.getOwnPropertyDescriptor(entry,'effects')?.value)};
   }
   for(const order of [['a','b'],['b','a']]){

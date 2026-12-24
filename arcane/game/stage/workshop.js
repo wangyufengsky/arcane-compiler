@@ -129,7 +129,7 @@ function makeWorkshop({node,button,stage,skills,options,modal,panel,open,close,s
     const code=node('textarea');code.id='fx-json';code.spellcheck=false;code.setAttribute('aria-label','技能特效 JSON');
     const io=row();
     const copy=button('复制 Bot 代码',async()=>{
-      const value='module.exports.effects = '+JSON.stringify(snapshot(),null,2)+';';
+      const value='module.exports.ai = '+JSON.stringify(options.cast[side].id)+';\nmodule.exports.effects = '+JSON.stringify(snapshot(),null,2)+';';
       try{await navigator.clipboard.writeText(value);status.textContent='已复制，粘贴到 bot.cjs 最后即可'}
       catch{
         const tmp=node('textarea');tmp.value=value;details.append(tmp);tmp.select();
@@ -155,7 +155,7 @@ function makeWorkshop({node,button,stage,skills,options,modal,panel,open,close,s
       a.download='arcane-effects-'+(side?'amber':'blue')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     });
     io.append(apply,download,copy);
-    details.append(summary,node('p','包含当前预览和此角色已配置的招式。载入会替换草稿。复制的代码放到 Bot 导出语句之后。'),code,io);
+    details.append(summary,node('p','JSON 包含该选手的特效。载入会替换草稿。复制 Bot 代码会带上 AI 身份，请粘贴到导出语句之后。'),code,io);
     const resetOne=button('恢复该招默认',()=>{
       delete draft[side][label];reset();changed=true;status.textContent='已恢复这一招，应用后生效';
     });

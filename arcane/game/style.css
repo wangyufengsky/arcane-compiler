@@ -130,12 +130,6 @@ dialog:not(.editing)::backdrop{backdrop-filter:blur(5px)}
 #close{font:26px/1 Arial;color:#decba9}
 #dialogBody{padding:20px 24px;line-height:1.75}
 #dialogBody p{margin:0 0 15px;color:#c6cfdb}
-.config{border:1px solid var(--edge);padding:15px;margin:13px 0;background:#112034}
-.config+.config{background:#261d28}
-.config>div{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.config small{display:block;margin:9px 0;color:#b3c1d8}
-.config b{font:600 13px var(--mono);color:#fbdeab}
-.config input{min-width:45px;flex:1}
 .logrow{display:grid;width:100%;grid-template-columns:60px 48px 1fr auto;white-space:normal;text-align:left;padding:8px 4px;border-bottom:1px solid var(--edge)}
 .logrow small{color:var(--muted)}
 .logrow b{font:600 12px var(--mono);color:var(--gold)}
@@ -189,7 +183,7 @@ dialog:not(.editing)::backdrop{backdrop-filter:blur(5px)}
  .film #next{justify-self:end;padding:6px 8px}.film #fullscreen{margin-left:4px}#speed{font-size:13px}
  #pad button{flex-wrap:wrap;gap:3px}#pad canvas{width:20px;height:20px}#pad small{font:9px/1 Arial}
  .controls{font-size:10px}.controls button{padding:3px 4px}
- #dialogBody{padding:13px}.config>div{gap:6px}.config{padding:10px}.config select{padding:6px;font-size:12px}
+ #dialogBody{padding:13px}
  .logrow{grid-template-columns:48px 32px 1fr;font-size:12px}.logrow small{grid-column:3}
  .overhead{min-width:40px;font-size:10px;line-height:12px}.signal{font-size:10px}.health{height:3px}.mana,.pulse{height:1px}
 }
@@ -202,9 +196,6 @@ dialog:not(.editing)::backdrop{backdrop-filter:blur(5px)}
  #pad small,#pad kbd,.controls span,.legend,#news,#tide>div>div,#tide svg{display:none}
  #pad canvas{width:21px;height:21px}.controls button{font-size:10px;padding:1px 4px}#tide,#feed{bottom:4px}
 }
-.costume{margin-top:10px}
-.costume canvas{width:72px;height:45px;object-fit:cover}
-.costume span{margin-right:auto;font-size:12px;color:#cbbd9d}
 #message{width:max-content;max-width:96%}
 .brand small{white-space:nowrap}
 @media(max-width:580px){

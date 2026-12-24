@@ -1,5 +1,6 @@
-// 唯一可由 Bot 提供的表现数据。白名单复制，不传给战斗模拟，也不向渲染器传递函数。
+// Bot 提供的特效数据。白名单复制，不传给战斗模拟，也不向渲染器传递函数。
 'use strict';
+const {resolve}=require('./identities.cjs');
 const choices={
   cast:{seal:'星轨法阵',wings:'双翼展开',halo:'日冕',fracture:'地裂'},
   core:{comet:'彗核',spear:'棱晶',wheel:'轮刃',nova:'烈日',bolt:'雷矢'},
@@ -217,7 +218,7 @@ function direction(game,books){
       if((q.type==='impact'||q.type==='damage')&&fx.sound!=='none')list.push({tick,sample:'hit'});
     }
     for(let side=0;side<2;side++){
-      if(cast[side].name!=='星弦')continue;
+      if(resolve(cast[side])!=='astra')continue;
       const row=calls[side];
       let lo=0,hi=row.length;
       while(lo<hi){const k=(lo+hi)>>>1;if(row[k].tick<=from)lo=k+1;else hi=k}

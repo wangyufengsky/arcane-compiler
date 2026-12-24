@@ -30,7 +30,7 @@ function createStage(images){
     const c=canvas.getContext('2d',{alpha:false});
     const cam=camera(game,f,canvas.width,canvas.height,opts.follow!==false,opts.sampleShot);
     const {W,H,dx,dy,tilt,scale:s,project}=cam;
-    const size=opts.sampleShot ? .371 : Math.max(.312,Math.min(.425,Math.min(W,H)/s/150));
+    const size=opts.sampleShot ? .427 : Math.max(.343,Math.min(.478,Math.min(W,H)/s/134));
     const knots=[];
     const at=(p,z=0)=>{
       const {x,y}=project(p,z);
@@ -103,7 +103,7 @@ function createStage(images){
       if(pose.cast){
         spells.casting(c,pose.cast.fx,t-pose.cast.tick,pose.cast.facing,tip);
       }
-      knots[i]=project(p,size*(p.hp?17.1:9.4)+.4);
+      knots[i]=project(p,size*(p.hp>0?Mages.height(cast[i])+1.9:9.4)+.4);
     }
     for(const o of foreground)orb(o);
     for(const q of recent){

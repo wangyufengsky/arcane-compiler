@@ -8,10 +8,10 @@ function render(){
   const modules=files.filter(f=>!['client.js','scenes.cjs','courtyard.js','../web-play/art.js'].includes(f)).concat([
     '../engine/match.js','../game/balance.cjs','../game/map.cjs','../game/lava.cjs','../game/ground.cjs','../game/casting.cjs',
     '../game/stamina.cjs','../game/arena.cjs','../game/fighters.cjs','../game/replay.cjs','../game/lava-view.js','../game/magic-view.js',
-    ...stage.files,'../game/stage/battle.js','../game/stage/workshop.js','../game/client.js']);
+    ...stage.files,'../game/stage/battle.js','../game/stage/workshop.js','../game/stage/lineup.js','../game/client.js']);
   const code=stage.embed(bundle(modules))+'\n})();';
   return read('page.html')
-    .replace('/* style */',()=>read('style.css')+'\n'+read('stage/workshop.css'))
+    .replace('/* style */',()=>read('style.css')+'\n'+read('stage/workshop.css')+'\n'+read('stage/lineup.css'))
     .replace('/* game */',()=>code);
 }
 if(require.main===module){

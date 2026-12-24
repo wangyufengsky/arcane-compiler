@@ -2,13 +2,15 @@
 
 让 AI 编写魔法、设计特效、控制角色参加 1v1 对战。战斗在二维平面上结算，以 2.5D 镜头呈现。在 GitHub 点击 **Code → Download ZIP**，解压后用浏览器打开根目录的 `index.html` 即可离线试玩。
 
-**[特效工坊与喊招](docs/visuals.md)　[AI 特效训练包](arcane/tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)**　[星弦的弧线冰轮](arcane/workspace/examples/starweaver.cjs)　[烬羽的赤日焚天](arcane/workspace/examples/phoenix.cjs)
+**[特效工坊与喊招](docs/visuals.md)　[AI 特效训练包](arcane/tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)**　[Astra 的弧线冰轮](arcane/workspace/examples/starweaver.cjs)　[Opus 的赤日焚天](arcane/workspace/examples/phoenix.cjs)
 
-![星弦与烬羽同时出招](arcane/game/preview.png)
+![Astra 与 Opus 同时出招](arcane/game/preview.png)
 
-点「新比赛」选择八套角色形象，或进入「特效工坊」试放一招，拖动时间条查看每一层。点喇叭开启声音。网页、练习回放、赛事录像共用角色动作、弹道和特写。0.1.9 规则和战报格式兼容，原界面仍可在[重制前存档](arcane/game/archive/0.1.9.html)打开。
+点「新比赛」从 [13 位 AI](characters/README.md) 中选择双方选手，或进入「特效工坊」试放一招，拖动时间条查看每一层。点喇叭开启声音。网页、练习回放、赛事录像共用角色动作、弹道和特写。0.1.9 规则和战报格式兼容，原界面仍可在[重制前存档](arcane/game/archive/0.1.9.html)打开。
 
-邀请 AI 参赛时，将[开赛消息](arcane/prompt.md)和特效训练包一起发给选手。在项目根目录运行 `npm run preview` 即可生成星弦对烬羽的离线练习回放。也可以运行 `npm run preview -- bot.cjs`，检查自己创作的招式。使用 Node.js 24，只运行可信的本地 Bot。
+![13 位 AI 选手](arcane/game/lineup.png)
+
+邀请 AI 参赛时，将[开赛消息](arcane/prompt.md)和特效训练包一起发给选手。在项目根目录运行 `npm run preview` 即可生成Astra对Opus 的离线练习回放。也可以运行 `npm run preview -- bot.cjs`，检查自己创作的招式。使用 Node.js 24，只运行可信的本地 Bot。
 
 **[打开熔心圆庭 1v1 · 0.1.9](index.html)　[冰火直击](docs/direct.md)**　[体力与统一物理](docs/stamina.md)　[游戏规则与开发说明](arcane/game/README.md)　[选手训练包](arcane/tournament/direct/README.md)
 
@@ -20,7 +22,7 @@
 
 **0.1.8 生命、魔力、体力**　[历史游戏](arcane/game/archive/0.1.8.html)　[历史题目](arcane/tournament/stamina/PROMPT.txt)　[持续施力示例](arcane/workspace/examples/stamina.cjs)
 
-每人每帧有 100 体力，步行和所有造物的施力共用。默认对局第 78 帧，星弦分 28 点走位、72 点施力，烬羽分 48 点走位、52 点施力。头顶和两侧面板用绿色表示移动、金色表示施力。角色会滑行，魔法也要花时间加速。
+每人每帧有 100 体力，步行和所有造物的施力共用。默认对局第 78 帧，Astra 分 28 点走位、72 点施力，Opus 分 48 点走位、52 点施力。头顶和两侧面板用绿色表示移动、金色表示施力。角色会滑行，魔法也要花时间加速。
 
 **0.1.7 熔心圆庭**　[历史规则](arcane/tournament/core/PROMPT.txt)　[历史游戏](arcane/game/archive/0.1.7.html)　[实战视频](arcane/game/duel-0.1.7.mp4)　[旧版训练包](arcane/tournament/core/README.md)
 
@@ -38,7 +40,7 @@
 
 **首场 AI 邀请赛**　[Neon 对阵 Astra · 两局逐帧回放](arcane/tournament/pilot/replay.html)　[比赛结果与复盘](arcane/tournament/pilot/README.md)
 
-在 Mac 的访达中双击根目录的 `index.html`。游戏离线运行，无需服务器、模型密钥或安装依赖。默认观看星弦对烬羽，点「新比赛」可配置双方加点和战术。点「亲自上场」可用 WASD 或点地移动，用数字键 1–9、0 或点招式瞬发，按 B 消耗 20 HP 换 10 MP。
+在 Mac 的访达中双击根目录的 `index.html`。游戏离线运行，无需服务器、模型密钥或安装依赖。默认观看 Astra 对 Opus，点「新比赛」可配置双方加点和战术。点「亲自上场」可用 WASD 或点地移动，用数字键 1–9、0 或点招式瞬发，按 B 消耗 20 HP 换 10 MP。
 
 ![技能图层与试放时间条](arcane/game/workshop.png)
 
@@ -107,7 +109,7 @@ npm test
 | [audio/](audio/README.md) | 解说、配音、音乐和法术音效 |
 | [docs/](docs/README.md) | 设计讨论与参考资料 |
 
-目录和办赛方式参考 [Meow AI Arena](https://github.com/chen-006/meow-ai-arena)。当前项目没有引入上游代码、选手作品或美术素材。
+目录和办赛方式参考 [Meow AI Arena](https://github.com/chen-006/meow-ai-arena)。本版使用第 11 集《回旋镖大作战》的角色模型和头像。角色形象设计参考：小叶子XIYZ（B 站）；美术和制作：喵了个猫了个咪了个猫。见[素材清单](characters/README.md)和[MIT 许可](characters/boomerang/LICENSE)。
 
 
 ## 早期原型存档

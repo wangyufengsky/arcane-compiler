@@ -14,6 +14,7 @@ function refereeFor(build){
   return archives[build][1];
 }
 const referee=refereeFor(version);
+const {resolve}=require('../game/stage/identities.cjs');
 const worker=path.join(__dirname,'worker.cjs');
 const seats=['a','b'];
 const entrants=new Map(require('../tournament/direct/roster.json').map(p=>[p.tag.toLowerCase(),p]));
@@ -43,7 +44,8 @@ function runWorker(ref, sources, mode='play', timeout=60000){
   const result=spawnSync(process.execPath,[
     '--permission','--no-addons','--disable-proto=throw','--disallow-code-generation-from-strings',
     '--max-old-space-size=512','--allow-fs-read='+ref,'--allow-fs-read='+worker,
-    '--allow-fs-read='+require.resolve('../game/stage/effects.cjs'),worker
+    '--allow-fs-read='+require.resolve('../game/stage/effects.cjs'),
+    '--allow-fs-read='+require.resolve('../game/stage/identities.cjs'),worker
   ],{cwd:ref,env:{},input:JSON.stringify({sources,mode}),encoding:'utf8',timeout,killSignal:'SIGKILL',
     maxBuffer:128*1024*1024});
   if(result.error || result.status!==0){
@@ -77,6 +79,8 @@ function play({id,sources,official=false,demo=false,version:build=version,teams=
       const {name,hp}=roster[i];
       const label=official?entrants.get(teams[i]).tag:(demo?'示例 ':'选手 ')+key.toUpperCase();
       players[key]={name,hp,label,sha256:hash(sources[i])};
+      const ai=resolve({name,label,ai:roster[i].ai});
+      if(ai)players[key].ai=ai;
       if(roster[i].effects)players[key].effects=roster[i].effects;
     }
     const meta={id,version:build,referee:refereeFor(build),node:process.version,players,demo,official,

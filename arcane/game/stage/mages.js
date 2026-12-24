@@ -1,18 +1,8 @@
-// 关节的局部坐标为 X 横、Y 上、Z 朝前。正交相机略俯视，三角形在独立深度缓冲中光栅化。
-// 浏览器与离屏录像共用这套几何体，无 WebGL 依赖，也不需要逐帧图片。
+// 美术与体素数据来自 Meow AI Arena 第 11 集。完整声明见 characters/boomerang/LICENSE 和 CREDITS.txt。
+// 角色使用原始方块、面涂色和薄片。关节姿态由本游戏的裁判帧、移动和技能事件决定。
 const Mages=(()=>{
-  const cast=[
-    ['星弦','星弦','#d6e3ff','#8596dc','#f4fbff','#23ccff','#264bb8','star'],
-    ['烬羽','烬羽','#e33923','#7a1025','#ff8250','#ff9c24','#ae2029','horn'],
-    ['晷羽','Astra','#323b8b','#171745','#536dd4','#5beaff','#3240bd','clock'],
-    ['折跃星陨','Neon','#ec77ca','#883b9c','#ffa6df','#c0ff56','#a03296','twin'],
-    ['日珥','Sol','#ffbd39','#c56d13','#fff1a4','#ffed68','#b75420','sun'],
-    ['潮汐折跃师','DSF','#132f52','#071335','#29788f','#42ffe8','#127990','fin'],
-    ['氢曜','氢','#7ed9bd','#328782','#d8ffeb','#74ffe2','#127358','wing'],
-    ['星棘','Opus','#c3a6ef','#6e4f9e','#ffe2ff','#f783ff','#54268c','briar']
-  ].map(([name,label,hair,shade,light,gem,coat,crest],id)=>({name,label,hair,shade,light,gem,coat,crest,id}));
-  const pick=(player,side)=>cast.find(h=>h.label===player?.label)||
-    cast.find(h=>h.name===player?.name)||cast[player?.skin]||cast[side];
+  const {cast,pick,saved}=require('./identities.cjs');
+  const {models,credits}=/* cast data */null;
   const {sin,cos,PI,max,min,abs}=Math;
   // 3×4 刚体变换。方块在关节空间构造，先弯屈，再偏航，最后倾斜。
   function joint(p,x,y,z,rx=0,ry=0,rz=0){
@@ -30,13 +20,63 @@ const Mages=(()=>{
     if(!colors.has(hex))colors.set(hex,parseInt(hex.slice(1),16));
     return colors.get(hex);
   }
+  // 原文件 Z 向上、-Y 朝前。模型和关节都转成 X 横、Y 上、Z 朝前。
+  const axes=[0,2,1],convert=([x,y,z])=>[x,z,-y];
+  const compiled=new Map();
+  function mesh({pivot,voxels,paint,slabs}){
+    const skin=Array.from({length:6},()=>[]);
+    const cells=new Set(voxels.map(([x,y,z])=>[x,y,z].join()));
+    const decor=new Map(paint.map(([x,y,z,k,col])=>[[x,y,z,k].join(),col]));
+    function quad(k,h,a,b,u,v,col){
+      const axis=k>>1,m=(axis+1)%3,l=(axis+2)%3;
+      function point(x,y){
+        const xyz=[];xyz[axis]=h;xyz[m]=x;xyz[l]=y;
+        return convert(xyz.map((z,j)=>z-pivot[j]));
+      }
+      skin[k].push([point(a,b),point(u,b),point(u,v),point(a,v),rgb(col)]);
+    }
+    // 按关节、平面、颜色合并相邻的可见方格，关节弯曲时保留活动部件之间的接触面。
+    for(let k=0;k<6;k++){
+      const axis=k>>1,m=(axis+1)%3,l=(axis+2)%3,sign=k%2?-1:1;
+      const planes=new Map();
+      for(const voxel of voxels){
+        const q=voxel.slice(0,3);q[axis]+=sign;
+        if(cells.has(q.join()))continue;
+        const h=voxel[axis]+(sign>0?1:0);
+        if(!planes.has(h))planes.set(h,new Map());
+        const col=decor.get([...voxel.slice(0,3),k].join())||voxel[3];
+        planes.get(h).set(voxel[m]*256+voxel[l],col);
+      }
+      for(const [h,plane] of planes)for(const key of [...plane.keys()].sort((a,b)=>a-b)){
+        const col=plane.get(key);if(!col)continue;
+        const a=Math.round(key/256),b=key-a*256;
+        let u=a+1,v=b+1;
+        while(plane.get(u*256+b)===col)u++;
+        rows:for(;;v++)for(let i=a;i<u;i++)if(plane.get(i*256+v)!==col)break rows;
+        for(let i=a;i<u;i++)for(let j=b;j<v;j++)plane.delete(i*256+j);
+        quad(k,h,a,b,u,v,col);
+      }
+      for(const slab of slabs){
+        quad(k,slab[axis*2+(sign>0?1:0)],slab[m*2],slab[l*2],slab[m*2+1],slab[l*2+1],slab[6]);
+      }
+    }
+    return {pivot:convert(pivot),skin};
+  }
+  function rig(hero){
+    if(!compiled.has(hero.id)){
+      const model=models[hero.tile],parts={};
+      for(const [name,part] of Object.entries(model.parts))parts[name]=mesh(part);
+      compiled.set(hero.id,{parts,scale:model.scale,arm:model.arm_len,hair:model.hair_swing,height:Math.max(...model.parts.head.voxels.map(v=>v[2]+1))*model.scale});
+    }
+    return compiled.get(hero.id);
+  }
   function sprite(){
-    const n=168,u=n/25,ox=n/2,oy=n*.83;
+    const n=196,u=n/27,ox=n/2,oy=n*.816;
     const canvas=document.createElement('canvas');
     canvas.width=canvas.height=n;
     const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(n,n);
     const data=new Uint32Array(pixels.data.buffer),depth=new Float32Array(n*n);
-    const pitch=.36,cp=cos(pitch),sp=sin(pitch);
+    const pitch=.316,cp=cos(pitch),sp=sin(pitch);
     let flash=0;
     function vertex(m,x,y,z){
       const Y=m[4]*x+m[5]*y+m[6]*z+m[7],Z=m[8]*x+m[9]*y+m[10]*z+m[11];
@@ -78,6 +118,22 @@ const Mages=(()=>{
         triangle(a,b,pts[ic],rgba);triangle(a,pts[ic],d,rgba);
       }
     }
+    function surface(m,{skin}){
+      for(let k=0;k<6;k++){
+        const j=axes[k>>1],sign=(k%2?-1:1)*(j===2?-1:1);
+        const nx=sign*m[j],ny=sign*m[j+4],nz=sign*m[j+8],depthAxis=ny*sp+nz*cp;
+        if(depthAxis<=0)continue;
+        const light=.795+.36*max(-.6,-.47*nx+.85*ny+.46*nz);
+        const rim=max(0,.32-depthAxis),lift=flash*164+rim*49;
+        for(const [p,q,r,s,col] of skin[k]){
+          const color=0xff000000|(min(255,(col&255)*light+lift+5)<<16)|
+            (min(255,(col>>8&255)*light+lift)<<8)|min(255,(col>>16)*light+lift+rim*28);
+          const a=vertex(m,p[0],p[1],p[2]),b=vertex(m,q[0],q[1],q[2]);
+          const d=vertex(m,r[0],r[1],r[2]),e=vertex(m,s[0],s[1],s[2]);
+          triangle(a,b,d,color);triangle(a,d,e,color);
+        }
+      }
+    }
     function paint(c,h,side,t,p,other,pose,scale){
       data.fill(0);depth.fill(-100);
       const hit=pose.hit===undefined?100:t-pose.hit;
@@ -96,102 +152,54 @@ const Mages=(()=>{
       const speed=min(1,Math.hypot(p.vx,p.vy)/13),phase=t*.32+side*PI;
       const stride=sin(phase)*speed,breath=sin(t*.093+side*PI);
       const dx=other.x-p.x,dy=other.y-p.y;
-      const yaw=Math.atan2(dx+.12*p.vx,abs(dy)*.38+6)*.66;
-      const hand=pose.cast?.facing||(yaw>0?1:yaw<0?-1:side?-1:1);
-      const down=p.hp<=0;
-      const bounce=abs(cos(phase))*speed*.58+breath*.13-.55*impact+.36*thrust+1.2*rise+.6*windup-.91*slam;
-      const lean=.06+speed*.13+impact*.5-lift*.18+.48*slam+.21*step;
-      const root=joint(null,down?hand*4:hand*(thrust*.47-impact*.64),down?3.5:3.7+bounce,0,lean,yaw+stride*.1,
-        down?hand*1.32:-.014*p.vx+stride*.04+hand*(impact*.32-.17*thrust+.12*rise-.19*slam));
-      const chest=joint(root,0,1.4,0,0,hand*(-thrust*.48+.61*sweep-.47*slam));
+      const yaw=Math.atan2(dx+.12*p.vx,abs(dy)*.38+12)*.54;
+      const hand=pose.cast?.facing||Math.sign(yaw)||(side?-1:1);
+      const down=p.hp<=0,model=rig(h),{parts}=model;
+      scale*=model.scale;
+      const bounce=abs(cos(phase))*speed*.54+breath*.13-.55*impact+.36*thrust+1.2*rise+.6*windup-.91*slam;
+      const lean=.025+speed*.08+impact*.34-lift*.13+.37*slam+.21*step;
+      const sway=-.011*p.vx+stride*.04+hand*(impact*.34-.15*thrust+.095*rise-.18*slam);
+      const base=joint(null,hand*(down?3.9:thrust*.58-impact*.64),down?3.3:3.4+bounce,0,
+        down?.21:lean,yaw+stride*.12,down?hand*1.37:sway);
+      const root=joint(base,0,-3.4,0),chest=joint(root,0,0,0,0,hand*(-.27*thrust+.5*sweep-.22*slam));
+      // 原作各部件的支点都是绝对坐标。挂在头发或躯干上时只继承一次位移。
+      function add(name,parent,rx,ry,rz,origin){
+        const part=parts[name];
+        if(!part)return;
+        const [x,y,z]=part.pivot.map((v,i)=>v-(origin?.[i]||0));
+        const m=joint(parent,x,y,z,rx,ry,rz);
+        surface(m,part);
+        return m;
+      }
+      add('body',chest);
       let tip;
-      const ink='#151632',navy='#24234c',gold='#ffc464',skin=h.crest==='sun'?'#c67e59':'#ffd2aa';
-      // 披风、分襟和靴子分别响应奔跑周期。
       for(const s of [-1,1]){
-        const cape=joint(chest,s*.87,2.3,-1.36,.29+speed*.8+breath*.09+swing*.43,s*-.18,s*.19);
-        box(cape,0,-2.65,0,2.85,5.3,.68,h.coat,.63);
-        box(cape,0,-5.1,0,2.81,.45,.77,gold);
-        box(cape,0,-3.1,.36,.57,3.7,.14,h.gem);
-        const leg=joint(root,s*1.04,-.08,0,-s*stride*.91+.14+.18*lift,0,.14*s);
-        box(leg,0,-.92,0,1.68,1.96,1.86,navy);
-        const shin=joint(leg,0,-1.75,0,.06+max(0,s*stride)*.8+.3*speed);
-        box(shin,0,-1.01,.2,1.78,1.96,2.22,ink);
-        box(shin,0,-.45,.13,1.86,.46,2.26,gold);
-        box(shin,0,-1.6,.6,1.9,.72,2.68,h.coat);
+        const active=s===hand,letter=s>0?'A':'B';
+        add('foot'+letter,root,-s*stride*1.01+.14*lift,0,s*(.052+.21*windup+.17*rise));
+        const reach=(active?1:.33)*(1.02*thrust+.26*lift+.51*sweep+.35*windup+.26*slam);
+        const spread=.21+.13*lift+rise*(active?1.54:1.05)+.83*sweep+.94*windup+.55*thrust;
+        const arm=add('arm'+letter,chest,-.24+s*stride*.59-reach,.09*s,s*spread);
+        if(!active)continue;
+        const grip=joint(arm,0,-model.arm+.4,.27);
+        const tilt=.57+.78*thrust+.14*lift-.53*rise-.57*windup+1.39*slam+sweep*(age*.066-.18);
+        const wand=joint(null,grip[3],grip[7],grip[11]+.23,.11+.22*lift,0,-hand*tilt+.105*stride);
+        const gold='#ffcb6b';
+        box(wand,0,1.38,0,.52,7.46,.54,'#251c39');
+        box(wand,0,1.52,.25,.26,7.43,.21,gold);
+        for(const k of [-1,1])box(joint(wand,k*.62,4.83,0,0,0,-k*.58),0,0,0,.37,2.37,.55,gold);
+        box(joint(wand,0,5.63,0,0,t*.096,.78),0,0,0,1.43,1.43,1.17,h.gem);
+        const [tx,ty]=vertex(wand,0,5.63,0);
+        tip={x:(tx-ox)*scale/u,y:(ty-oy)*scale/u};
       }
-      box(chest,0,-.53,0,4,4.15,2.8,h.coat,.9);
-      box(chest,0,-2.1,0,4.5,1.75,3.23,navy,.79);
-      box(chest,0,-1.03,0,4.2,.54,3.01,gold);
-      box(chest,0,1.62,0,4.69,1.12,3.32,ink);
-      box(chest,0,1.75,0,4.8,.33,3.48,gold);
-      box(joint(chest,0,.84,1.72,0,0,.785),0,0,0,1.16,1.16,.4,h.gem);
-      for(const s of [-1,1]){
-        const active=s===hand,reach=active?1:.3;
-        const stretch=reach*(1.13*thrust+.35*lift+.67*sweep+.73*windup+.26*slam);
-        const spread=.24+.04*lift+rise*(active?1.95:1.12)+.86*sweep+.77*windup;
-        const arm=joint(chest,s*2.35,1,0,-.32+s*stride*.49-stretch,.13*s,s*spread);
-        box(arm,0,-.68,0,1.68,2.05,1.85,h.coat);
-        box(arm,0,.02,0,1.88,.58,2,gold);
-        const wrist=joint(arm,0,-1.62,0,-.54+.38*swing,0,-s*.16);
-        box(wrist,0,-.73,0,1.39,1.58,1.55,navy);
-        box(wrist,0,-1.31,0,1.52,.45,1.65,gold);
-        box(wrist,0,-1.99,0,1.32,1.19,1.43,skin);
-        if(active){
-          const grip=joint(wrist,s*.43,-1.94,.46);
-          const tilt=.54+.77*thrust+.14*lift-.61*rise-.7*windup+1.43*slam+sweep*(age*.066-.18);
-          const wand=joint(null,grip[3],grip[7],grip[11]+.64,.19+.34*lift,0,-hand*tilt+.11*stride);
-          box(wand,0,1.43,0,.53,8.22,.52,ink);
-          box(wand,0,1.58,.25,.29,8,.2,gold);
-          for(const k of [-1,1]){
-            box(joint(wand,k*.65,5.16,0,0,0,-k*.52),0,0,0,.38,2.63,.55,gold);
-          }
-          box(joint(wand,0,6.04,0,0,t*.096,.78),0,0,0,1.43,1.43,1.17,h.gem);
-          const [tx,ty]=vertex(wand,0,6.04,0);
-          tip={x:(tx-ox)*scale/u,y:(ty-oy)*scale/u};
-        }
-      }
-      const head=joint(root,0,6.89+.09*breath,0,-.36-.13*speed+impact*.2,-.29*yaw,-.054*stride+lift*.14*hand);
-      box(head,0,.28,-.68,8,7.4,6.4,h.shade);
-      box(head,0,-.64,.55,7.27,5.83,5.95,skin);
-      box(head,0,2.91,0,8.32,2.64,7.66,h.hair,.86);
-      box(head,0,4.17,-.35,6.82,.77,5.73,h.light,.86);
+      const head=add('head',chest,-.14-.058*speed+.19*impact-.035*breath,
+        -.31*yaw-.17*hand*sweep,-.051*stride+lift*.095*hand+.021*breath);
       const blink=down||hit<9||(Math.floor(t)+side*73+41)%159<5;
-      for(const s of [-1,1]){
-        box(head,2.91*s,-1.89,3.57,.88,.46,.16,'#fc907b');
-        box(head,s*1.86,blink?-.8:-.68,3.58,1.34,blink?.29:2.04,.21,ink);
-        if(!blink){
-          box(head,s*1.86,-1.09,3.72,.93,.95,.14,h.gem);
-          box(head,s*1.86+.25,-.21,3.75,.51,.49,.12,'#ffffff');
-        }
-        box(joint(head,s*1.88,.36,3.77,0,0,s*(lift*.33+.1)),0,0,0,1.76,.39,.18,ink);
-        box(head,s*3.72,-.29,1.69,1.15,5.48,3.16,h.hair,1.16);
-        box(head,s*3.46,-.15,3.33,.91,4.41,1.22,h.hair);
-        box(head,s*3.97,-2.89,2.65,.49,1.03,.71,gold);
-        if(['twin','clock','briar'].includes(h.crest)||h.crest==='star'&&s===-1){
-          const tail=joint(head,s*3.12,1.54,-2.68,.38+speed*.62+sin(t*.15)*.19,0,s*(.31+.18*lift));
-          box(tail,0,-2.87,0,2.45,6.49,2.93,h.hair);
-          box(tail,0,-6.07,-.56,1.82,2.5,2.4,h.shade,1.36);
-          box(tail,0,.17,0,2.8,.93,3.16,gold);
-        }
-        if(['horn','sun','fin','briar'].includes(h.crest)){
-          const horn=joint(head,s*2.96,3.2,.36,-.45,0,-s*.58);
-          box(horn,0,1.48,0,1.94,3.37,1.78,h.crest==='sun'?gold:ink,.22);
-          box(horn,0,.26,0,2,.64,1.91,h.crest==='fin'?h.gem:gold);
-        }
-        if(h.crest==='wing'||h.crest==='fin')for(let k=0;k<3;k++)
-          box(joint(head,s*3.8,1.8-k*.72,0,-.4,0,-s*(.81+k*.31)),0,1,0,1.39,2.86-k*.26,.91,h.crest==='fin'?h.gem:'#fff5ea',.27);
-      }
-      for(let k=-2;k<3;k++){
-        const tuft=joint(head,k*1.42,2.83,3.21,0,0,.31*hand+.13*k);
-        box(tuft,0,-.75,.52,1.21,2.82+(k===0?1.18:0),1.19,k===1?h.light:h.hair,1.55);
-        if(h.crest==='horn'||h.crest==='sun')box(joint(head,k*1.41,3.81,-.8,-.56,0,-k*.31),0,1,0,2,2.27+(k%2)*.56,2,h.hair,.19);
-      }
-      if(['star','clock','twin','briar'].includes(h.crest)){
-        const gem=joint(head,-hand*3.1,2.53,4.14,0,0,.17);
-        for(let k=0;k<(h.crest==='clock'?4:2);k++)box(joint(gem,0,0,0,0,0,k*(h.crest==='clock'?.785:1.571)),0,0,0,.74,3.75,.52,gold);
-        box(joint(gem,0,0,.36,0,0,.78),0,0,0,1.38,1.38,.7,h.gem);
-      }
-      box(head,0,-2.28,3.58,.94,swing>.6?.82:.27,.25,'#842f3f');
+      surface(head,blink?parts.face_tight:other.hp<=0||rise>.87?parts.face_happy:parts.face_open);
+      const swingBack=(.11+.055*breath+.31*speed+.34*lift+.135*stride)*model.hair;
+      add('hairback',head,swingBack,0,-sway*.46,parts.head.pivot);
+      for(const s of [-1,1])add(s===1?'tailL':'tailR',head,swingBack+.08*stride*s,0,
+        s*(swingBack*.45+.071*cos(t*.14)),parts.head.pivot);
+      add('tail',chest,.11*sin(t*.12)+.13*lift,.46*sin(t*.098)+.2*stride,0);
       for(let j=n*2+2;j<data.length-n*2-2;j++){
         if(depth[j]===-100){
           if(depth[j-2]>-100||depth[j+2]>-100||depth[j-n*2]>-100||depth[j+n*2]>-100)data[j]=0xff23110b;
@@ -203,5 +211,5 @@ const Mages=(()=>{
     }
     return paint;
   }
-  return {sprite,cast,pick};
+  return {sprite,cast,pick,saved,credits,height:h=>rig(h).height};
 })();

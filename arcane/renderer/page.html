@@ -13,6 +13,9 @@ button,select{font:inherit;color:white;background:#24304a;border:0;padding:8px 1
 #play,button[aria-pressed=true]{background:#ebca86;color:#061d28}
 input{flex:1;min-width:120px;accent-color:#ebca86}
 output{font-variant-numeric:tabular-nums}
+.credits{margin:8px 12px;color:#a8b4c9;font-size:12px}
+.credits summary{cursor:pointer}
+.credits pre{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
 </style>
 <main>
 <canvas width="1280" height="720" aria-label="赛事画面"></canvas>
@@ -26,7 +29,7 @@ output{font-variant-numeric:tabular-nums}
 <button id="cuts" aria-pressed="true">技能特写</button>
 <button id="voice" aria-pressed="false" hidden>音效与喊招</button>
 <button id="result">赛果</button>
-</nav></main>
+</nav><details class="credits"><summary>角色美术 · Meow AI Arena</summary><pre></pre></details></main>
 <script type="application/json" id="data"><!-- data --></script>
 <script>/* viewer */</script>
 </html>

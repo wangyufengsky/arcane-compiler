@@ -20,7 +20,8 @@ function seasonView(images,stage,{version,players:roster,matches}){
     portrait(c.getContext('2d'),actor,0,0,width,height,flip);
     return c;
   }
-  document.body.style.backgroundImage='linear-gradient(180deg,#060919b0,#050819f5),url("'+images[2].src+'")';
+  document.body.style.backgroundImage='linear-gradient(180deg,#060919b0,#050819f5),url("'+images[1].src+'")';
+  lobby.append(document.querySelector('main .credits').cloneNode(true));
   el('stats').textContent=version+'　 /　 '+roster.length+' 位选手　 ·　 '+matches.length+' 组　 ·　 '+matches.length*2+' 局　 ·　 '+
     time(matches.reduce((n,m)=>n+m.frames[0]+m.frames[1],0));
   for(const p of roster){

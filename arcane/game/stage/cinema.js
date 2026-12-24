@@ -11,14 +11,14 @@ async function stageArt(){
 function makeCinema(images,terrain){
   const {path,gradient,seed,glow}=terrain;
   const team=['#4edfff','#ff9652'];
-  function portrait(c,hero,x,y,w,h,flip=false,zoom=1,angle=0){
-    const image=images[hero.id>>2],id=hero.id%4,tw=image.width/2,th=image.height/2;
-    const sw=Math.min(tw-6,(th-6)*w/h)/zoom,sh=sw*h/w;
-    const u=tw*(id%2)+Math.max(3,Math.min(tw-3-sw,tw*(.586+angle)-sw/2));
-    const v=th*Math.floor(id/2)+Math.max(3,Math.min(th-3-sh,th*.397-sh/2));
-    c.save();
-    if(flip){c.translate(x+w,y);c.scale(-1,1);x=y=0}
-    c.drawImage(image,u,v,sw,sh,x,y,w,h);
+  // 每格眼睛都在 (256,272)。从同一张立绘取头像、名牌和切入近景。
+  function portrait(c,hero,x,y,w,h,flip=false,zoom=1,offset=0){
+    const sw=Math.min(508,714*w/h)/zoom,sh=sw*h/w;
+    const u=hero.tile%4*512+Math.max(2,Math.min(510-sw,256+(offset-.5)*sw));
+    const v=Math.floor(hero.tile/4)*720+Math.max(2,Math.min(718-sh,272-.49*sh));
+    c.save();c.translate(x+(flip?w:0),y);
+    if(flip)c.scale(-1,1);
+    c.drawImage(images[0],u,v,sw,sh,0,0,w,h);
     c.restore();
   }
   const serif='"STKaiti","Kaiti SC","Songti SC","STSong","Noto Serif CJK SC","Microsoft Yahei",serif';
@@ -43,7 +43,7 @@ function makeCinema(images,terrain){
     path(c,[[-12,12],[445,-4],[367,112],[-12,130]],gradient(c,0,0,440,0,[tint,'#fdf5cf',tint,'#ffedba']));
     path(c,frame,'#101125');
     c.save();c.clip();
-    portrait(c,hero,0,-6,278,146,false,reduced?1.15:1.19-.13*k,.033);
+    portrait(c,hero,0,-6,278,146,false,reduced?1.31:1.42-.15*k,.105);
     c.fillStyle=gradient(c,172,0,390,0,['#07091600','#070e21e6','#090e20','#161225']);
     c.fillRect(115,-3,356,146);
     for(let i=0;i<35;i++){
@@ -98,7 +98,7 @@ function makeCinema(images,terrain){
     const pad=Math.ceil(.045*Math.max(W,H)),cv=document.createElement('canvas');
     cv.width=W+2*pad;cv.height=H+2*pad;
     const ctx=cv.getContext('2d',{alpha:false});
-    const image=images[2],w=Math.max(cv.width,cv.height*image.width/image.height),h=w*image.height/image.width;
+    const image=images[1],w=Math.max(cv.width,cv.height*image.width/image.height),h=w*image.height/image.width;
     ctx.drawImage(image,(cv.width-w)/2,(cv.height-h)/2,w,h);
     ctx.fillStyle='#120d2683';ctx.fillRect(0,0,cv.width,cv.height);
     ctx.fillStyle=gradient(ctx,0,pad,0,H+pad,['#090c20b8','#090c2000','#090c2000','#080918af']);

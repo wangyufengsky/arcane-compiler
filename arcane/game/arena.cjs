@@ -5,7 +5,7 @@ require('../engine/match.js');
 const {programs}=require('../analysis/programs.cjs');
 const {createOrb,createRock,role,release}=require('../analysis/magic-tools.cjs');
 const {fly}=require('../analysis/flight.cjs');
-const {fused,shareOf}=require('../analysis/shares.cjs');
+const {fused,shareOf,debit}=require('../analysis/shares.cjs');
 const {price}=require('./casting.cjs');
 const {rock}=require('../analysis/terrain.cjs');
 const balance=require('./balance.cjs');
@@ -52,7 +52,7 @@ function arena(builds,controllers){
   const moves=[{x:0,y:0},{x:0,y:0}];
   const floor=ground(balance),objects=[],events=[],frames=[],port=[];
   const watched=new WeakSet(),touching=new WeakMap();
-  const stats=players.map(()=>({casts:0,releases:0,spent:0,mpSpent:0,received:0,lava:0,failed:0}));
+  const stats=players.map(()=>({casts:0,releases:0,spent:0,mpSpent:0,received:0,direct:0,lava:0,failed:0}));
   let quiet=0,tick=0,serial=0,winner=null,stage=lava.phase(0);
   const note=(side,type,text,extra={})=>events.push({tick:tick+1,side,type,text,...extra});
   function register(body,side=-1){
@@ -79,6 +79,24 @@ function arena(builds,controllers){
       if(!credit)throw Error('无法兑换');
       p.hp=copy.hp;p.energy=copy.mp;
       return {type,label:req.amount+' HP → '+credit+' MP'};
+    }
+    if(type==='damage'){
+      // 命中凭据来自调度器，不能从请求里指定碰撞对象或转移付款方。
+      if(!ctx.contact || ctx.hit.kind!=='role' || !players.includes(body) || body.hp<=0)
+        throw Error('直伤只能在 onHit 中对刚命中的存活角色使用');
+      if((caster.kind!=='ice' && caster.kind!=='fire') || (req.source!==undefined && payer!==caster))
+        throw Error('直伤只能消耗命中的冰球或火球自身能量');
+      const amount=req.amount;
+      if(!Number.isFinite(amount) || amount<=0 || !Number.isSafeInteger(amount*10))
+        throw Error('直伤消耗须为 0.1 的正整数倍');
+      debit(caster,amount*10,owner);
+      const victim=players.indexOf(body);
+      const loss=Math.min(body.hp,amount*balance.damageMultiplier);
+      body.hp=Math.round((body.hp-loss)*1e10)/1e10;
+      body.hit=true;
+      stats[victim].direct+=loss;
+      return {type,kind:caster.kind,victim,loss,cost:amount,ballPaid:true,
+        point:{x:ctx.hit.x,y:ctx.hit.y}};
     }
     if(type==='release'){
       if(!canRelease)throw Error('不能释放该物体的能量');
@@ -136,7 +154,12 @@ function arena(builds,controllers){
       }
       stats[i].spent=Math.round((stats[i].spent+e.cost)*10)/10;
       if(!e.ballPaid)stats[i].mpSpent=Math.round((stats[i].mpSpent+e.cost)*10)/10;
-      if(e.field){
+      if(e.type==='damage'){
+        const {kind,victim,loss,cost,point}=e;
+        const element=kind==='ice'?'冰球':'火球';
+        note(i,'damage',element+'直击 −'+Number(loss.toFixed(2))+' HP',
+          {kind,victim,loss,cost,point,ballPaid:true});
+      }else if(e.field){
         const zone=floor.lay({...e.field,duration:fieldSeconds},i);
         register({...zone,get end(){return zone.until},kind:zone.kind==='ice'?'frost':'flame'});
         stats[i].releases++;

@@ -1,6 +1,6 @@
 # 发给选手的开赛消息草案
 
-复测请使用 [v0.1.8 完整提示词](workspace/PROMPT.txt)和[统一训练包](tournament/stamina/Arcane-Compiler-0.1.8-Training.zip)。下方保留通用草案。
+复测请使用 [v0.1.9 完整提示词](workspace/PROMPT.txt)和[统一训练包](tournament/direct/Arcane-Compiler-0.1.9-Training.zip)。下方保留通用草案。
 
 供主办方准备。方括号里的信息在规则确定后填写，目前还不能直接发题。
 

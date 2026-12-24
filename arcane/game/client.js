@@ -123,7 +123,7 @@ function startGame(){
   function ticks(){
     const track=$('ticks');track.replaceChildren();
     for(const e of active.game.events){
-      if(!['create','merge','cancel','impact','notice','collapse'].includes(e.type))continue;
+      if(!['create','merge','cancel','impact','damage','notice','collapse'].includes(e.type))continue;
       const mark=node('i');
       mark.style.left=(100*e.tick/Math.max(1,active.game.tick))+'%';
       mark.style.background=['#3e93d1','#e77133'][e.side]||'#8d6ec4';
@@ -301,7 +301,7 @@ function startGame(){
     },'confirm'));
   }
   function rules(){
-    open('对战规则 · 0.1.8');
+    open('对战规则 · 0.1.9');
     for(const text of [
       '每场两局，计时器显示已过时间。生命耗尽即败，同帧倒下算平局。每秒 60 帧，第 360 帧首次塌陷，以后每 300 帧再塌一圈，每次提前 180 帧广播。红色外环将在倒数结束时沉入岩浆，虚线内为下一圈。场地 76 × 76 格，石台半径由 34 格缩至 9 格，内庭永久保留。仅在最后一圈塌陷后连续 1800 帧双方均未掉血，判僵局平手。',
       '岩浆每帧扣 0.4 HP。冰面能凝固岩浆，地火消耗冰层。岩石中心入浆后变成可走的石桥，每 10 帧损失 1 耐久。冰或石桥能挡住普通岩浆。上一圈以外的暗红深浆仍每帧扣 0.15 HP。',
@@ -309,6 +309,7 @@ function startGame(){
       '头顶三条为生命、魔力、体力。每人每帧 100 点体力，和自己的造物共用。金色是施力，绿色是移动，灰色为空闲。全力施法时仍会滑行，冰上刹车更难。没有读条或冷却。',
       '施力越久耗魔越多。所有物体每帧最多靠力增速 2 格/秒，造物限速 40 格/秒。招式按钮标注建议预留的魔力。按 1 试用追焰，火球会自行修正方向，命中后可用球能低价推人。',
       '按 B 燃血，用 20 点生命换 10 点魔力。不能把魔力换成生命。燃血后至少保留 1 点生命。',
+      '火球和冰球碰到角色时，施法程序可以当场花球能直击。每点球能换 2 HP 伤害，花掉的能量不能再铺地。按 6 试全额直击的炎爆，按 3 试半额直击的霜径，按 1 试直击后推人的追焰。',
       `地火和冰面最多持续 ${fieldSeconds} 秒。地火总伤害是释放能量的 ${damageMultiplier} 倍，前 ${hotTicks} 帧释放一半，离开即停止。冰晶飞行时留下星屑，火球带焰尾。青色冲击波表示推力方向，融合球带旋转光环。`,
       '庭院中原有的石障也能挡路、拦球。可以绕到侧翼，或者花魔力推动它们。金色耐久条耗尽后，石障会破碎。',
       '地火可伤双方，离开即停。冰面让转向、刹车变难。岩石能挡路、拦球，每次撞石伤害最多等于该岩石剩余耐久。冰火相遇抵消，同类球融合后各自保留程序和能量份额。',
@@ -320,7 +321,7 @@ function startGame(){
     open('战斗记录');
     const f=current();
     for(const [i,s] of f.stats.entries()){
-      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
+      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中冰火直击 '+fmt(s.direct)+' HP，岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
     }
     panel.append(node('p',live()?'本局结束后可以定位回放。':'选择任一记录回看当时的场面。'));
     for(const e of active.game.events.slice(0,f.count).reverse()){
@@ -332,7 +333,7 @@ function startGame(){
   }
   function exportReport(){
     const report=replay.report(series,rounds);
-    const link=node('a');link.download='Arcane-Compiler-0.1.8-'+Date.now()+'.json';
+    const link=node('a');link.download='Arcane-Compiler-0.1.9-'+Date.now()+'.json';
     link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   }
@@ -343,8 +344,8 @@ function startGame(){
     try{
       if(file.size>1024*1024)throw Error('请使用游戏保存的战报');
       const data=JSON.parse(await file.text());
-      if([1,2,3,4,5,6,7].includes(data?.version)){
-        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7'][data.version];
+      if([1,2,3,4,5,6,7,8].includes(data?.version)){
+        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7','0.1.8'][data.version];
         open('这是 '+old+' 版战报');
         const link=node('a','打开旧版游戏');
         link.href='arcane/game/archive/'+old+'.html';link.target='_blank';link.rel='noopener';

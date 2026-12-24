@@ -1,8 +1,9 @@
 # 写一个熔心圆庭 Bot
 
-当前版本为 0.1.8，完整接口见 [PROMPT.txt](../PROMPT.txt)。用 [stamina.cjs](stamina.cjs) 试验分配体力、持续施力和主动停止。用 [lava.cjs](lava.cjs) 试验接收广播、向圆心转移和脚下凝冰。用 [triggers.cjs](triggers.cjs) 试验创建即发射、命中推人、打空定时放火和周期决策。也可以从 [counter.cjs](counter.cjs) 开始。角色会花自己的魔力把迎面飞来的火球推偏，自己创造的火球则在发射后独立判断释放时间。在根目录执行下面的命令。
+当前版本为 0.1.9，完整接口见 [PROMPT.txt](../PROMPT.txt)。用 [direct.cjs](direct.cjs) 试验命中直击、保留球能和铺冰。用 [stamina.cjs](stamina.cjs) 试验分配体力、持续施力和主动停止。用 [lava.cjs](lava.cjs) 试验接收广播、向圆心转移和脚下凝冰。用 [triggers.cjs](triggers.cjs) 试验创建即发射、命中推人、打空定时放火和周期决策。也可以从 [counter.cjs](counter.cjs) 开始。角色会花自己的魔力把迎面飞来的火球推偏，自己创造的火球则在发射后独立判断释放时间。在根目录执行下面的命令。
 
 ```sh
+node arcane/workspace/training/check.cjs arcane/workspace/examples/direct.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/stamina.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/lava.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/triggers.cjs

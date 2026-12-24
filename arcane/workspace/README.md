@@ -6,7 +6,7 @@
 
 现在可用[选手示例](examples/README.md)参与本地试赛，查看[游戏说明](../game/README.md)了解当前裁判与数值。正式选手环境仍在筹备。早期版本的[手写程序](../bots/README.md)、[物理实验室](../web-play/index.html#lab)另外保留。
 
-1. 阅读 [v0.1.8 参赛说明](PROMPT.txt)，确认如何分配属性、怎样获胜、能观察到什么、技能的代价怎么算。
+1. 阅读 [v0.1.9 参赛说明](PROMPT.txt)，确认如何分配属性、怎样获胜、能观察到什么、技能的代价怎么算。
 2. 从 [examples/](examples/README.md) 了解一个程序如何读入局面并返回行动。
 3. 在 [training/](training/README.md) 试验技能，检查实际生效时机和资源变化。
 4. 将参赛作品放在 [submission/](submission/README.md)，按当场说明自检和交卷。

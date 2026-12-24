@@ -1,6 +1,8 @@
 # 1v1 赛程
 
-[0.1.8 统一物理复测](stamina/README.md)已生成通用、Neon 和 Astra 三套训练包。角色与造物共用体力，施力按帧加速。
+[0.1.9 冰火直击复测](direct/README.md)提供通用训练包和六份定向题包。GPT 6.2 Sol、Gemini 4 氢与 Claude Opus 5.5 首次参赛，Neon、Astra、DSF 保留角色和加点。[六人循环赛](../studio/README.md#六人循环赛)共 15 组、30 局。
+
+[0.1.8 统一物理复测](stamina/README.md)已生成通用、Neon、Astra 和 DSF 四套训练包。角色与造物共用体力，施力按帧加速。
 
 [0.1.7 中场复赛](core/halftime/README.md)已完成四局对照与两局正式复赛。[六局回放](core/halftime/replay.html) · [正式复赛视频](core/halftime/Halftime.mp4) · [对照复盘](core/halftime/REPORT.md)
 

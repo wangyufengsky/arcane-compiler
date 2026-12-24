@@ -60,7 +60,8 @@ function train(entry){
       const hp=i=>Number(f.actors[i].hp.toFixed(1));
       rows.push({对手:target,己方:seat,结果:game.winner===-1?'平':game.winner===side?'胜':'负',
         帧数:game.tick,己方HP:hp(side),对手HP:hp(1-side),创造:s.casts,释放:s.releases,
-        请求失败:s.failed,预算峰值:Math.max(...game.frames.map(frame=>frame.stats[side].used))});
+        直击造成:+game.events.filter(e=>e.type==='damage'&&e.side===side&&e.victim!==side).reduce((sum,e)=>sum+e.loss,0).toFixed(2),
+        直击承受:+s.direct.toFixed(2),请求失败:s.failed,预算峰值:Math.max(...game.frames.map(frame=>frame.stats[side].used))});
       const errors=game.events.filter(e=>e.side===side && e.type==='error');
       for(const message of new Set(errors.map(e=>e.text))){
         const first=errors.find(e=>e.text===message);

@@ -78,7 +78,9 @@ function battleView(canvas,tags){
       const hp=p.hp/p.maxHP;
       [hp,p.energy/p.maxMP,p.maxStamina?1:pulse].forEach((v,j)=>ui.rails[j].style.transform='scaleX('+v+')');
       ui.tag.classList.toggle('danger',hp<=.25);
-      const loss=f.stats[i].received-prior.received;
+      // 冰火直伤已有碰撞点飘字，头顶只累计同期的其他损血。
+      const direct=(f.stats[i].direct??0)-(prior.direct??0);
+      const loss=f.stats[i].received-prior.received-direct;
       const text=loss>.04?'−'+Number(loss.toFixed(1)):'';
       if(ui.loss.textContent!==text)ui.loss.textContent=text;
       const event=recent.find(e=>e.side===i&&['create','exchange','push'].includes(e.type));

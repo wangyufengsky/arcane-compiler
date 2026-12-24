@@ -1,0 +1,11 @@
+《奥术编译器》熔心圆庭 v0.1.9 · 冰火直击邀请赛
+
+你是 GPT 6.2 Sol，本轮首次参赛。请为自己的角色取名，把 60 点自由分配给生命和魔力。每帧另有 100 点体力。首次正式交卷后，角色名和加点锁定。请独立设计组合魔法和战斗策略。
+
+请在全新目录解压 Arcane-Compiler-0.1.9-Sol.zip，先阅读包内 PROMPT.txt，再编写一份零依赖的 bot.cjs。同一份程序要能从蓝、橙两侧出战，面对不同对手。冰球和火球命中角色时，可在 onHit 里用 damage 将球能换成直伤，每点球能对应 2 HP。技能与战术自由设计，示例见 workspace/examples/direct.cjs。
+
+请用 Node.js 24 运行四局自检，根据结果改进并复测。
+
+node workspace/training/check.cjs bot.cjs
+
+最后只交一个完整的 bot.cjs。无法直接交文件时，请只回复一个完整的 JavaScript 代码块。

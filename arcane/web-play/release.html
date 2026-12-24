@@ -1020,13 +1020,20 @@ function fly(inputs, seconds, players=[], safeSpeed=4,events) {
   // 在区间终点也可能有多对同时接触。无新接触时退出。
   for (;;) {
     let hit = firstContact(bodies,remaining);
+    let simultaneous;
     // 同时接触时物体间的碰撞优先，先破碎的石头不会穿透掩体。
     for(const [side,p] of players.entries()){
       for(const stone of bodies){
         if(stone.bridge)continue;
         const h=roleContact(p,stone,remaining,safeSpeed) ??
           (events?.watched.has(stone) && entering(p,stone,remaining,events.touching));
-        if(h&&(!hit||h.fraction<hit.fraction))hit={...h,side,stone};
+        if(!h)continue;
+        if(hit?.stone && Math.abs(h.fraction-hit.fraction)<1e-10){
+          (simultaneous??=[hit]).push({...h,side,stone});
+        }else if(!hit||h.fraction<hit.fraction){
+          hit={...h,side,stone};
+          simultaneous=undefined;
+        }
       }
     }
     const dt = hit ? remaining*hit.fraction : remaining;
@@ -1035,16 +1042,22 @@ function fly(inputs, seconds, players=[], safeSpeed=4,events) {
     remaining -= dt;
     if (!hit) break;
     if(hit.stone){
-      const player=players[hit.side];
-      if(hit.impact){
-        const loss=applyImpact(player,hit.stone,hit.impact);
-        contacts.push({type:'impact',side:hit.side,time:seconds-remaining,loss});
-      }
-      if(active(hit.stone) && events?.watched.has(hit.stone)){
-        const locks=events.touching.get(hit.stone)??new Map();
-        locks.set(player,player.r+(hit.stone.radius??hit.stone.r));
-        events.touching.set(hit.stone,locks);
-        events.contact(hit.stone,player);
+      // 同一时刻的第二次接触若留到下一次求交，会被当作初始重叠漏掉。
+      for(const {side,stone,impact} of simultaneous??[hit]){
+        const player=players[side];
+        if(!active(stone)||player.hp<=0)continue;
+        // 更早回调的付款可能让同一颗球缩小。
+        if(simultaneous && Math.hypot(stone.x-player.x,stone.y-player.y)>player.r+(stone.radius??stone.r)+1e-8)continue;
+        if(impact){
+          const loss=applyImpact(player,stone,impact);
+          contacts.push({type:'impact',side,time:seconds-remaining,loss});
+        }
+        if(active(stone) && events?.watched.has(stone)){
+          const locks=events.touching.get(stone)??new Map();
+          locks.set(player,player.r+(stone.radius??stone.r));
+          events.touching.set(stone,locks);
+          events.contact(stone,player);
+        }
       }
       continue;
     }
@@ -1326,7 +1339,7 @@ function programs(owned,others={}, {budgetPerSecond=120,handle}={}) {
           if(handle){
             const key=request.type==='create'?request.as:undefined;
             if(key!==undefined && (typeof key!=='string'||!key.startsWith('$')||key.length<2||aliases.has(key)))throw Error('本次造物别名无效或已占用');
-            const result=handle({request,host,owner,caster,body,payer,tick,contact:!!hit && target===hit.target,
+            const result=handle({request,host,owner,caster,body,payer,tick,hit,contact:!!hit && target===hit.target,
               canPay:(mine.has(source)||fused(payer))&&alive(payer,tick),
               canRelease:(mine.has(target)||fused(body))&&alive(body,tick),
               mass:body&&(fused(body)?world[target]?.mass:body.mass)});

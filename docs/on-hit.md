@@ -1,6 +1,6 @@
 # 岩浆与命中触发
 
-> 当前对局采用 [0.1.8 统一物理与体力分配](stamina.md)。以下保留当时的设计与试算，旧冲量和计费示例仅作对照。
+> 当前对局采用 [0.1.9 冰火直击](direct.md)和 [0.1.8 统一物理与体力分配](stamina.md)。以下保留当时的设计与试算，旧冲量和计费示例仅作对照。
 
 2026-12-14。0.1.5 已接入四种触发方式和自由供能方案 C。[裁判测试](../arcane/game/hooks.test.cjs) · [示例 Bot](../arcane/workspace/examples/triggers.cjs) · [完整接口](../arcane/workspace/PROMPT.txt)。0.1.7 更新了[熔心圆庭](../arcane/game/README.md)，含五次外环塌陷、永久内庭和全域广播。
 

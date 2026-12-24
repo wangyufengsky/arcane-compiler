@@ -49,12 +49,14 @@ async function main(){
     await change('#time',360);
     assert.equal(await get('#clock'),'00:06');
     assert.equal(await get('#stage'),'第 2 圈');
-    await change('#time',1525);
+    await change('#time',1394);
+    assert.match(await get('#news'),/火球直击.*52 HP.*26 球能/);
+    await change('#time',1399);
     assert.equal(await p.locator('.bar.hp.critical').count(),1);
-    assert.match(await get('#tag0'),/−/);
+    assert.doesNotMatch(await get('#tag0'),/−52/);
     await shot('critical');
-    await change('#time',1854);await shot('collapse');
-    await change('#time',1860);
+    await change('#time',1584);await shot('collapse');
+    await change('#time',1600);
     assert.match(await get('#radius'),/永久保留.*9/);
     assert.equal(await get('#forecast'),'内庭不再塌陷');
     await click('#camera');assert.equal(await get('#camera'),'全图镜头');
@@ -78,6 +80,8 @@ async function main(){
     assert.equal(await get('#next'),'再来一场');
     await click('#finish button:last-child');
     const saved=await save();
+    assert.equal(saved.version,9);
+    assert.ok(saved.rounds[0].events.some(e=>e.type==='damage' && e.loss===52));
     assert.equal(saved.rounds.length,2);
     assert.equal(saved.rounds[1].plans[0],'frost');
     assert.equal(restore(saved).series.score.join(' ∶ '),score);
@@ -164,6 +168,10 @@ async function main(){
     assert.equal(await get('#modalTitle'),'这是 0.1.7 版战报');
     const [core]=await Promise.all([p.waitForEvent('popup'),click('#dialogBody a')]);
     await core.waitForSelector('#hp0');await core.close();await click('#close');
+    await load({version:8});await p.waitForSelector('#modal[open]');
+    assert.equal(await get('#modalTitle'),'这是 0.1.8 版战报');
+    const [stamina]=await Promise.all([p.waitForEvent('popup'),click('#dialogBody a')]);
+    await stamina.waitForSelector('#hp0');await stamina.close();await click('#close');
     await load({});await p.waitForSelector('#modal[open]');assert.equal(await get('#modalTitle'),'读取失败');
     await click('#close');assert.equal(await get('#period'),'下半场');
     assert.deepEqual(errors,[]);

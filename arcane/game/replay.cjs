@@ -4,7 +4,7 @@ const {match}=require('./arena.cjs');
 const {fighter,styles,skills}=require('./fighters.cjs');
 
 const {width}=require('./map.cjs');
-const VERSION=8;
+const VERSION=9;
 function report(series,rounds){
   return {version:VERSION,builds:series.builds,score:series.score,rounds:rounds.map(({plans,human,commands,game})=>{
     const {actors,stats}=game.frames.at(-1);

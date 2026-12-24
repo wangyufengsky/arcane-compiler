@@ -122,6 +122,21 @@ function magicView(terrain){
         const x=.3*Math.sin(i*5)-2*k;
         path(c,[[x-2,i*.57],[x+1,i*.57]],null,'#b5fff6',.13);
       }
+    }else if(e.type==='damage'){
+      const ice=e.kind==='ice',colors=ice?cold:warm;
+      const r=(1.4+Math.min(2.6,Math.sqrt(e.loss)*.38))*(.55+Math.sqrt(k));
+      glow(c,0,0,r,colors[0]+'ae');
+      disk(c,0,0,r*.78,null,colors[2],.17*(1-k));
+      for(let i=0;i<(ice?6:10);i++){
+        const a=i*T/(ice?6:10),tip=r*(ice?1.24:.8+.5*seed(i));
+        path(c,[polar(a,r*.3),polar(a-.12,r*.64),polar(a,tip),polar(a+.12,r*.64)],colors[i%3]);
+      }
+      glint(c,0,0,r*.72*(1-k),'white');
+      c.font='bold 1.85px sans-serif';
+      c.lineWidth=.34;c.lineJoin='round';c.textAlign='center';
+      c.strokeStyle='#101b32';c.fillStyle=colors[2];
+      const text='−'+Number(e.loss.toFixed(1));
+      c.strokeText(text,0,3.8+k);c.fillText(text,0,3.8+k);
     }else{
       const colors=e.type==='cancel'||e.type==='merge'?cold:warm;
       glow(c,0,0,3.4,colors[1]+'aa');

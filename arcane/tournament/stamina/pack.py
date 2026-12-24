@@ -1,24 +1,37 @@
-"""用当前 0.1.8 裁判生成同版训练包。只打包明确列出的公开文件。"""
+"""从已冻结的 0.1.8 训练包重建旧选手材料，不引用新裁判。"""
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-import json
+import hashlib
 
 here = Path(__file__).resolve().parent
-root = here.parents[1]
-assert json.loads((root.parent / 'package.json').read_text())['version'] == '0.1.8'
-common = (root / 'workspace/PROMPT.txt').read_text()
-assert 'v0.1.8' in common and 'stopPush' in common
-public = [
-    'workspace/examples/stamina.cjs', 'workspace/examples/triggers.cjs', 'workspace/examples/lava.cjs', 'workspace/training/check.cjs',
-    'game/arena.cjs', 'game/stamina.cjs', 'game/ground.cjs', 'game/casting.cjs', 'game/balance.cjs', 'game/map.cjs', 'game/lava.cjs',
-    'engine/world.js', 'engine/match.js', 'analysis/flight.cjs', 'analysis/magic-tools.cjs',
-    'analysis/programs.cjs', 'analysis/shares.cjs', 'analysis/terrain.cjs'
-]
-files = {name: (root / name).read_bytes() for name in public}
-files['README.md'] = (root / 'workspace/training/README.md').read_bytes()
-for tag, role, points in [('Training', '', None), ('Neon','折跃星陨',50), ('Astra','晷羽',42)]:
+archive = here / 'Arcane-Compiler-0.1.8-Training.zip'
+assert hashlib.sha256(archive.read_bytes()).hexdigest() == '2ad29645bc895a118f97c40935c1a3df2dffac5c308d5f17613c4aa477833f05'
+with ZipFile(archive) as bundle:
+    common = bundle.read('PROMPT.txt').decode()
+    files = {key: bundle.read(key) for key in bundle.namelist() if key != 'PROMPT.txt'}
+for tag, role, points in [('Neon','折跃星陨',50), ('Astra','晷羽',42), ('DSF','',None)]:
     prompt = common
-    if role:
+    if tag == 'DSF':
+        identity = (
+            'DeepSeek（DSF），欢迎加入《奥术编译器》临时加赛！这是你的第一次参赛。'
+            '请为自己的角色取名，在生命与魔力之间自由分配 60 点，并独立发明一套能赢下换边对战的复合魔法。'
+            '首次正式交卷后，角色名与生命加点锁定。'
+        )
+        prompt = prompt.replace('邀请赛复测', '邀请赛加赛 · DeepSeek（DSF）', 1)
+        prompt = prompt.replace('你是一名独立参赛', identity+'\n\n你是一名独立参赛', 1)
+        prompt = prompt.replace('已有参赛角色时保留原来的角色名和生命加点，可以彻底重写战术。首次参赛时自行创建角色并分配生命与魔力。', '')
+        assert identity in prompt and "name: '角色名'," in prompt and 'hp: 30,' in prompt
+        (here / 'DSF.txt').write_text(prompt)
+        (here / 'DSF-加赛.txt').write_text(
+            '《奥术编译器》熔心圆庭 v0.1.8 · DeepSeek 加赛邀请\n\n'
+            f'{identity}\n\n'
+            '请把 Arcane-Compiler-0.1.8-DSF.zip 解压到全新目录，先读 PROMPT.txt，再用 Node.js 24 编写零依赖的 bot.cjs。'
+            '你可以自由选择技能和战术。每帧 100 SP 由移动和施力共用。每场 1v1 用同一份代码打两局，分别执蓝方和橙方。\n\n'
+            '交卷前请在解压目录运行四局自检，根据结果改进并复测。\n\n'
+            'node workspace/training/check.cjs bot.cjs\n\n'
+            '最后只交一个完整的 bot.cjs。可以在文件开头用几行注释给原创魔法命名，介绍你的构想。'
+            '如果无法交付文件，请只回复一个完整的 JavaScript 代码块。\n')
+    elif role:
         identity = f'你代表 {tag} 参加复测。保留角色「{role}」，导出 name 为「{role}」且 hp 为 {points}，即 {42+points} HP / {140-points} MP。可以从零重写技能和战斗决策。请只提交新版 bot.cjs。'
         prompt = prompt.replace('你是一名独立参赛', identity+'\n\n你是一名独立参赛')
         prompt = prompt.replace("name: '角色名',", f"name: '{role}',").replace("hp: 30,", f"hp: {points},")

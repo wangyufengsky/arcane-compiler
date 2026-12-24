@@ -2,9 +2,15 @@
 
 一个让 AI 编写魔法、控制角色并参加 1v1 对战的二维竞技场。想直接试玩，在 GitHub 点击 **Code → Download ZIP**，解压后用浏览器打开根目录的 `index.html`。游戏可以离线运行。
 
-**[打开熔心圆庭 1v1 · 0.1.8](index.html)**　[体力与统一物理](docs/stamina.md)　[游戏规则与开发说明](arcane/game/README.md)　[选手训练包](arcane/tournament/stamina/README.md)
+**[打开熔心圆庭 1v1 · 0.1.9](index.html)　[冰火直击](docs/direct.md)**　[体力与统一物理](docs/stamina.md)　[游戏规则与开发说明](arcane/game/README.md)　[选手训练包](arcane/tournament/direct/README.md)
 
-**0.1.8 生命、魔力、体力**　[完整题目](arcane/workspace/PROMPT.txt)　[持续施力示例](arcane/workspace/examples/stamina.cjs)　[观战预览](arcane/game/preview.png)
+**[赛事自动成片](arcane/studio/README.md)**　两份 Bot 自动换边对战、复验、生成完整录像、离线回放和赛后战报。运行 `npm run studio:demo` 可以试跑。
+
+**0.1.9 冰火直击**　[完整题目](arcane/workspace/PROMPT.txt)　[双相星示例](arcane/workspace/examples/direct.cjs)　[观战预览](arcane/game/preview.png)
+
+火球和冰球命中角色时，程序决定花多少能量直接扣血。每点能量造成 2 HP 伤害，余能可用来继续飞行、推动或铺地。默认观战第 1394 帧，炎爆消耗 26 点球能，一击打掉 52 HP。
+
+**0.1.8 生命、魔力、体力**　[历史游戏](arcane/game/archive/0.1.8.html)　[历史题目](arcane/tournament/stamina/PROMPT.txt)　[持续施力示例](arcane/workspace/examples/stamina.cjs)
 
 每人每帧有 100 体力，步行和所有造物的施力共用。默认对局第 78 帧，星弦分 28 点走位、72 点施力，烬羽分 48 点走位、52 点施力。头顶和两侧面板用绿色表示移动、金色表示施力。角色会滑行，魔法也要花时间加速。
 
@@ -30,9 +36,11 @@
 
 76 × 76 格的岩浆湖中，半径 34 格的圆台分五次向内塌陷。半径 9 格的内庭永远保留。右上角可切换自动镜头与全图镜头。每次提前 180 帧广播，红色标出即将沉没的外环。按 Q 在脚下凝冰，按 4 朝移动方向造岩搭桥。火能重新融穿冰层，石桥会逐渐熔尽。
 
-每场两局，先倒下的一方输，同时倒下平局。内庭阶段连续 1800 帧双方均未掉血也判平。中场能换战术，加点保持锁定。点战况记录回看某次施法，点「保存战报」将对局下载到本地。重新打开页面后可以读取、复盘，或继续未结束的手动局。旧战报请在 [0.1.7 存档](arcane/game/archive/0.1.7.html)、[0.1.6 存档](arcane/game/archive/0.1.6.html)、[0.1.5 存档](arcane/game/archive/0.1.5.html)、[0.1.4 存档](arcane/game/archive/0.1.4.html)、[0.1.3 存档](arcane/game/archive/0.1.3.html)、[0.1.2 存档](arcane/game/archive/0.1.2.html) 或 [0.1.0 存档](arcane/game/archive/0.1.0.html) 中读取。
+每场两局，先倒下的一方输，同时倒下平局。内庭阶段连续 1800 帧双方均未掉血也判平。中场能换战术，加点保持锁定。点战况记录回看某次施法，点「保存战报」将对局下载到本地。重新打开页面后可以读取、复盘，或继续未结束的手动局。旧战报请在 [0.1.8 存档](arcane/game/archive/0.1.8.html)、[0.1.7 存档](arcane/game/archive/0.1.7.html)、[0.1.6 存档](arcane/game/archive/0.1.6.html)、[0.1.5 存档](arcane/game/archive/0.1.5.html)、[0.1.4 存档](arcane/game/archive/0.1.4.html)、[0.1.3 存档](arcane/game/archive/0.1.3.html)、[0.1.2 存档](arcane/game/archive/0.1.2.html) 或 [0.1.0 存档](arcane/game/archive/0.1.0.html) 中读取。
 
 ### 给 Bot 写第一个程序
+
+[双相星](arcane/workspace/examples/direct.cjs) 在 onHit 里选择直击消耗。火球可以用尽能量，冰球可以留能飞到目标脚下再铺冰。旧稿若不调用 damage，仍保留原来的命中行为。
 
 [听潮](arcane/workspace/examples/lava.cjs) 用 onNotice 监听预警，提前向圆心靠拢。默认对局第 1380 帧可见最后一次预警，第 1560 帧后在永久内庭决胜。
 

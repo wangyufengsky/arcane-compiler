@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>奥术编译器 · 双局回放</title>
+<style>
+body{background:#070f1b;color:#fff;font:16px system-ui;margin:0;display:grid;min-height:100vh;place-items:center}
+main{width:min(100vw,160vh,1600px)}
+canvas{width:100%;display:block}
+nav{display:flex;align-items:center;gap:8px;padding:12px;flex-wrap:wrap;background:#14253a}
+button,select{font:inherit;color:white;background:#294260;border:0;padding:8px 12px;cursor:pointer;border-radius:5px}
+#play,button[aria-pressed=true]{background:#8ae7db;color:#061d28}
+input{flex:1;min-width:120px;accent-color:#79dfcc}
+output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<canvas width="1280" height="720" aria-label="赛事画面"></canvas>
+<nav>
+<button id="first">首局</button><button id="second">换边局</button>
+<button id="play">播放</button>
+<button id="back">上一帧</button><button id="forward">下一帧</button>
+<input type="range" id="seek" min="0" value="0" aria-label="回放进度">
+<output id="time"></output>
+<select id="rate" aria-label="倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<button id="result">赛果</button>
+</nav></main>
+<script type="application/json" id="data"><!-- data --></script>
+<script>/* viewer */</script>
+</html>

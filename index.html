@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>奥术编译器 · 熔心圆庭 1v1 · 0.1.8</title>
+<title>奥术编译器 · 熔心圆庭 1v1 · 0.1.9</title>
 <link rel="icon" href="data:,">
 <style>#arcane-sun {
  --ink:#173f40;--jade:#117866;--line:#c0d7c7;--paper:#fffef5;--soft:#53746d;
@@ -1277,13 +1277,20 @@ function fly(inputs, seconds, players=[], safeSpeed=4,events) {
   // 在区间终点也可能有多对同时接触。无新接触时退出。
   for (;;) {
     let hit = firstContact(bodies,remaining);
+    let simultaneous;
     // 同时接触时物体间的碰撞优先，先破碎的石头不会穿透掩体。
     for(const [side,p] of players.entries()){
       for(const stone of bodies){
         if(stone.bridge)continue;
         const h=roleContact(p,stone,remaining,safeSpeed) ??
           (events?.watched.has(stone) && entering(p,stone,remaining,events.touching));
-        if(h&&(!hit||h.fraction<hit.fraction))hit={...h,side,stone};
+        if(!h)continue;
+        if(hit?.stone && Math.abs(h.fraction-hit.fraction)<1e-10){
+          (simultaneous??=[hit]).push({...h,side,stone});
+        }else if(!hit||h.fraction<hit.fraction){
+          hit={...h,side,stone};
+          simultaneous=undefined;
+        }
       }
     }
     const dt = hit ? remaining*hit.fraction : remaining;
@@ -1292,16 +1299,22 @@ function fly(inputs, seconds, players=[], safeSpeed=4,events) {
     remaining -= dt;
     if (!hit) break;
     if(hit.stone){
-      const player=players[hit.side];
-      if(hit.impact){
-        const loss=applyImpact(player,hit.stone,hit.impact);
-        contacts.push({type:'impact',side:hit.side,time:seconds-remaining,loss});
-      }
-      if(active(hit.stone) && events?.watched.has(hit.stone)){
-        const locks=events.touching.get(hit.stone)??new Map();
-        locks.set(player,player.r+(hit.stone.radius??hit.stone.r));
-        events.touching.set(hit.stone,locks);
-        events.contact(hit.stone,player);
+      // 同一时刻的第二次接触若留到下一次求交，会被当作初始重叠漏掉。
+      for(const {side,stone,impact} of simultaneous??[hit]){
+        const player=players[side];
+        if(!active(stone)||player.hp<=0)continue;
+        // 更早回调的付款可能让同一颗球缩小。
+        if(simultaneous && Math.hypot(stone.x-player.x,stone.y-player.y)>player.r+(stone.radius??stone.r)+1e-8)continue;
+        if(impact){
+          const loss=applyImpact(player,stone,impact);
+          contacts.push({type:'impact',side,time:seconds-remaining,loss});
+        }
+        if(active(stone) && events?.watched.has(stone)){
+          const locks=events.touching.get(stone)??new Map();
+          locks.set(player,player.r+(stone.radius??stone.r));
+          events.touching.set(stone,locks);
+          events.contact(stone,player);
+        }
       }
       continue;
     }
@@ -1583,7 +1596,7 @@ function programs(owned,others={}, {budgetPerSecond=120,handle}={}) {
           if(handle){
             const key=request.type==='create'?request.as:undefined;
             if(key!==undefined && (typeof key!=='string'||!key.startsWith('$')||key.length<2||aliases.has(key)))throw Error('本次造物别名无效或已占用');
-            const result=handle({request,host,owner,caster,body,payer,tick,contact:!!hit && target===hit.target,
+            const result=handle({request,host,owner,caster,body,payer,tick,hit,contact:!!hit && target===hit.target,
               canPay:(mine.has(source)||fused(payer))&&alive(payer,tick),
               canRelease:(mine.has(target)||fused(body))&&alive(body,tick),
               mass:body&&(fused(body)?world[target]?.mass:body.mass)});
@@ -1712,7 +1725,7 @@ globalThis.ArcaneMatch = (() => {
 })();
 
 modules["balance.cjs"]=(function(){const module={exports:{}};
-// 熔心圆庭 v0.1.8。体力单位 SP 表示每帧可分配的施力份额。
+// 熔心圆庭 v0.1.9。体力单位 SP 表示每帧可分配的施力份额。
 'use strict';
 module.exports=Object.freeze({
   baseHP:42, manaMultiplier:2, damageMultiplier:2,
@@ -2046,7 +2059,7 @@ require('../engine/match.js');
 const {programs}=require('../analysis/programs.cjs');
 const {createOrb,createRock,role,release}=require('../analysis/magic-tools.cjs');
 const {fly}=require('../analysis/flight.cjs');
-const {fused,shareOf}=require('../analysis/shares.cjs');
+const {fused,shareOf,debit}=require('../analysis/shares.cjs');
 const {price}=require('./casting.cjs');
 const {rock}=require('../analysis/terrain.cjs');
 const balance=require('./balance.cjs');
@@ -2093,7 +2106,7 @@ function arena(builds,controllers){
   const moves=[{x:0,y:0},{x:0,y:0}];
   const floor=ground(balance),objects=[],events=[],frames=[],port=[];
   const watched=new WeakSet(),touching=new WeakMap();
-  const stats=players.map(()=>({casts:0,releases:0,spent:0,mpSpent:0,received:0,lava:0,failed:0}));
+  const stats=players.map(()=>({casts:0,releases:0,spent:0,mpSpent:0,received:0,direct:0,lava:0,failed:0}));
   let quiet=0,tick=0,serial=0,winner=null,stage=lava.phase(0);
   const note=(side,type,text,extra={})=>events.push({tick:tick+1,side,type,text,...extra});
   function register(body,side=-1){
@@ -2120,6 +2133,24 @@ function arena(builds,controllers){
       if(!credit)throw Error('无法兑换');
       p.hp=copy.hp;p.energy=copy.mp;
       return {type,label:req.amount+' HP → '+credit+' MP'};
+    }
+    if(type==='damage'){
+      // 命中凭据来自调度器，不能从请求里指定碰撞对象或转移付款方。
+      if(!ctx.contact || ctx.hit.kind!=='role' || !players.includes(body) || body.hp<=0)
+        throw Error('直伤只能在 onHit 中对刚命中的存活角色使用');
+      if((caster.kind!=='ice' && caster.kind!=='fire') || (req.source!==undefined && payer!==caster))
+        throw Error('直伤只能消耗命中的冰球或火球自身能量');
+      const amount=req.amount;
+      if(!Number.isFinite(amount) || amount<=0 || !Number.isSafeInteger(amount*10))
+        throw Error('直伤消耗须为 0.1 的正整数倍');
+      debit(caster,amount*10,owner);
+      const victim=players.indexOf(body);
+      const loss=Math.min(body.hp,amount*balance.damageMultiplier);
+      body.hp=Math.round((body.hp-loss)*1e10)/1e10;
+      body.hit=true;
+      stats[victim].direct+=loss;
+      return {type,kind:caster.kind,victim,loss,cost:amount,ballPaid:true,
+        point:{x:ctx.hit.x,y:ctx.hit.y}};
     }
     if(type==='release'){
       if(!canRelease)throw Error('不能释放该物体的能量');
@@ -2177,7 +2208,12 @@ function arena(builds,controllers){
       }
       stats[i].spent=Math.round((stats[i].spent+e.cost)*10)/10;
       if(!e.ballPaid)stats[i].mpSpent=Math.round((stats[i].mpSpent+e.cost)*10)/10;
-      if(e.field){
+      if(e.type==='damage'){
+        const {kind,victim,loss,cost,point}=e;
+        const element=kind==='ice'?'冰球':'火球';
+        note(i,'damage',element+'直击 −'+Number(loss.toFixed(2))+' HP',
+          {kind,victim,loss,cost,point,ballPaid:true});
+      }else if(e.field){
         const zone=floor.lay({...e.field,duration:fieldSeconds},i);
         register({...zone,get end(){return zone.until},kind:zone.kind==='ice'?'frost':'flame'});
         stats[i].releases++;
@@ -2346,7 +2382,7 @@ modules["fighters.cjs"]=(function(){const module={exports:{}};
 'use strict';
 require('../engine/world.js');
 const {distance,unit,clamp}=ArcaneWorld;
-const {fireSpeed,iceSpeed,manaMultiplier,forcePrice}=require('./balance.cjs');
+const {fireSpeed,iceSpeed,manaMultiplier,forcePrice,damageMultiplier}=require('./balance.cjs');
 const {within}=require('./lava.cjs');
 const {bounds,center,clampPoint}=require('./map.cjs');
 const speedOf=id=>id==='ice'?iceSpeed:id==='ring'?18:fireSpeed;
@@ -2357,12 +2393,12 @@ const styles=[
   {id:'orbit',name:'焰环布阵',desc:'绕目标分段铺火，穿插定点感应和直线封路。',cycle:['ring','chase','road','mine','chase']}
 ];
 const skills=[
-  {id:'chase',name:'追焰',energy:18,icon:'blast',info:'追踪对手，首次命中用最多 5 点球能推人，再伺机释放余火'},
+  {id:'chase',name:'追焰',energy:18,icon:'blast',info:'追踪对手，首次命中预留最多 5 点球能推人，其余直击'},
   {id:'wake',name:'连焰',energy:20,icon:'chain',info:'飞近后分五次释放 4 点'},
-  {id:'ice',name:'霜径',energy:12,icon:'slide',info:'在对手的行进方向铺冰'},
+  {id:'ice',name:'霜径',energy:12,icon:'slide',info:'命中用一半球能直击，余能沿路铺冰'},
   {id:'wall',name:'造岩',energy:14,icon:'stone',info:'朝对手放下一块阻挡魔法的岩石'},
   {id:'dash',name:'疾行',energy:12,icon:'dash',info:'连续 12 帧用全部体力沿选定方向施力，可在冰面急转'},
-  {id:'burst',name:'炎爆',energy:26,icon:'blast',info:'预判对手位置，直飞后引爆'},
+  {id:'burst',name:'炎爆',energy:26,icon:'blast',info:'命中用全部球能直击，飞到预判点仍未命中则铺火'},
   {id:'ring',name:'焰环',energy:20,icon:'ring',info:'接近后释放一半能量，再持续施力绕行铺火'},
   {id:'mine',name:'地雷',energy:15,icon:'mine',info:'留在脚下，敌人靠近引爆。及时离开以免受伤'},
   {id:'road',name:'火径',energy:24,icon:'road',info:'在对手前方分十二次铺出火路'},
@@ -2456,7 +2492,7 @@ function cast(id,host,foeId,self,foe,move,t0,alias='$ball'){
       }
     }
     if(id==='ice'||id==='wake'){
-      if(dist<=4.5 || tick>=eta-6)local.active=true;
+      if(id==='ice'?(dist<=1.4||tick>=eta):(dist<=4.5||tick>=eta-6))local.active=true;
       if(local.active && (!local.again || tick>=local.again)){
         local.again=tick+3;
         return emit(4);
@@ -2471,16 +2507,32 @@ function cast(id,host,foeId,self,foe,move,t0,alias='$ball'){
     if(o.vx===0 && o.vy===0 && age>6)return emit(available);
   }
   const spell={type:'create',kind:id==='ice'?'ice':'fire',source:host,energy,label,as:alias,onTick:decide,hz:20};
+  if(id==='ice'||id==='burst'){
+    spell.onHit=({hit,host:ball,self:o,myShares,local})=>{
+      if(hit.target!==foeId)return;
+      // 示例只预算这一招的初始能量，给融合进来的其他招式留出余量。
+      const units=Math.round(Math.min(energy,myShares[ball]??o.energy)*10);
+      const amount=(id==='ice'?Math.floor(units/2):units)/10;
+      if(id==='ice')local.active=true;
+      if(amount>0)return {type:'damage',target:hit.target,amount};
+    };
+  }
   if(id==='chase'){
     spell.onCreate=({host:ball})=>({type:'push',source:host,target:ball,
       direction:[goal.x-self.x,goal.y-self.y],...launch(id,energy)});
-    spell.onHit=({tick,host:ball,hit,myShares,self:o,local})=>{
+    spell.onHit=({tick,host:ball,hit,myShares,self:o,local,world})=>{
       if(hit.target!==foeId || local.struck)return;
-      const duration=Math.min(5,Math.floor(myShares[ball]??o.energy));
-      if(!duration)return;
+      const available=Math.min(energy,myShares[ball]??o.energy);
+      const duration=Math.min(5,Math.floor(available));
+      const amount=(Math.round(available*10)-duration*10)/10;
+      if(!available)return;
       local.struck=true;
       local.until=tick+duration+1;
-      return {type:'push',source:ball,target:foeId,direction:hit.direction,force:100,duration};
+      const actions=[];
+      if(amount>0)actions.push({type:'damage',target:hit.target,amount});
+      if(duration && world[foeId]?.hp>amount*damageMultiplier)
+        actions.push({type:'push',source:ball,target:foeId,direction:hit.direction,force:100,duration});
+      return actions;
     };
     spell.after=241;
     spell.onTimer=({host:ball,self:o,myShares})=>{
@@ -2605,7 +2657,7 @@ const {match}=require('./arena.cjs');
 const {fighter,styles,skills}=require('./fighters.cjs');
 
 const {width}=require('./map.cjs');
-const VERSION=8;
+const VERSION=9;
 function report(series,rounds){
   return {version:VERSION,builds:series.builds,score:series.score,rounds:rounds.map(({plans,human,commands,game})=>{
     const {actors,stats}=game.frames.at(-1);
@@ -3015,6 +3067,21 @@ function magicView(terrain){
         const x=.3*Math.sin(i*5)-2*k;
         path(c,[[x-2,i*.57],[x+1,i*.57]],null,'#b5fff6',.13);
       }
+    }else if(e.type==='damage'){
+      const ice=e.kind==='ice',colors=ice?cold:warm;
+      const r=(1.4+Math.min(2.6,Math.sqrt(e.loss)*.38))*(.55+Math.sqrt(k));
+      glow(c,0,0,r,colors[0]+'ae');
+      disk(c,0,0,r*.78,null,colors[2],.17*(1-k));
+      for(let i=0;i<(ice?6:10);i++){
+        const a=i*T/(ice?6:10),tip=r*(ice?1.24:.8+.5*seed(i));
+        path(c,[polar(a,r*.3),polar(a-.12,r*.64),polar(a,tip),polar(a+.12,r*.64)],colors[i%3]);
+      }
+      glint(c,0,0,r*.72*(1-k),'white');
+      c.font='bold 1.85px sans-serif';
+      c.lineWidth=.34;c.lineJoin='round';c.textAlign='center';
+      c.strokeStyle='#101b32';c.fillStyle=colors[2];
+      const text='−'+Number(e.loss.toFixed(1));
+      c.strokeText(text,0,3.8+k);c.fillText(text,0,3.8+k);
     }else{
       const colors=e.type==='cancel'||e.type==='merge'?cold:warm;
       glow(c,0,0,3.4,colors[1]+'aa');
@@ -3142,7 +3209,9 @@ function battleView(canvas,tags){
       const hp=p.hp/p.maxHP;
       [hp,p.energy/p.maxMP,p.maxStamina?1:pulse].forEach((v,j)=>ui.rails[j].style.transform='scaleX('+v+')');
       ui.tag.classList.toggle('danger',hp<=.25);
-      const loss=f.stats[i].received-prior.received;
+      // 冰火直伤已有碰撞点飘字，头顶只累计同期的其他损血。
+      const direct=(f.stats[i].direct??0)-(prior.direct??0);
+      const loss=f.stats[i].received-prior.received-direct;
       const text=loss>.04?'−'+Number(loss.toFixed(1)):'';
       if(ui.loss.textContent!==text)ui.loss.textContent=text;
       const event=recent.find(e=>e.side===i&&['create','exchange','push'].includes(e.type));
@@ -3281,7 +3350,7 @@ function startGame(){
   function ticks(){
     const track=$('ticks');track.replaceChildren();
     for(const e of active.game.events){
-      if(!['create','merge','cancel','impact','notice','collapse'].includes(e.type))continue;
+      if(!['create','merge','cancel','impact','damage','notice','collapse'].includes(e.type))continue;
       const mark=node('i');
       mark.style.left=(100*e.tick/Math.max(1,active.game.tick))+'%';
       mark.style.background=['#3e93d1','#e77133'][e.side]||'#8d6ec4';
@@ -3459,7 +3528,7 @@ function startGame(){
     },'confirm'));
   }
   function rules(){
-    open('对战规则 · 0.1.8');
+    open('对战规则 · 0.1.9');
     for(const text of [
       '每场两局，计时器显示已过时间。生命耗尽即败，同帧倒下算平局。每秒 60 帧，第 360 帧首次塌陷，以后每 300 帧再塌一圈，每次提前 180 帧广播。红色外环将在倒数结束时沉入岩浆，虚线内为下一圈。场地 76 × 76 格，石台半径由 34 格缩至 9 格，内庭永久保留。仅在最后一圈塌陷后连续 1800 帧双方均未掉血，判僵局平手。',
       '岩浆每帧扣 0.4 HP。冰面能凝固岩浆，地火消耗冰层。岩石中心入浆后变成可走的石桥，每 10 帧损失 1 耐久。冰或石桥能挡住普通岩浆。上一圈以外的暗红深浆仍每帧扣 0.15 HP。',
@@ -3467,6 +3536,7 @@ function startGame(){
       '头顶三条为生命、魔力、体力。每人每帧 100 点体力，和自己的造物共用。金色是施力，绿色是移动，灰色为空闲。全力施法时仍会滑行，冰上刹车更难。没有读条或冷却。',
       '施力越久耗魔越多。所有物体每帧最多靠力增速 2 格/秒，造物限速 40 格/秒。招式按钮标注建议预留的魔力。按 1 试用追焰，火球会自行修正方向，命中后可用球能低价推人。',
       '按 B 燃血，用 20 点生命换 10 点魔力。不能把魔力换成生命。燃血后至少保留 1 点生命。',
+      '火球和冰球碰到角色时，施法程序可以当场花球能直击。每点球能换 2 HP 伤害，花掉的能量不能再铺地。按 6 试全额直击的炎爆，按 3 试半额直击的霜径，按 1 试直击后推人的追焰。',
       `地火和冰面最多持续 ${fieldSeconds} 秒。地火总伤害是释放能量的 ${damageMultiplier} 倍，前 ${hotTicks} 帧释放一半，离开即停止。冰晶飞行时留下星屑，火球带焰尾。青色冲击波表示推力方向，融合球带旋转光环。`,
       '庭院中原有的石障也能挡路、拦球。可以绕到侧翼，或者花魔力推动它们。金色耐久条耗尽后，石障会破碎。',
       '地火可伤双方，离开即停。冰面让转向、刹车变难。岩石能挡路、拦球，每次撞石伤害最多等于该岩石剩余耐久。冰火相遇抵消，同类球融合后各自保留程序和能量份额。',
@@ -3478,7 +3548,7 @@ function startGame(){
     open('战斗记录');
     const f=current();
     for(const [i,s] of f.stats.entries()){
-      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
+      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中冰火直击 '+fmt(s.direct)+' HP，岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
     }
     panel.append(node('p',live()?'本局结束后可以定位回放。':'选择任一记录回看当时的场面。'));
     for(const e of active.game.events.slice(0,f.count).reverse()){
@@ -3490,7 +3560,7 @@ function startGame(){
   }
   function exportReport(){
     const report=replay.report(series,rounds);
-    const link=node('a');link.download='Arcane-Compiler-0.1.8-'+Date.now()+'.json';
+    const link=node('a');link.download='Arcane-Compiler-0.1.9-'+Date.now()+'.json';
     link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   }
@@ -3501,8 +3571,8 @@ function startGame(){
     try{
       if(file.size>1024*1024)throw Error('请使用游戏保存的战报');
       const data=JSON.parse(await file.text());
-      if([1,2,3,4,5,6,7].includes(data?.version)){
-        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7'][data.version];
+      if([1,2,3,4,5,6,7,8].includes(data?.version)){
+        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7','0.1.8'][data.version];
         open('这是 '+old+' 版战报');
         const link=node('a','打开旧版游戏');
         link.href='arcane/game/archive/'+old+'.html';link.target='_blank';link.rel='noopener';

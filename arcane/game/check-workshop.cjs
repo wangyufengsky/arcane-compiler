@@ -4,11 +4,13 @@ const path=require('node:path');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const {chromium}=require('playwright-core');
+const {createCanvas,loadImage}=require('@napi-rs/canvas');
+const webkit=process.argv.includes('--webkit');
+const engine=require('playwright-core')[webkit?'webkit':'chromium'];
 const {clips}=require('./stage/assets.cjs').sounds[1];
 const {html,preview}=require('../workspace/training/preview.cjs');
 async function check(){
-  const b=await chromium.launch();
+  const b=await engine.launch();
   const tmp=fs.mkdtempDisposableSync(path.join(require('node:os').tmpdir(),'arcane-workshop-'));
   try{
     const p=await b.newPage({offline:true,viewport:{width:1440,height:900}});
@@ -31,11 +33,26 @@ async function check(){
     const capture=async name=>{
       if(process.env.ARCANE_CHECK_DIR)await p.screenshot({path:path.join(process.env.ARCANE_CHECK_DIR,name+'.png')});
     };
-    const pixel=(s='#screen')=>p.locator(s).evaluate(canvas=>{
-      const d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-      let a=0;for(let i=0;i<d.length;i+=43)a=Math.imul(a^d[i],16777619);
-      return a;
-    });
+    const readFrame=async(selector='#screen')=>{
+      const png=await p.locator(selector).evaluate(canvas=>canvas.toDataURL());
+      const image=await loadImage(Buffer.from(png.split(',')[1],'base64'));
+      const {width,height}=image,c=createCanvas(width,height).getContext('2d');
+      c.drawImage(image,0,0);
+      return {selector,width,height,data:c.getImageData(0,0,width,height).data};
+    };
+    // 比较全画面。WebKit 的渐变合成偶有一个色阶的舍入差，只容许极少量通道出现这种差异。
+    async function compare(ref,same=true){
+      const frame=await readFrame(ref.selector);
+      assert.deepEqual([frame.width,frame.height],[ref.width,ref.height]);
+      let changes=0,max=0;
+      for(let i=0;i<frame.data.length;i++){
+        const delta=Math.abs(frame.data[i]-ref.data[i]);
+        if(delta){changes++;max=Math.max(max,delta)}
+      }
+      const equal=changes===0||(webkit&&max===1&&changes<=64);
+      assert.equal(equal,same,ref.selector+' 不同通道数 '+changes+'，最大色差 '+max);
+      return frame;
+    }
     const download=async s=>{
       const [d]=await Promise.all([p.waitForEvent('download'),click(s)]);
       return JSON.parse(fs.readFileSync(await d.path(),'utf8'));
@@ -43,11 +60,11 @@ async function check(){
     const seek=n=>change('#time',n);
     await p.goto(url);await p.waitForSelector('#hp0');
     assert.equal(await p.inputValue('#time'),'44');
-    const original=await pixel();
+    const original=await readFrame();
     await seek(60);await capture('preview');await seek(44);
-    await click('#cutin');assert.notEqual(await pixel(),original);
+    await click('#cutin');await compare(original,false);
     await click('#cutin');await seek(1584);await capture('collapse');
-    await seek(44);assert.equal(await pixel(),original);
+    await seek(44);await compare(original);
     assert.deepEqual(await p.evaluate(()=>window.heard),[]);
     await click('#workshop');
     await p.selectOption('#fx-label','焰环');await change('#fx-scrub',53);
@@ -63,9 +80,20 @@ async function check(){
     await change('#fx-tint-1','#fc2792');await change('#fx-count-1',32);
     await p.locator('.lanes button').last().click();
     assert.equal(await p.inputValue('#fx-scrub'),'98');
-    const impact=await pixel('.studioScene canvas');
-    await change('#fx-scrub',47);assert.notEqual(await pixel('.studioScene canvas'),impact);
-    await change('#fx-scrub',98);assert.equal(await pixel('.studioScene canvas'),impact);
+    const impact=await readFrame('.studioScene canvas');
+    // 命中样片里两人均未离开出生点。检查头发颜色，防止复用临时画布把两人绘成同一角色。
+    const hair=(cx,match)=>{
+      let n=0;
+      for(let y=165;y<252;y++)for(let x=cx-60;x<cx+60;x++){
+        const i=(y*impact.width+x)*4,d=impact.data;
+        if(match(d[i],d[i+1],d[i+2]))n++;
+      }
+      return n;
+    };
+    assert.ok(hair(190,(r,g,b)=>r>155&&b>200&&b-r>15&&g>160)>1000,'左侧应为银发星弦');
+    assert.ok(hair(810,(r,g,b)=>r>140&&g<80&&r-b>35)>500,'右侧应为红发烬羽');
+    await change('#fx-scrub',47);await compare(impact,false);
+    await change('#fx-scrub',98);await compare(impact);
     await p.locator('.palette').evaluate(e=>e.scrollTop=0);
     await change('#fx-scrub',43);await capture('workshop');
     await click('details summary');
@@ -82,15 +110,15 @@ async function check(){
     await p.fill('#fx-json',JSON.stringify(book));await click('#importFx');
     await click('#saveFx');
     assert.equal(await p.inputValue('#time'),'44');
-    const edited=await pixel();assert.notEqual(edited,original);
+    const edited=await compare(original,false);
     const report=await download('#export');
     assert.deepEqual(report.appearance.books[0],book);
-    await p.reload();await p.waitForSelector('#hp0');assert.equal(await pixel(),edited);
+    await p.reload();await p.waitForSelector('#hp0');await compare(edited);
     await click('#workshop');await p.selectOption('#fx-label','焰环');await click('#resetFx');await click('#saveFx');
-    assert.equal(await pixel(),original);
+    await compare(original);
     await p.setInputFiles('#file',{name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(report))});
     await p.waitForFunction(()=>document.querySelector('#playText').textContent==='暂停');
-    await seek(44);assert.equal(await pixel(),edited);
+    await seek(44);await compare(edited);
     await click('#workshop');
     await p.getByLabel('自定义技能名').fill('月轮');await click('#addSkill');
     await p.selectOption('#fx-kind','ice');await change('#fx-scrub',50);
@@ -104,8 +132,8 @@ async function check(){
     }
     await p.selectOption('#fx-label','月轮');
     await p.selectOption('#fx-kind','blood');await change('#fx-scrub',20);
-    const blood=await pixel('.studioScene canvas');
-    await change('#fx-title','月华燃血');assert.notEqual(await pixel('.studioScene canvas'),blood);
+    const blood=await readFrame('.studioScene canvas');
+    await change('#fx-title','月华燃血');await compare(blood,false);
     await change('#fx-accent','#aabbcc');
     assert.equal(await p.inputValue('#fx-tint-0'),'#aabbcc');
     await click('details summary');
@@ -121,7 +149,7 @@ async function check(){
     assert.equal(updated['焰环'].title,'新焰环');
     assert.equal(updated['弦1'],undefined);
     await click('#close');
-    assert.equal(await pixel(),edited);
+    await compare(edited);
     await click('#setup');await p.selectOption('#skin0','5');await p.selectOption('#skin1','2');
     await click('.confirm');await seek(44);
     assert.match(await p.textContent('#left .name'),/潮汐折跃师/);
@@ -140,9 +168,9 @@ async function check(){
     fs.writeFileSync(file,html(preview({a:require('../workspace/examples/starweaver.cjs'),b:require('../workspace/examples/phoenix.cjs')})));
     await p.goto(pathToFileURL(file).href+'?tick=44');
     await p.waitForFunction(()=>document.querySelector('#seek').value==='44');
-    const shown=await pixel('canvas');
-    await click('#cuts');assert.notEqual(await pixel('canvas'),shown);
-    await click('#cuts');assert.equal(await pixel('canvas'),shown);
+    const shown=await readFrame('canvas');
+    await click('#cuts');await compare(shown,false);
+    await click('#cuts');await compare(shown);
     await click('#voice');
     await p.waitForSelector('#voice[aria-pressed=true]');
     await change('#seek',4);await click('#play');

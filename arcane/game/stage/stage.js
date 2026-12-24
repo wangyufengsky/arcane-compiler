@@ -4,7 +4,14 @@ function createStage(images){
   const {camera,stateAt}=require('./camera.cjs');
   const terrain=lavaView(true),cinema=makeCinema(images,terrain),spells=spellPainter(terrain);
   const {glow,disk,path,seed}=terrain;
-  const sprite=Mages.sprite(),players=Mages.cast.slice(0,2);
+  const players=Mages.cast.slice(0,2);
+  // WebKit 可能延后读取 drawImage 的源画布。每个场景的两名角色分别持有像素与深度缓冲，
+  // 防止后画的角色在同一帧覆盖对方，也让工坊的试放独立于后台对局。
+  const sprites=new WeakMap();
+  function sprite(c,hero,side,t,p,other,pose,size){
+    if(!sprites.has(c.canvas))sprites.set(c.canvas,[Mages.sprite(),Mages.sprite()]);
+    return sprites.get(c.canvas)[side](c,hero,side,t,p,other,pose,size);
+  }
   const empty=[{},{}];
   let lastGame,lastBooks,script;
   const cache=new WeakMap();
@@ -23,7 +30,7 @@ function createStage(images){
     const c=canvas.getContext('2d',{alpha:false});
     const cam=camera(game,f,canvas.width,canvas.height,opts.follow!==false,opts.sampleShot);
     const {W,H,dx,dy,tilt,scale:s,project}=cam;
-    const size=opts.sampleShot?.371:Math.max(.312,Math.min(.425,Math.min(W,H)/s/150));
+    const size=opts.sampleShot ? .371 : Math.max(.312,Math.min(.425,Math.min(W,H)/s/150));
     const knots=[];
     const at=(p,z=0)=>{
       const {x,y}=project(p,z);
@@ -114,11 +121,11 @@ function createStage(images){
     if(opts.tags)opts.tags(c,knots,f,cam);
     for(const q of recent)if(q.type==='damage')cinema.popup(c,q,t,cam);
     if(opts.cutin!==false){
-      const w=Math.min(W*(W>H*1.32?.34:.46),H*.61);
+      const w=Math.min(W*(W>H*1.32 ? .34 : .46),H*.61);
       for(let i=0;i<2;i++){
         const q=visible[i];if(!q)continue;
         const covered=knots.some(p=>(i?W-p.x:p.x)<w&&p.y<w*.34+H*.032);
-        cinema.cutin(c,cast[i],q,t,i?W:0,H*.033,w,opts.reduced,covered?.49:1);
+        cinema.cutin(c,cast[i],q,t,i?W:0,H*.033,w,opts.reduced,covered ? .49 : 1);
       }
     }
     return {cam,knots,visible,poses,plan};

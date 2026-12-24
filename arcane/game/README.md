@@ -12,6 +12,8 @@
 
 ![工坊试放](workshop.png)
 
+开发时用 `npm run test:browser` 在 Chromium 验收。安装 Playwright 的 WebKit 后可另跑 `npm run test:webkit`，核对双角色同帧绘制、特效拖动、声音同步和战报恢复。
+
 ## 上场和复盘
 
 - 默认观看星弦对烬羽。点「新比赛」可以分别选形象、打法和加点。开赛后形象与加点锁定。中场可以换策略，角色回满、场地清空、程序记忆清零。

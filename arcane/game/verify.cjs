@@ -4,11 +4,11 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engine=require('playwright-core')[process.argv.includes('--webkit')?'webkit':'chromium'];
 const {restore}=require('./replay.cjs');
 const {camera}=require('./stage/camera.cjs');
 async function main(){
-  const browser=await chromium.launch({headless:true});
+  const browser=await engine.launch({headless:true});
   try{
     const p=await browser.newPage({viewport:{width:1440,height:900},offline:true,reducedMotion:'reduce'});
     const errors=[];

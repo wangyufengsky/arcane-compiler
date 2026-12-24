@@ -1,5 +1,5 @@
 // 所有路径用场地坐标绘制。地表只烘焙一次，按裁判给的半径揭开石环。
-function lavaView(){
+function lavaView(enhanced=false){
   const {rings,lead}=require('./lava.cjs');
   const {width:W,center}=require('./map.cjs');
   const C=center.x,T=Math.PI*2,scale=20;
@@ -55,13 +55,13 @@ function lavaView(){
         const a=x/52,b=y/52;
         const depth=(fbm(a,b)-.5)*32+(fbm(a*3,b*3)-.5)*15+grain*9;
         const d=depth+(1-y/n)*8;
-        red=50+d;green=58+d;blue=77+d*1.07;
+        red=(enhanced?39:50)+d;green=(enhanced?49:58)+d;blue=(enhanced?73:77)+d*1.07;
       }
       pixels.data[p++]=red;pixels.data[p++]=green;pixels.data[p++]=blue;pixels.data[p++]=255;
     }
     ctx.putImageData(pixels,0,0);return ctx.canvas;
   }
-  const lava=texture(true),basalt=texture(false);
+  const lava=enhanced?null:texture(true),basalt=texture(false);
   const base=sheet(W*scale);
   base.scale(scale,scale);base.translate(C,C);
   // 扇形石块彼此错缝。岩浆底光、下沿暗面、上沿反光分层绘制。
@@ -76,7 +76,7 @@ function lavaView(){
   function slabFace(c,r,R,a,b,s){
     const t=(a+b)/2,[x,y]=polar(t,(r+R)/2);
     const stone=slab(r+.094,R-.094,a+.095/r,b-.095/r,.16+seed(s)*.2);
-    c.lineJoin='round';c.lineWidth=.12;c.strokeStyle='#ffb65f';c.stroke(stone);
+    c.lineJoin='round';c.lineWidth=.12;c.strokeStyle=enhanced?'#0f1729':'#ffb65f';c.stroke(stone);
     c.fillStyle='#1c1923';c.fill(stone);
     c.save();c.clip(stone);
     c.drawImage(basalt,-C,-C,W,W);
@@ -113,7 +113,7 @@ function lavaView(){
     path(c,[[0,-.94],[.66,0],[0,.94],[-.66,0],[0,-.94]],'#539696','#c1fff4',.08);
     path(c,[[0,-.86],[0,.74],[-.6,0]],'#8ce8da');glow(c,0,0,1.8,'#89fff436');
   }
-  disk(base,0,0,rings[0].radius,'#ed7932');
+  disk(base,0,0,rings[0].radius,enhanced?'#172033':'#ed7932');
   for(let i=0;i<rings.length-1;i++){
     const r=rings[i+1].radius,R=rings[i].radius,count=[32,28,24,20,16][i];
     for(let j=0;j<count;j++){
@@ -122,6 +122,33 @@ function lavaView(){
     }
   }
   seal(base);
+  if(enhanced){
+    base.save();
+    const bronze='#d6a76685';
+    // 星盘外圈和八方指针刻在地板上。边缘随每道塌陷重新露出。
+    for(const {radius:r} of rings.slice(0,-1)){
+      disk(base,0,0,r-.51,null,bronze,.066);
+      disk(base,0,0,r-.77,null,'#fff6ba47',.045);
+      const steps=Math.round(r/2)*8;
+      for(let i=0;i<steps;i++){
+        base.rotate(T/steps);
+        path(base,[[0,r-.6],[0,r-(i%4?1:1.32)]],null,bronze,.071);
+        if(i%8===0)path(base,[[0,r-1.7],[.35,r-1.29],[0,r-.97],[-.35,r-1.29]],'#dbc4835c');
+      }
+    }
+    for(let i=0;i<8;i++){
+      base.rotate(T/8);
+      const r=i%2?16:24;
+      path(base,[[0,8.7],[1.28,12.05],[0,r],[-1.28,12.05],[0,8.7]],'#e4c9810a','#ccb78460',.096);
+      path(base,[[0,9.4],[.86,12.2],[0,r-1]],'#ffe4a821');
+      for(let k=0;k<5;k++){
+        const a=(k+1)*T/48;
+        const A=polar(a,12.5),B=polar(a,21.4);
+        path(base,[A,B],null,'#e2c8921a',.057);
+      }
+    }
+    base.restore();
+  }
   function edge(c,r,t){
     disk(c,0,0,r+.08,null,'#122639',.46);
     disk(c,0,0,r,null,'#38ded7a8',.38);
@@ -177,13 +204,15 @@ function lavaView(){
   function paint(c,f){
     const {tick:t,stage:s}=f,r=s.radius;
     c.save();c.translate(C,C);
+    if(!enhanced){
     const x=Math.sin(t/153)*2.3,y=Math.cos(t/185)*2.7;
     c.drawImage(lava,-C-3+x,-C-3+y,W+6,W+6);
     c.save();c.globalAlpha=.29;c.translate(-x*.83,-y*.91);c.rotate(.11*Math.sin(t/317));
     c.drawImage(lava,-C-8,-C-8,W+16,W+16);c.restore();
+    }
     if(s.stage){
       const R=s.deepRadius,g=c.createRadialGradient(0,0,R-.75,0,0,R+1.3);
-      g.addColorStop(0,'#40162a00');g.addColorStop(1,'#42142ba9');c.fillStyle=g;c.fillRect(-C,-C,W,W);
+      g.addColorStop(0,'#40162a00');g.addColorStop(1,enhanced?'#44162b54':'#42142ba9');c.fillStyle=g;c.fillRect(-C-68,-C-68,W+136,W+136);
       disk(c,0,0,R,null,'#ffa44b54',.09);
     }
     for(let i=0;i<460;i++){
@@ -196,6 +225,15 @@ function lavaView(){
     const g=c.createRadialGradient(0,0,r-.2,0,0,r+3);
     g.addColorStop(0,'#ffeca0');g.addColorStop(.27,'#ff9c16ae');g.addColorStop(1,'#ff7b1000');
     disk(c,0,0,r+3,g);
+    if(enhanced){
+      disk(c,0,2.3,r,'#150e14','#de5624',.28);
+      disk(c,0,1.85,r,'#261e30','#d99046',.16);
+      for(let i=0;i<50;i++){
+        const [x,y]=polar(i*T/100,r);
+        path(c,[[x,y],[x,y+2.29]],null,i%2?'#100d20':'#c0783c',.14);
+      }
+      disk(c,0,1.1,r,'#1a1a25','#f5b05a',.11);
+    }
     disk(c,0,.74,r,'#191521','#ffab38',.14);
     disk(c,0,.42,r,'#302835','#7f5247',.12);
     c.save();disk(c,0,0,r);c.clip();c.drawImage(base.canvas,-C,-C,W,W);c.restore();
@@ -205,16 +243,24 @@ function lavaView(){
     c.restore();
   }
   function stone(c,o){
-    const {bridge:b}=o,r=b?o.bridgeRadius:o.r,h=b?.1:r*.65;
+    const {bridge:b}=o,r=b?o.bridgeRadius:o.r,h=b?.1:r*(enhanced?1.24:.65);
     c.save();c.translate(o.x,o.y);
     if(!b){
       c.save();c.translate(-.64*r,.3*r);c.scale(1.5,1.02);glow(c,0,0,r*1.36,'#040611fe');c.restore();
       disk(c,0,.27*r,r*1.08,'#08091395',null,0,r*.87);
     }
-    c.scale(1,.91);
+    c.scale(1,enhanced?.97:.91);
     const body=gradient(c,-r,0,r,0,['#171625','#0e1522','#242c3a','#3d4856','#141c2c']);
     disk(c,0,0,r,body,'#100f1b',.1);
     c.fillStyle=body;c.fillRect(-r,-h,2*r,h);
+    if(enhanced&&!b){
+      for(const q of [-.82,-.56,-.18,.2,.53,.84]){
+        const x=q*r,y=Math.sqrt(r*r-x*x);
+        path(c,[[x,y-h],[x,y-.06]],null,q<0?'#5c596b':'#070c1c',.11);
+      }
+      disk(c,0,-h*.81,r+.04,body,'#cf9d63',.12);
+      disk(c,0,-h*.67,r+.025,body,'#5f4536',.09);
+    }
     c.translate(0,-h);
     disk(c,0,0,r+.04,'#232535',b?'#ffc15a':'#233448',.16);
     c.save();disk(c,0,0,r-.06);c.clip();
@@ -222,6 +268,7 @@ function lavaView(){
     disk(c,0,0,r,gradient(c,0,-r,.2,r,['#b1c3df3c','#33446618','#17152872']));c.restore();
     disk(c,0,0,r,null,b?'#ffae42':'#8cd9e9',.12);
     disk(c,0,0,r-.09,null,b?'#ffe498':'#d2fcff',.044);
+    if(enhanced&&!b)glow(c,0,0,r*.94,'#58ccff64');
     if(r>1.15){
       disk(c,0,0,r-.32,null,'#b9eaf02b',.05);
       path(c,[[0,-.38],[.31,0],[0,.38],[-.31,0],[0,-.38]],'#222a39',b?'#ffba5b':'#97d5dc99',.055);

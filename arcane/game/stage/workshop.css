@@ -1,0 +1,64 @@
+dialog.editing{width:min(1110px,96vw);max-height:94dvh}
+.editing #dialogBody{padding:16px 22px}
+.atelier{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(327px,1fr);gap:22px;color:#c6cfdc;font-size:13px}
+.studioScene{min-width:0}
+.studioScene>canvas{width:100%;display:block;border:1px solid #cfaa6459;margin-top:13px}
+.studioHead,.sampleTime,.sampleMarks,.editRow,.editActions,.layerHead{display:flex;align-items:center;gap:12px}
+.studioHead{gap:7px;align-items:flex-end}
+.studioHead label{flex:auto;max-width:35%}
+.studioHead>input{min-width:69px;flex:1;width:90px}
+.atelier label{display:flex;gap:8px;align-items:center;flex:1;white-space:nowrap}
+.atelier :is(input,select,textarea){min-width:0;max-width:100%;line-height:1.4}
+.atelier select{max-width:140px;flex:auto}
+.atelier input[type=color]{width:100%;height:31px;border:1px solid var(--edge);padding:0 2px;background:#11192a;cursor:pointer}
+.atelier input[type=checkbox]{width:18px;height:18px}
+.atelier input[type=text]{width:100%}
+.atelier button,.editActions button:not(.confirm){border-color:#bc965955;padding:6px 11px;color:#ffe0a2;background-color:#deaf4610}
+.sampleTime{margin-top:13px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sampleTime input{flex:1}
+.sampleMarks{font-size:12px;gap:6px;margin-top:7px}
+.sampleMarks span{margin-left:auto;color:#a3acbe}
+.sampleMarks label{flex:none;gap:5px;margin-left:auto}
+.sampleMarks label select{padding:5px 9px}
+.lanes{margin-top:6px}
+.lanes button{display:flex;width:100%;margin:0;color:#cbd5ec;border:none;background:transparent;gap:9px;font-size:11px;padding:2px 0}
+.lanes button:hover{background:#ffffff09}
+.lane{flex:1;position:relative;background:#080e20;overflow:hidden;height:9px;border-radius:2px}
+.lane i{position:absolute;top:1px;bottom:1px;background:currentColor;opacity:.8;border-radius:2px}
+.lane::after{content:"";position:absolute;top:0;bottom:0;left:var(--cursor);width:2px;background:white;box-shadow:0 0 5px white}
+.layer .editRow+.editRow{margin-top:8px}
+.layer .editRow select{min-width:0;width:0}
+.sampleTime output{min-width:74px;text-align:right}
+.studioStatus{color:#dbbd83;margin-top:11px}
+.atelier details{margin-top:14px;padding-top:10px;border-top:1px solid var(--edge)}
+.atelier summary{cursor:pointer;color:#e7d5a9}
+.atelier details p{font-size:12px;margin-top:7px!important}
+.atelier textarea{width:100%;height:164px;font:12px/1.45 var(--mono);resize:vertical;color:#96e8db}
+.palette{display:flex;flex-direction:column;gap:14px;padding:0 8px 0 2px;max-height:clamp(340px,60dvh,675px);overflow-y:auto}
+.palette .editRow label:has(input[type=checkbox]){flex:0 0 auto}
+.palette .shapeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.palette .range{display:grid;grid-template-columns:66px 1fr 36px;align-items:center;flex:none}
+.palette .range b{text-align:right;color:var(--gold);font:12px var(--mono)}
+.layerHead{border-top:1px solid var(--edge);padding-top:8px;justify-content:space-between}
+.layer{padding:12px;background:#ffffff08;border:1px solid var(--edge)}
+.layer .range{margin-top:8px}
+.editActions{justify-content:flex-end;border-top:1px solid var(--edge);margin-top:15px;padding-top:12px}
+.editActions .confirm{width:auto;min-width:156px;margin-top:0}
+@media(max-width:850px){
+ .atelier{grid-template-columns:1fr;gap:10px}.palette{max-height:none;overflow:visible}
+ .studioHead{flex-wrap:wrap}.studioHead label{max-width:50%}.palette .shapeGrid select{max-width:none}
+ .editActions{position:sticky;bottom:0;background:#101829;padding:9px 0}.editing #dialogBody{padding:12px}
+ .atelier .editRow{flex-wrap:wrap;gap:6px}.atelier button{padding:6px 8px}
+}
+@media(max-width:520px){
+ .studioHead label{flex:1 0 43%}.atelier select{padding:6px}.atelier{font-size:12px}
+ .sampleMarks span{display:none}.sampleMarks{flex-wrap:wrap}.editActions .confirm{min-width:116px}
+ .palette .editRow label:has(input[type=color]){min-width:100px}
+}
+@media(max-width:600px){
+ .studioHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .studioHead label{max-width:100%;min-width:0}
+ .studioHead>input{min-width:0}
+ .studioHead select{max-width:100%;width:100%}
+ .studioHead button{justify-self:start}
+}

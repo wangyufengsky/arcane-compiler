@@ -2,15 +2,18 @@
   "name": "arcane-compiler",
   "private": true,
   "version": "0.1.9",
-  "description": "奥术编译器 · 熔心圆庭，本地二维魔法编程对战",
+  "description": "奥术编译器 · 熔心圆庭，2.5D 魔法编程对战与特效工坊",
   "scripts": {
     "build": "node arcane/game/build.cjs",
+    "build:showcase": "python3 arcane/tournament/showcase/pack.py",
+    "preview": "node arcane/workspace/training/preview.cjs",
     "test": "node --test arcane/game/*.test.cjs arcane/analysis/*.test.cjs arcane/engine/tests/*.test.cjs arcane/studio/*.test.cjs",
     "league": "node arcane/game/league.cjs",
-    "test:browser": "node arcane/game/verify.cjs && node arcane/release/verify.cjs && node arcane/web-play/verify-browser.cjs",
+    "test:browser": "node arcane/game/verify.cjs && node arcane/game/check-workshop.cjs && node arcane/release/verify.cjs && node arcane/web-play/verify-browser.cjs",
     "studio": "node arcane/studio/cli.cjs",
     "studio:watch": "node arcane/studio/cli.cjs --watch",
     "studio:demo": "node arcane/studio/cli.cjs --demo",
+    "studio:season": "node arcane/renderer/season.cjs",
     "test:studio": "node arcane/renderer/check.cjs"
   },
   "devDependencies": {

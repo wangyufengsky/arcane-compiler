@@ -6,6 +6,7 @@ const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const {restore}=require('./replay.cjs');
+const {camera}=require('./stage/camera.cjs');
 async function main(){
   const browser=await chromium.launch({headless:true});
   try{
@@ -27,7 +28,9 @@ async function main(){
     }
     const load=data=>p.setInputFiles('#file',{name:'duel.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
     await p.goto(pathToFileURL(path.resolve(__dirname,'../../index.html')).href);
-    const size=await p.locator('#screen').boundingBox();assert.ok(Math.abs(size.width-size.height)<1);
+    await p.waitForSelector('#hp0');
+    const size=await p.locator('#screen').boundingBox();
+    assert.equal(size.width,1440);assert.ok(size.height>550);
     await click('#manual');
     assert.match(await get('#dialogBody'),/不能把魔力换成生命/);
     await click('#close');
@@ -122,11 +125,18 @@ async function main(){
       await p.setViewportSize({width,height:820});await p.waitForTimeout(65);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
       const field=await p.locator('#screen').boundingBox();
-      assert.ok(Math.abs(field.width-field.height)<1);
+      assert.equal(field.width,width);assert.ok(field.height>=260);
+      for(const selector of ['header','.film','#pad']){
+        assert.ok(await p.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),selector+' overflow '+width);
+      }
       await shot('human-'+width);
     }
     const rect=await p.locator('#screen').boundingBox();
-    await p.mouse.click(rect.x+rect.width*24/76,rect.y+rect.height*31/76);
+    const replayed=restore(partial).rounds[0].game;
+    const [W,H]=await p.locator('#screen').evaluate(c=>[c.width,c.height]);
+    const cam=camera(replayed,replayed.frames.at(-1),W,H);
+    const rock=cam.project({x:24,y:31});
+    await p.mouse.click(rect.x+rect.width*rock.x/W,rect.y+rect.height*rock.y/H);
     assert.match(await get('#message'),/岩石/);
     await click('[data-skill=ring]');
     await p.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);

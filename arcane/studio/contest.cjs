@@ -42,7 +42,8 @@ function checkRoster(teams,roster,build,registry){
 function runWorker(ref, sources, mode='play', timeout=60000){
   const result=spawnSync(process.execPath,[
     '--permission','--no-addons','--disable-proto=throw','--disallow-code-generation-from-strings',
-    '--max-old-space-size=512','--allow-fs-read='+ref,'--allow-fs-read='+worker,worker
+    '--max-old-space-size=512','--allow-fs-read='+ref,'--allow-fs-read='+worker,
+    '--allow-fs-read='+require.resolve('../game/stage/effects.cjs'),worker
   ],{cwd:ref,env:{},input:JSON.stringify({sources,mode}),encoding:'utf8',timeout,killSignal:'SIGKILL',
     maxBuffer:128*1024*1024});
   if(result.error || result.status!==0){
@@ -76,6 +77,7 @@ function play({id,sources,official=false,demo=false,version:build=version,teams=
       const {name,hp}=roster[i];
       const label=official?entrants.get(teams[i]).tag:(demo?'示例 ':'选手 ')+key.toUpperCase();
       players[key]={name,hp,label,sha256:hash(sources[i])};
+      if(roster[i].effects)players[key].effects=roster[i].effects;
     }
     const meta={id,version:build,referee:refereeFor(build),node:process.version,players,demo,official,
       check:{a:check[0],b:check[1]},games:[],wins:{a:0,b:0},draws:0};

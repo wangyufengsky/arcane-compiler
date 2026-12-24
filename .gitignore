@@ -17,3 +17,4 @@ __pycache__/
 # Private submissions, staging, and local recordings
 /arcane/studio/inbox/
 /arcane/studio/output/
+/arcane/tournament/direct/*-bot.cjs

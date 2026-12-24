@@ -20,6 +20,8 @@ arcane/studio/inbox/v0.1.9-循环赛/
 
 Neon、Astra 和 DSF 的原始角色和加点已登记。Sol、氢和 Opus 首次在具名正式对战中通过自检后，各自的角色名和生命加点保存在本机 `output/.roster/`，随后可改技能与决策。匿名练习和示例赛不登记身份。
 
+完整赛程可以用 `npm run studio:season` 生成[离线放映厅](../renderer/README.md#六人循环赛放映厅)，从六人肖像进入任一组比赛。所有回放保存在本地。
+
 ## Neon 与 Astra 双人复赛
 
 把同名的两份 `bot.cjs` 分别放进本项目下方两个文件夹，保留原文件名。只放已经确认交卷的版本。
@@ -41,7 +43,8 @@ npm run studio -- --rematch "/路径一/bot.cjs" "/路径二/bot.cjs"
 - 通用路径入口为 `npm run studio -- "甲/bot.cjs" "乙/bot.cjs"`。无需固定姓名。直接调用按内容生成场次 ID，收件夹方式按子目录名标识场次。
 - `npm run studio` 扫描一次。两个文件均至少 3 秒没有修改才收件。只有一个时保持等待。`npm run studio:watch` 在前台每 3 秒检查一次，Ctrl+C 停止。无需持续运行模型。已有专用 Codex 定时任务时也可直接等它检查，定时任务只对配置的本机生效。
 - 同名场次使用独占锁。完成后不会自动覆盖，换稿需新建场次。失败会留下诊断，不反复重跑。修复环境后用 `npm run studio -- --retry` 重试收件任务。直接路径调用则在原命令末尾加 `--retry`。已复验的比赛遇到渲染失败可从记录续做。重试前请先确认错误原因。
-- `npm run studio:demo` 从两个内置单文件示例跑完整流程，样片和正式复赛分开。
+- `npm run studio:demo` 从[星弦](../workspace/examples/starweaver.cjs)和[烬羽](../workspace/examples/phoenix.cjs)跑完整流程，样片和正式复赛分开。只看练习回放可用 `npm run preview`。
+- [特效训练包](../tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)保留 0.1.9 战斗规则并加入工坊。选手仍只交 bot.cjs，外观用可选的 [effects 声明](../../docs/visuals.md)提供。主办方只将筛选后的纯数据写入参赛信息，原始战斗快照不含配色、名字映射或图层参数。
 
 ## 本机准备和验收
 
@@ -51,7 +54,7 @@ npm run studio -- --rematch "/路径一/bot.cjs" "/路径二/bot.cjs"
 
 ## 成品目录
 
-在 `arcane/studio/output/<场次>/` 查看。视频为 1280×720、30 fps、H.264、无声。交付前核对视频规格、时长和总帧数，再完整解码一次，检查通过后整体移入成品目录。
+在 `arcane/studio/output/<场次>/` 查看。视频为 1280×720、30 fps、H.264，有声音事件时附 AAC 音轨。交付前核对视频规格、时长和总帧数，再完整解码一次，检查通过后整体移入成品目录。
 
 | 文件 | 用途 |
 | --- | --- |

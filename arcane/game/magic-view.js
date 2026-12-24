@@ -1,8 +1,6 @@
-// 所有效果都由模拟帧和实际轨迹驱动，逐帧后退与直接跳转得到同一帧。
-function magicView(terrain){
+function fieldMagic(terrain){
   const {width}=require('./map.cjs');
   const {disk,glow,path,gradient,polar,seed,T}=terrain;
-  const warm=['#ff4815','#ffa322','#fff3b1'],cold=['#289dff','#47faff','#edffff'];
   function glint(c,x,y,r,color){
     path(c,[[x,y-r],[x+.15*r,y-.13*r],[x+.72*r,y],[x+.15*r,y+.13*r],
       [x,y+r],[x-.15*r,y+.13*r],[x-.72*r,y],[x-.15*r,y-.13*r]],color);
@@ -57,6 +55,13 @@ function magicView(terrain){
     if(age<14)disk(c,0,0,r*(.2+.8*age/14),null,'#ffffffbd',.16*(1-age/14));
     c.restore();
   }
+  return {width,zone,glint,flame};
+}
+// 所有效果都由模拟帧和实际轨迹驱动，逐帧后退与直接跳转得到同一帧。
+function magicView(terrain){
+  const {disk,glow,path,polar,seed,T}=terrain;
+  const {width,zone,glint,flame}=fieldMagic(terrain);
+  const warm=['#ff4815','#ffa322','#fff3b1'],cold=['#289dff','#47faff','#edffff'];
   // 追踪同一视觉 ID。遇到出生、合并或消失就截断尾迹。
   function trail(c,o,frames,t,layer,ice,rock){
     const pts=[o],f=Math.floor(t);

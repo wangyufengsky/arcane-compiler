@@ -82,7 +82,7 @@ function main(args){
     (official&&!paths.length))throw Error('用法 npm run studio -- [--rematch] [甲.cjs 乙.cjs] 或 npm run studio:watch / studio:demo');
   const options={out:path.join(home,'output'),retry:flags.includes('--retry')};
   if(demo||paths.length){
-    const sources=demo?['direct','stamina'].map(n=>read(path.join(home,'../workspace/examples',n+'.cjs'))):paths.map(read);
+    const sources=demo?['starweaver','phoenix'].map(n=>read(path.join(home,'../workspace/examples',n+'.cjs'))):paths.map(read);
     const result=produce(ticket({sources,official,demo}),options);
     if(result.status==='blocked')throw Error(result.error+' · 修复后加 --retry');
     console.log(JSON.stringify(result));return;

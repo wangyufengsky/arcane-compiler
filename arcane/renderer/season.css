@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{background-size:cover;background-position:center;background-attachment:fixed;font-family:"PingFang SC","Microsoft Yahei",sans-serif}
+[hidden]{display:none!important}
+main{box-shadow:0 10px 60px #000b;width:min(100vw,149vh,1600px)}
+.seasonBar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 16px;background:linear-gradient(120deg,#121c35,#171321);border-bottom:1px solid #a49c7547}
+.seasonBar strong{font-family:"Songti SC",serif;font-size:21px}
+.seasonBar button,#season button{color:#ffe2a8;border:1px solid #bea36d59;background:#151829c4;transition:background .14s,border-color .14s}
+#season{width:min(1196px,95vw);margin:34px auto 40px}
+#season header,.listTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#season header small{display:block;letter-spacing:3px;color:#f9d387;font-size:12px;font-family:Georgia,"Songti SC",serif;font-weight:bold}
+#season h1,#season h2,#season strong{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:900}
+#season h1{font-size:clamp(30px,4vw,51px);letter-spacing:.08em;margin:6px 0;color:#ffefd3}
+#season h1 span{font-size:.53em;letter-spacing:.08em;color:#f1c476;margin-left:16px;padding-left:18px;border-left:1px solid #f1c4769c}
+#season p{margin:0;font-size:14px;color:#b8c4dc}
+#season button:hover,.seasonBar button:hover,#season button[aria-pressed=true]{border-color:#ffe196;background:#43302c}
+#season button:focus-visible{outline:3px solid #7ce9ff}
+#heroes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:27px 0}
+#heroes button{position:relative;padding:0;overflow:hidden;border-radius:4px;text-align:left}
+#heroes canvas{aspect-ratio:1.22;height:auto;object-fit:cover;transition:transform .25s}
+#heroes button:hover canvas{transform:scale(1.04)}
+#heroes strong{display:block;color:white;margin:11px 11px 6px;font-size:clamp(14px,1.5vw,21px)}
+#heroes span{position:absolute;top:8px;left:0;background:#0b1023dc;padding:4px 12px;font:700 13px Georgia,"Songti SC",serif;border-left:2px solid #efcb82}
+.listTitle{margin:8px 0 13px;min-height:38px}
+#season h2{font-size:22px;margin:0;letter-spacing:.08em}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 16px}
+#season .duel{padding:0;display:flex;align-items:center;border-radius:3px;overflow:hidden}
+.duel canvas{width:15%;height:72px;object-fit:cover}
+.duel canvas:first-child{border-right:2px solid #50d9ff}
+.duel canvas:last-child{border-left:2px solid #ff9256}
+.duel[aria-busy=true]{opacity:.5}
+.matchInfo{flex:1;min-width:0}
+.matchInfo small{font-size:12px;color:#9daac1;display:block;margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:5px;font-size:18px;color:#fff;text-shadow:0 2px 3px #0008}
+.pair b:first-child{text-align:right;color:#acf0ff}
+.pair b:last-child{text-align:left;color:#ffccaa}
+.pair em{font:bold italic 17px/1.2 Georgia,serif;color:#f3d49a}
+#season #status{margin-top:12px;color:#ffdda3}
+@media(max-width:960px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #heroes{gap:7px}
+ #heroes strong{margin:8px 6px}
+}
+@media(max-width:640px){
+ #season{width:93vw;margin:20px auto}#season header{position:relative}
+ #season header small{letter-spacing:1px;font-size:10px}
+ #season p{font-size:11px}#season h1 span{padding-left:9px;margin-left:7px}
+ #season #reveal{position:absolute;right:0;top:20px;font-size:12px;padding:7px}
+ #heroes{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 6px}
+ #heroes span{font-size:11px;padding:3px 6px}
+ #season h2{font-size:18px}#cards{grid-template-columns:1fr}
+ .seasonBar{padding:8px 4px}.seasonBar button,nav button,nav select{font-size:12px;padding:6px}
+ .seasonBar strong{font-size:14px;text-align:center}
+ .listTitle{margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){#heroes canvas,#season button{transition:none}#heroes button:hover canvas{transform:none}}

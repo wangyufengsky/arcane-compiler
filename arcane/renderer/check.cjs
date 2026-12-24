@@ -6,7 +6,8 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {execFileSync} = require('node:child_process');
 const {chromium} = require('playwright-core');
-const {chromiumPath} = require('./studio.cjs');
+const {chromiumPath,load} = require('./studio.cjs');
+const {combine,seasonHtml} = require('./season.cjs');
 const {match} = require('../game/arena.cjs');
 
 async function check(dir) {
@@ -43,6 +44,7 @@ async function check(dir) {
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(html).href);
     assert.equal(await page.evaluate(()=>window.injected),undefined);
+    await page.waitForFunction(()=>document.getElementById('time').textContent.includes('帧'));
     await page.click('#forward');
     assert.equal(await page.inputValue('#seek'),'1');
     await page.click('#back');
@@ -57,6 +59,19 @@ async function check(dir) {
     await page.locator('#seek').press('End');
     assert.equal(await page.inputValue('#seek'),String(g.tick));
     await page.click('#result');
+    const season=path.join(dir,'test-season.html');
+    fs.writeFileSync(season,seasonHtml(combine([load(dir)])));
+    await page.goto(pathToFileURL(season).href);
+    await page.waitForSelector('#cards button');
+    assert.equal(await page.evaluate(()=>window.injected),undefined);
+    await page.click('#reveal');
+    assert.equal(await page.textContent('.pair em'),'0 ∶ 0');
+    await page.click('#cards button');await page.waitForSelector('#lobby');
+    await page.click('#second');
+    assert.equal(await page.inputValue('#seek'),'0');
+    assert.equal(await page.isVisible('#moment'),false);
+    await page.keyboard.press('Escape');
+    assert.ok(await page.isVisible('#heroes'));
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
   meta.wins.a=1;

@@ -1,5 +1,7 @@
 # 选手包 · 1v1
 
+需要 AI 同时设计特效时，请使用[特效训练包](../tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)中的题目。有 [JSON 字段表](../../docs/visuals.md)和[单文件示例](examples/starweaver.cjs)。战斗仍用 0.1.9 裁判。
+
 第一阶段从[完整提示词](PROMPT.txt)开始。可选的[训练自检](training/README.md)和[单文件交卷格式](submission/README.md)已经就绪。
 
 你将用同一名角色与不同选手一对一交手。请把开发时间用在分配属性、编写技能、测试和优化战斗 Bot 上。主办方负责形象。技能数量不限，首次提交后加点锁定，中场可以继续改进技能。

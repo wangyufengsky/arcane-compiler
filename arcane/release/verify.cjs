@@ -69,6 +69,8 @@ async function main(){
     }
     await page.setViewportSize({width:1280,height:800});
     await click('old');
+    await page.locator('#hp0').waitFor();
+    await page.locator('#manual').click();
     await page.locator('.sunLink').click();
     assert.ok(await el('canvas').isVisible());
     assert.deepEqual(errors,[]);

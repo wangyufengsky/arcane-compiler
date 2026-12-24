@@ -7,6 +7,17 @@ const {ticket,produce,files}=require('./producer.cjs');
 const {scan,collect,roundRobin}=require('./cli.cjs');
 const {facts}=require('./report.cjs');
 const examples=['triggers','stamina'].map(n=>fs.readFileSync(path.join(__dirname,'../workspace/examples',n+'.cjs'),'utf8'));
+test('同一份 Bot 增删表现声明，冻结裁判的两局事件和每一帧逐字节一致',()=>rules(ref=>{
+  const sources=['starweaver','phoenix'].map(n=>fs.readFileSync(path.join(__dirname,'../workspace/examples',n+'.cjs'),'utf8'));
+  for(const pair of [sources,sources.slice().reverse()]){
+    const styled=runWorker(ref,pair);
+    const plain=runWorker(ref,pair.map(s=>s+'\ndelete module.exports.effects;'));
+    assert.ok(styled.roster.every(p=>Object.keys(p.effects).length===2));
+    assert.ok(plain.roster.every(p=>!p.effects));
+    assert.equal(hash(JSON.stringify(styled.game)),hash(JSON.stringify(plain.game)));
+    assert.deepEqual(styled.game.events.filter(e=>e.type==='error'),[]);
+  }
+}));
 function storage(t){
   const tmp=fs.mkdtempDisposableSync(path.join(os.tmpdir(),'arcane-pair-'));
   t.after(()=>tmp.remove());

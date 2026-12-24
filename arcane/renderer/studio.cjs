@@ -4,6 +4,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const {spawn} = require('node:child_process');
 const {promisify} = require('node:util');
+const stage = require('../game/stage/assets.cjs');
+const {cleanBook} = require('../game/stage/effects.cjs');
+const {soundtrack} = require('./soundtrack.cjs');
 const {bundle} = require('../release/build.cjs');
 
 // 优先使用显式路径或 Playwright 自带版本。Mac 上也可复用已安装的 headless shell。
@@ -38,27 +41,29 @@ function load(directory) {
   const players = {};
   for (const id of ['a','b']) {
     const {name,label} = meta.players[id];
-    players[id] = {name,label};
+    players[id] = {name,label,effects:cleanBook(meta.players[id].effects)};
   }
   const rounds = meta.games.map(({order,victor})=>({order,victor}));
   return {meta:{players,games:rounds,wins,draws:meta.draws,version:meta.version},games};
 }
 
-function viewerCode() {
-  return bundle(['../web-play/art.js','../game/map.cjs','../game/lava.cjs',
-    '../game/lava-view.js','../game/magic-view.js','../renderer/viewer.js'])+'\n})();';
+function viewerCode(season=false) {
+  return bundle(['../game/map.cjs','../game/lava.cjs','../game/lava-view.js','../game/magic-view.js',
+    ...stage.files,...(season?['../renderer/season.js']:[]),'../renderer/viewer.js'])+'\n})();';
 }
 
-function replay(data,code) {
+function viewerTemplate(code=viewerCode()) {
   const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
-  return read('page.html').replace('/* viewer */',()=>code)
-    .replace('<!-- data -->',()=>JSON.stringify(data).replaceAll('<','\\u003c'));
+  return read('page.html').replace('/* viewer */',()=>stage.embed(code));
+}
+function replay(data,code) {
+  return viewerTemplate(code).replace('<!-- data -->',()=>JSON.stringify(data).replaceAll('<','\\u003c'));
 }
 
 // 只编译仓库内的绘制模块，选手名和裁判快照始终以数据形式传入。
-function recording(data,code) {
+async function recording(data,code) {
   const {createCanvas,Path2D} = require('@napi-rs/canvas');
-  const film = {data, canvas:createCanvas(1280,720)};
+  const film = {data,images:await stage.images(),canvas:createCanvas(1280,720)};
   vm.runInNewContext(code,{arcaneRecording:film,Path2D,
     document:{createElement:()=>createCanvas(1,1)}},{filename:'arcane-viewer.js'});
   return film;
@@ -66,9 +71,10 @@ function recording(data,code) {
 
 async function encode(film,dir,games) {
   const fps = process.env.ARCANE_RENDER_TEST==='1' ? 5 : 30;
+  const track=soundtrack(film.data,fps,dir);
   const ff = spawn(process.env.ARCANE_FFMPEG || 'ffmpeg',[
     '-hide_banner','-loglevel','error','-nostdin','-f','image2pipe','-framerate',String(fps),
-    '-vcodec','mjpeg','-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','16',
+    '-vcodec','mjpeg','-i','pipe:0',...(track||['-an']),'-c:v','libx264','-preset','veryfast','-crf','16',
     '-pix_fmt','yuv420p','-movflags','+faststart',path.join(dir,'match.mp4')
   ],{stdio:['pipe','ignore','inherit']});
   let failure;
@@ -108,7 +114,7 @@ async function render(directory) {
     const code = viewerCode();
     const html = path.join(dir,'replay.html');
     fs.writeFileSync(html,replay(data,code));
-    const film = recording(data,code);
+    const film = await recording(data,code);
     fs.writeFileSync(path.join(dir,'preview.png'),film.canvas.toBuffer('image/png'));
     await encode(film,dir,data.games);
     for (const file of ['replay.html','preview.png','match.mp4'])
@@ -117,4 +123,4 @@ async function render(directory) {
     fs.rmSync(dir,{recursive:true,force:true});
   }
 }
-module.exports = {render,chromiumPath};
+module.exports = {render,chromiumPath,load,viewerTemplate,replay,recording,viewerCode};

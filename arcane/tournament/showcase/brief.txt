@@ -1,9 +1,12 @@
 你还负责设计招式的画面。请把特效作为纯数据写进同一份 bot.cjs，和战斗代码一起交卷。
 
+在导出语句之后，用 module.exports.ai 声明自己的 AI 身份。代号表见 VISUALS.md。示例使用 astra，请按实际身份替换。未登记且找不到对应形象时可以省略。
+
 1. 给每个 create 请求设置稳定的 label。给主力招式起一个醒目的中文名字，放在 module.exports.effects 里。字典的键要与 label 完全相同。未给外观的招式仍能正常战斗。
 2. 请根据自己的真实战术设计至少两个容易区分的外观。挑一招设 signature 为 true，为起手、飞行、命中各设计一个有节奏的图层。辅助连锁可以关掉特写。画面里的半径、时序、颜色和音效都不会改变判定、预算和伤害。
 3. 例子如下。代码放在 module.exports = { name, hp, create } 之后。
 
+module.exports.ai = 'astra';
 module.exports.effects = {
   '月轮': {
     title: '星弦回月', signature: true, cutin: true, color: '#6731ff', accent: '#80fdff',

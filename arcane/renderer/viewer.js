@@ -10,10 +10,14 @@ const {portrait,letter,team:colors,serif}=stage.cinema;
 const board=document.createElement('canvas');
 board.width=1280;board.height=584;
 const views=meta.games.map(({order})=>{
-  const sides=order.map(key=>players[key]);
-  return {sides,books:sides.map(p=>p.effects||{}),cast:sides.map((p,k)=>({
-    ...Mages.pick(p,order[k]==='a'?0:1),name:p.name
-  }))};
+  // 未登记的选手用原始 A/B 编号兜底，换边不会交换模型。
+  const cast=order.map(key=>Mages.pick(players[key],key==='a'?0:1));
+  const sides=order.map((key,i)=>{
+    const p=players[key],h=cast[i];
+    return h.ai&&h.name!==p.name&&h.name!==p.label?{...p,label:p.label+' · '+h.name}:p;
+  });
+  const description=sides.map(p=>p.name+'（'+p.label+'）').join(' 对战 ');
+  return {sides,description,books:sides.map(p=>p.effects||{}),cast:cast.map((h,i)=>({...h,name:sides[i].name}))};
 });
 const white='#f6fbff',pale='#b8cde1',gold='#ffda88',mint='#73edcd';
 const fmt = n => Number(n.toFixed(1));
@@ -139,6 +143,7 @@ function card(kind){
   }
   const order=meta.games[0].order;
   center(intro?'VS':order.map(id=>end?wins[id]:Number(meta.games[0].victor===id)).join(' ∶ '),323,48,white,176);
+  if(end)center('角色美术    /    Meow AI Arena  ·  回旋镖大作战      美术和制作  喵了个猫了个咪了个猫      形象设计参考  小叶子XIYZ',673,15,pale);
   const result=wins.a===wins.b?'双方战平':players[wins.a>wins.b?'a':'b'].name+' 赢得比赛';
   center(intro?'首局   /   双局换边赛':end?result+'     ·     '+meta.draws+' 局平局':outcome(0)+'     ·     下一局双方换边',608,24,gold);
 }
@@ -167,8 +172,9 @@ el('cuts').onclick=()=>{
   el('cuts').setAttribute('aria-pressed',views[0].cutin);
   seek(index,cursor);
 };
-let index=0, cursor=0, playing=false, lastTime=0, raf;
+let index=-1, cursor=0, playing=false, lastTime=0, raf;
 function seek(i,t,kind) {
+  if(i!==index)screenCanvas.setAttribute('aria-label','第 '+(i+1)+' 局 · '+views[i].description);
   index=i;
   cursor=Math.max(0,Math.min(t,games[i].tick));
   const tick=Math.floor(cursor);
@@ -215,6 +221,7 @@ return {pause,seek,dispose(){pause();voices.dispose()}};
 }
 if(film)projectMatch(createStage(film.images),film.data);
 else stageArt().then(images=>{
+  document.querySelector('.credits pre').textContent=Mages.credits;
   const data=JSON.parse(el('data').textContent);
   const stage=createStage(images);
   if(el('season'))seasonView(images,stage,data);

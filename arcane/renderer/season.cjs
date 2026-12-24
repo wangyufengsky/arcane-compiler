@@ -12,9 +12,9 @@ function combine(duels){
     if(version&&meta.version!==version)throw Error('不能合并不同版本的比赛');
     version=meta.version;
     const ids=['a','b'].map(k=>{
-      const {name,label}=meta.players[k];
-      if(!name||!label||roster.has(label)&&roster.get(label).name!==name)throw Error('赛程中的角色信息不一致');
-      if(!roster.has(label))roster.set(label,{id:roster.size,name,label});
+      const {name,label,ai}=meta.players[k];
+      if(!name||!label||roster.has(label)&&(roster.get(label).name!==name||roster.get(label).ai!==ai))throw Error('赛程中的角色信息不一致');
+      if(!roster.has(label))roster.set(label,{id:roster.size,name,label,...(ai?{ai}:{})});
       return roster.get(label).id;
     });
     const key=ids.slice().sort((a,b)=>a-b).join('-');

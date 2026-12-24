@@ -4,7 +4,7 @@ function makeVoices(){
   const {selectSounds}=require('./effects.cjs');
   let context,ready,buffers,enabled=false,last=null,previous=-1,limits={};
   function has(hero,title){
-    return hero.name==='星弦'&&Object.hasOwn(bank[1].clips,title);
+    return hero.ai==='astra'&&Object.hasOwn(bank[1].clips,title);
   }
   function stop(){
     for(const source of live)source.stop();

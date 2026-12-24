@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const {declared} = require('../game/stage/identities.cjs');
 const {cleanBook} = require('../game/stage/effects.cjs');
 const {match} = require(path.resolve('game/arena.cjs'));
 const {validate,controller,train} = require(path.resolve('workspace/training/check.cjs'));
@@ -22,7 +23,8 @@ function run({sources,mode}) {
   const roster=players.map(entry=>{
     const {name,hp}=entry;
     const effects=cleanBook(Object.getOwnPropertyDescriptor(entry,'effects')?.value);
-    return Object.keys(effects).length?{name,hp,effects}:{name,hp};
+    const ai=declared(entry);
+    return {name,hp,...(ai?{ai}:{}),...(Object.keys(effects).length?{effects}:{})};
   });
   if(mode==='check')return {roster,check:players.map(p=>train(p).rows)};
   const game=match(roster.map(p=>p.hp)).begin(players.map(controller));

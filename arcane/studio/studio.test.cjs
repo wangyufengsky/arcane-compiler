@@ -11,9 +11,10 @@ test('同一份 Bot 增删表现声明，冻结裁判的两局事件和每一帧
   const sources=['starweaver','phoenix'].map(n=>fs.readFileSync(path.join(__dirname,'../workspace/examples',n+'.cjs'),'utf8'));
   for(const pair of [sources,sources.slice().reverse()]){
     const styled=runWorker(ref,pair);
-    const plain=runWorker(ref,pair.map(s=>s+'\ndelete module.exports.effects;'));
+    const plain=runWorker(ref,pair.map(s=>s+'\ndelete module.exports.effects; delete module.exports.ai;'));
     assert.ok(styled.roster.every(p=>Object.keys(p.effects).length===2));
-    assert.ok(plain.roster.every(p=>!p.effects));
+    assert.deepEqual(styled.roster.map(r=>r.ai),pair===sources?['astra','opus']:['opus','astra']);
+    assert.ok(plain.roster.every(p=>!p.effects&&!p.ai));
     assert.equal(hash(JSON.stringify(styled.game)),hash(JSON.stringify(plain.game)));
     assert.deepEqual(styled.game.events.filter(e=>e.type==='error'),[]);
   }
@@ -69,7 +70,7 @@ test('指定版本使用各自的裁判，新版收件可按身份安排 DSF 的
 });
 test('Sol 和氢分别登记，首次自检后锁定角色名和加点，支持原角色更新战术',t=>{
   const {folder,out}=storage(t);
-  fs.writeFileSync(path.join(folder,'氢.cjs'),examples[1]);
+  fs.writeFileSync(path.join(folder,'氢.cjs'),examples[1]+"\nmodule.exports.ai='opus';");
   fs.mkdirSync(path.join(folder,'Sol'));
   fs.writeFileSync(path.join(folder,'Sol/bot.cjs'),examples[0]);
   const job=collect(folder,0);
@@ -79,6 +80,7 @@ test('Sol 和氢分别登记，首次自检后锁定角色名和加点，支持�
   const registry=path.join(out,'.roster');
   const meta=play(job,path.join(out,'results'),registry);
   assert.deepEqual([meta.players.a.label,meta.players.b.label],['Sol','氢']);
+  assert.deepEqual([meta.players.a.ai,meta.players.b.ai],['sol','gemini_s']);
   assert.deepEqual(meta.games.map(g=>g.order),[['a','b'],['b','a']]);
   const roster=[meta.players.a,meta.players.b].map(({name,hp})=>({name,hp}));
   assert.doesNotThrow(()=>checkRoster(job.teams,roster,job.version,registry));

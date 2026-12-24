@@ -1,7 +1,7 @@
-// 星弦 · 转向的冰轮和直射的雷矢。把本文件作为一份独立交卷即可。
+// Astra · 转向的冰轮和直射的雷矢。把本文件作为一份独立交卷即可。
 'use strict';
 module.exports={
-  name:'星弦',hp:27,
+  name:'Astra',ai:'astra',hp:27,
   create(side){
     const me=side?'amber':'blue',enemy=side?'blue':'amber';
     let next=0,shots=0;

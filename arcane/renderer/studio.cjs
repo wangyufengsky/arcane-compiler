@@ -6,6 +6,7 @@ const {spawn} = require('node:child_process');
 const {promisify} = require('node:util');
 const stage = require('../game/stage/assets.cjs');
 const {cleanBook} = require('../game/stage/effects.cjs');
+const {resolve}=require('../game/stage/identities.cjs');
 const {soundtrack} = require('./soundtrack.cjs');
 const {bundle} = require('../release/build.cjs');
 
@@ -41,7 +42,8 @@ function load(directory) {
   const players = {};
   for (const id of ['a','b']) {
     const {name,label} = meta.players[id];
-    players[id] = {name,label,effects:cleanBook(meta.players[id].effects)};
+    const ai = resolve(meta.players[id]);
+    players[id] = {name,label,...(ai?{ai}:{}),effects:cleanBook(meta.players[id].effects)};
   }
   const rounds = meta.games.map(({order,victor})=>({order,victor}));
   return {meta:{players,games:rounds,wins,draws:meta.draws,version:meta.version},games};
@@ -64,7 +66,7 @@ function replay(data,code) {
 async function recording(data,code) {
   const {createCanvas,Path2D} = require('@napi-rs/canvas');
   const film = {data,images:await stage.images(),canvas:createCanvas(1280,720)};
-  vm.runInNewContext(code,{arcaneRecording:film,Path2D,
+  vm.runInNewContext(stage.characters(code),{arcaneRecording:film,Path2D,
     document:{createElement:()=>createCanvas(1,1)}},{filename:'arcane-viewer.js'});
   return film;
 }
@@ -75,7 +77,7 @@ async function encode(film,dir,games) {
   const ff = spawn(process.env.ARCANE_FFMPEG || 'ffmpeg',[
     '-hide_banner','-loglevel','error','-nostdin','-f','image2pipe','-framerate',String(fps),
     '-vcodec','mjpeg','-i','pipe:0',...(track||['-an']),'-c:v','libx264','-preset','veryfast','-crf','16',
-    '-pix_fmt','yuv420p','-movflags','+faststart',path.join(dir,'match.mp4')
+    '-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment='+stage.credits,path.join(dir,'match.mp4')
   ],{stdio:['pipe','ignore','inherit']});
   let failure;
   ff.stdin.on('error',err=>{ failure=err; });

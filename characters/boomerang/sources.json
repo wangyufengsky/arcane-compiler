@@ -1,0 +1,80 @@
+{
+  "astra": {
+    "tile": 0,
+    "image": "boomerang/renderer/assets/avatars/GPT_大_Astra.png",
+    "imageSha256": "692b19ed3d009ebf0d7e6d9876c00425cef1f09d9526b54c3de02bfe5667a308",
+    "modelSha256": "565a38fe0a951dad985832d2048b1a7c03fdc1d69a8e68ce245bec7d216fac3c"
+  },
+  "opus": {
+    "tile": 1,
+    "image": "boomerang/renderer/assets/avatars/Claude_大_Opus.png",
+    "imageSha256": "da64ca32b27f462672770b9c685a97baaea4683ae1a76d51579794fc91cb8711",
+    "modelSha256": "54af6b9c591df1321b3e655c30f6992111951fd21fcae1659a7526c4c50ff9f3"
+  },
+  "gemini": {
+    "tile": 2,
+    "image": "boomerang/renderer/assets/avatars/Gemini.png",
+    "imageSha256": "62c8979222de392248ee36fc21a261894be2d1abee636a8bff84b3f2042530c0",
+    "modelSha256": "245d9583b34b51254147b80c429a32c6bec6ff5029372e3e541546ce0df84bec"
+  },
+  "deepseek": {
+    "tile": 3,
+    "image": "boomerang/renderer/assets/avatars/DeepSeek.png",
+    "imageSha256": "e538dabfc62637ce410c76b0cdb06b097fc7efcfc31f5020242218b8565fda76",
+    "modelSha256": "f46235ac89f6736589171ef49012a32e80d420e824b68bcecd10cf1efc372b1e"
+  },
+  "sol": {
+    "tile": 4,
+    "image": "boomerang/renderer/assets/avatars/GPT_小_Sol.png",
+    "imageSha256": "40790f7b4659a8744839b397b7bd902c6c4abe59697316145521bf8a1f221ad1",
+    "modelSha256": "3d16733227e98cdc775f209098187c63f57933123eb9bfb59a5efe813ef3a47a"
+  },
+  "gemini_s": {
+    "tile": 5,
+    "image": "boomerang/renderer/assets/avatars/Gemini_小.png",
+    "imageSha256": "1fddb744b8a4feba474a22f45ee254f8a421fbe3e61282b5dece951445a55a18",
+    "modelSha256": "4007bc95d86e631a9676f4c6233b470112283d21447941b5e86d247d06290355"
+  },
+  "fable": {
+    "tile": 6,
+    "image": "boomerang/renderer/assets/avatars/Fable.png",
+    "imageSha256": "2ed813d1baf2b19ae745d18210120d5483329a93c8dbb9c062f048bf070d3c97",
+    "modelSha256": "a497bdeeb2aba506b5da71b8b16d10763aa1b483257b51e3338ead622b704f49"
+  },
+  "grok": {
+    "tile": 7,
+    "image": "boomerang/renderer/assets/avatars/Grok.png",
+    "imageSha256": "712122919f7f2c66b063870bfe149c212bc1ea6c0324bb6d8cd54340ea5dd26c",
+    "modelSha256": "4884e0f7eb520e5d1e24fd20953f55d5a39bc153758fc0d0cf7355a3e148b312"
+  },
+  "glm": {
+    "tile": 8,
+    "image": "boomerang/renderer/assets/avatars/GLM.png",
+    "imageSha256": "dc3bdd1019b87aacfb33c3ad128fa878e9dc680cc6b944a1a7c84261d473130c",
+    "modelSha256": "288858a0cf18bc70fcea502191af3c6684958aaec4c39d209b894e9499403698"
+  },
+  "kimi": {
+    "tile": 9,
+    "image": "boomerang/renderer/assets/avatars/Kimi.png",
+    "imageSha256": "3cbd6fd31971dc5eb8a1353397fb4ab0bd4525abd1f203fc9195061a5c3dfb5e",
+    "modelSha256": "26b57bf67649d9f5e0c4e6d5158ab06318608e6b1d406867e2f7e48c2d159408"
+  },
+  "qwen": {
+    "tile": 10,
+    "image": "boomerang/renderer/assets/avatars/Qwen_千问.png",
+    "imageSha256": "67d7190f01205764cc4582c038be0b701761262e13801adfdaad14fdb5008321",
+    "modelSha256": "95c528210c459d0a1a61db3b3fbbbbcee683e60feb46b2c11ad966d0690fa7c6"
+  },
+  "mimo": {
+    "tile": 11,
+    "image": "boomerang/renderer/assets/avatars/小米MiMo.png",
+    "imageSha256": "316abcc4e3c98bbe5acaf09efd5bf18d64803c07c196ea87235fad3cc4167586",
+    "modelSha256": "0cd248ffb3ed2f345c150d97ad1b2cf3861db5774357adf1603e4802532fe82b"
+  },
+  "doubao": {
+    "tile": 12,
+    "image": "characters/boomerang/doubao_正面.png",
+    "imageSha256": "39b35431981f70e8f0b32464ebf3f32ebd0168836a89cc0298b4e9a6704be48e",
+    "modelSha256": "fa30cd268db2ef3ae8eb6ddcf9d48aa8cbbef05d39c5466310638abb6a9abbb2"
+  }
+}

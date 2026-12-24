@@ -8,7 +8,7 @@ async function startGame(){
   const {width,height,clampPoint,steer}=require('./map.cjs');
   const stage=createStage(await stageArt());
   const {cleanBook}=require('./effects.cjs');
-  const draw=battleView($('screen'),[$('tag0'),$('tag1')],stage), names=['星弦','烬羽'];
+  const draw=battleView($('screen'),[$('tag0'),$('tag1')],stage), names=Mages.cast.slice(0,2).map(h=>h.name);
   const node=(tag,text,cls)=>{
     const n=document.createElement(tag);
     if(text!=null)n.textContent=text;
@@ -35,17 +35,33 @@ async function startGame(){
   function readPrefs(){
     try{return JSON.parse(localStorage.getItem('arcane-looks-1'))||{}}catch{return {}}
   }
-  function setLooks(prefs){
+  function setLooks(prefs,report=false){
     options.books=[0,1].map(i=>cleanBook(prefs?.books?.[i]));
-    options.cast=[0,1].map(i=>Mages.cast.find(h=>h.id===prefs?.skins?.[i])||Mages.cast[i]);
+    options.cast=[0,1].map(i=>Mages.saved(prefs?.skins?.[i],i,report));
   }
-  const looks=()=>({skins:options.cast.map(h=>h.id),books:options.books});
+  const looks=(report=false)=>({skins:options.cast.map(h=>report?h.legacy??h.id:h.id),books:options.books});
   const prefs=readPrefs();
   setLooks(prefs);
+  // 战报只存当场两人。其他 AI 的工坊配置只在本地保留，镜像对局允许两方有各自的特效。
+  const locker=new Map();
+  for(const h of Mages.cast)if(prefs.locker?.[h.id])locker.set(h.id,cleanBook(prefs.locker[h.id]));
+  function remember(){
+    options.cast.forEach((h,i)=>{if(!i||h.id!==options.cast[0].id)locker.set(h.id,options.books[i])});
+  }
+  function changeCast(cast){
+    remember();
+    options.books=cast.map((h,i)=>options.cast[i].id===h.id?options.books[i]:cleanBook(locker.get(h.id)));
+    options.cast=cast;
+    saveLooks();
+  }
   options.cutin=prefs.cutin??!options.reduced;
   $('cutin').setAttribute('aria-pressed',String(options.cutin));
   function saveLooks(){
-    try{localStorage.setItem('arcane-looks-1',JSON.stringify({...looks(),cutin:options.cutin}));return true}catch{return false}
+    remember();
+    try{
+      localStorage.setItem('arcane-looks-1',JSON.stringify({...looks(),locker:Object.fromEntries(locker),cutin:options.cutin}));
+      return true;
+    }catch{return false}
   }
   function faces(){
     options.cast.forEach((h,i)=>{
@@ -283,16 +299,19 @@ async function startGame(){
     $('modalTitle').textContent=title;panel.replaceChildren();
     modal.showModal();modal.scrollTop=0;
   }
+  let stopLineup;
   function close(resume=true){
+    if(stopLineup){stopLineup();stopLineup=null;modal.classList.remove('lineup')}
     if(modal.classList.contains('editing')){editor.dispose();modal.classList.remove('editing')}
     modal.close();
     if(resume&&wasPlaying)run(true);
   }
   function setup(half,manual){
     open(half?'中场调整':manual?'亲自上场':'新比赛');
+    modal.classList.add('lineup');
     if(half)panel.append(node('strong',active.game.winner<0?'上半场平手':names[active.game.winner]+'赢下上半场'));
     panel.append(node('p',half?'加点已锁定。下半场回满生命和魔力，你可以保留策略，也可以换一种打法。':
-      '每人有 60 点分给生命和魔力，两局加点锁定。另有固定体力 100 SP，每帧由移动和施力共用。'));
+      `每人有 ${POINTS} 点分给生命和魔力，两局加点锁定。移动和施力共用 ${maxStamina} SP。`));
     const configs=names.map((name,i)=>{
       const section=node('div',null,'config'),row=node('div'),line=node('div');
       const select=node('select'),desc=node('small');
@@ -301,14 +320,12 @@ async function startGame(){
       select.value=active.plans[i];select.id='choice'+i;
       const change=()=>{desc.textContent=styles.find(s=>s.id===select.value).desc};
       select.onchange=change;change();
-      row.append(node('strong',(i?'橙方':'蓝方')+' · '+maxStamina+' SP'),select);
-      const skin=node('select'),preview=node('canvas'),costume=node('div',null,'costume');
-      skin.id='skin'+i;skin.setAttribute('aria-label',name+'外观');
-      for(const h of Mages.cast)skin.append(new Option(h.name+(h.label===h.name?'':' · '+h.label),h.id));
-      skin.value=String(options.cast[i].id);skin.disabled=half;
-      preview.width=160;preview.height=100;
-      skin.onchange=()=>stage.cinema.portrait(preview.getContext('2d'),Mages.cast[Number(skin.value)],0,0,160,100,!!i);
-      skin.onchange();costume.append(preview,node('span','外观'),skin);
+      row.append(node('strong',manual&&!i?'手动操作':'战术'),select);
+      const skin=node('select'),costume=node('div',null,'costume');
+      skin.id='skin'+i;skin.setAttribute('aria-label',(i?'橙方':'蓝方')+' AI 选手');
+      for(const h of Mages.cast)skin.append(new Option(h.name===h.family?h.name:h.name+' · '+h.family,h.id));
+      skin.value=options.cast[i].id;skin.disabled=half;
+      costume.append(node('strong','选手'),skin);
       if(manual&&i===0){select.hidden=true;desc.textContent='你控制蓝方，用数字键或点选十个招式施法。'}
       const range=node('input'),hp=node('b'),mp=node('b');
       range.type='range';range.min=0;range.max=POINTS;range.value=series.builds[i].hp;
@@ -319,12 +336,13 @@ async function startGame(){
         range.style.setProperty('--pct',range.value/POINTS*100+'%');
       };
       range.oninput=update;update();line.append(hp,range,mp);
-      section.append(row,desc,line,costume);panel.append(section);
-      return {select,range,skin};
+      section.append(costume,row,desc,line);
+      return {select,range,skin,section};
     });
+    stopLineup=lineup({node,button,stage,options,configs,panel,half});
     panel.append(button(half?'开始下半场':'开赛',()=>{
       const plans=configs.map(c=>c.select.value);
-      if(!half){options.cast=configs.map(c=>Mages.cast[Number(c.skin.value)]);saveLooks()}
+      if(!half)changeCast(configs.map((c,i)=>Mages.saved(c.skin.value,i)));
       close(false);
       if(half)nextRound(plans,manual);
       else start(configs.map(c=>Number(c.range.value)),plans,manual);
@@ -335,7 +353,7 @@ async function startGame(){
     for(const text of [
       '每场两局，计时器显示已过时间。生命耗尽即败，同帧倒下算平局。每秒 60 帧，第 360 帧首次塌陷，以后每 300 帧再塌一圈，每次提前 180 帧广播。红色外环将在倒数结束时沉入岩浆，虚线内为下一圈。场地 76 × 76 格，石台半径由 34 格缩至 9 格，内庭永久保留。仅在最后一圈塌陷后连续 1800 帧双方均未掉血，判僵局平手。',
       '岩浆每帧扣 0.4 HP。冰面能凝固岩浆，地火消耗冰层。岩石中心入浆后变成可走的石桥，每 10 帧损失 1 耐久。冰或石桥能挡住普通岩浆。上一圈以外的暗红深浆仍每帧扣 0.15 HP。',
-      `星弦为蓝方，烬羽为橙方。基础生命 ${baseHP}，基础魔力 ${BASE}。两方速度上限为每秒 ${runSpeed} 格，恢复 ${regen} 点魔力。支持移动中连续施法。`,
+      `蓝方为 ${names[0]}，橙方为 ${names[1]}。基础生命 ${baseHP}，基础魔力 ${BASE}。两方速度上限为每秒 ${runSpeed} 格，恢复 ${regen} 点魔力。支持移动中连续施法。`,
       '头顶三条为生命、魔力、体力。每人每帧 100 点体力，和自己的造物共用。金色是施力，绿色是移动，灰色为空闲。全力施法时仍会滑行，冰上刹车更难。没有读条或冷却。',
       '施力越久耗魔越多。所有物体每帧最多靠力增速 2 格/秒，造物限速 40 格/秒。招式按钮标注建议预留的魔力。按 1 试用追焰，火球会自行修正方向，命中后可用球能低价推人。',
       '按 B 燃血，用 20 点生命换 10 点魔力。不能把魔力换成生命。燃血后至少保留 1 点生命。',
@@ -345,9 +363,12 @@ async function startGame(){
       '地火可伤双方，离开即停。冰面让转向、刹车变难。岩石能挡路、拦球，每次撞石伤害最多等于该岩石剩余耐久。冰火相遇抵消，同类球融合后各自保留程序和能量份额。',
       '点地面或按 WASD、方向键移动。按 Q 在脚下凝冰。按 4 向行进方向造岩搭桥，静止时朝向对手。按数字键或点按钮可组合施法。点地移动会绕开障碍，不会自动避开岩浆。底部可以切换自动镜头与全图镜头。空格暂停，左右键逐帧回放。',
       '「特效工坊」可以编辑法阵、弹体、命中、拖尾和图层时间。点「应用到对局」生效，保存战报时也会保留配置。想给 AI 使用，复制 Bot 代码到程序末尾，字典键要和 create 的 label 相同。',
-      '角落特写可单独关闭。点喇叭可以听到出招音效。星弦有内置招名配音，自定义招名没有对应录音时保留题字。'
+      '角落特写可单独关闭。点喇叭可以听到出招音效。Astra 使用星弦声线喊出内置招名，自定义招名没有对应录音时保留题字。'
     ])panel.append(node('p',text));
     skills.forEach((s,i)=>panel.append(node('div',((i+1)%10)+' · '+s.name+'　'+s.info)));
+    const credits=node('details',null,'credits');
+    credits.append(node('summary','角色美术 · Meow AI Arena'),node('pre',Mages.credits));
+    panel.append(credits);
     if(!training){
       const a=node('a','旧版演示','sunLink');a.href='arcane/web-play/release.html';panel.append(a);
     }
@@ -368,7 +389,7 @@ async function startGame(){
   }
   function exportReport(){
     const report=replay.report(series,rounds);
-    report.appearance=looks();
+    report.appearance=looks(true);
     const link=node('a');link.download='Arcane-Compiler-0.1.9-'+Date.now()+'.json';
     link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
@@ -390,7 +411,7 @@ async function startGame(){
         return;
       }
       const saved=replay.restore(data,input);
-      setLooks(data.appearance);
+      setLooks(data.appearance,true);
       series=saved.series;
       rounds.splice(0,rounds.length,...saved.rounds);
       const last=rounds.at(-1);

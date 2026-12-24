@@ -22,8 +22,12 @@ files['PROMPT.txt'] = prompt.replace(old, '\n\n' + brief).encode()
 files['README.md'] = (here / 'START.md').read_bytes()
 files['VISUALS.md'] = (root.parent / 'docs/visuals.md').read_bytes()
 for name in ['workspace/examples/starweaver.cjs', 'workspace/examples/phoenix.cjs',
-             'workspace/training/preview.cjs', 'game/stage/effects.cjs']:
+             'workspace/training/preview.cjs', 'game/stage/effects.cjs', 'game/stage/identities.cjs']:
     files[name] = (root / name).read_bytes()
+
+for name in ['LICENSE', 'CREDITS.txt']:
+    credit = 'characters/boomerang/' + name
+    files[credit] = (root.parent / credit).read_bytes()
 
 def node(expr):
     return check_output(['node', '-e', 'process.stdout.write(' + expr + ')'], cwd=root)

@@ -1,6 +1,8 @@
 # 奥术编译器 · 0.1.9 特效训练包
 
-双击「特效工坊.html」即可预览技能。先选角色与技能，或用自己 Bot 的 label 添加招式。点「Bot 代码与 JSON」复制声明，粘贴在文件最后。
+双击「特效工坊.html」即可预览技能。想换 AI 时，关闭工坊，点「新比赛」选择选手，开赛后再打开工坊。选好角色与技能，或用自己 Bot 的 label 添加招式。点「Bot 代码与 JSON」复制 AI 身份与特效声明，粘贴在文件最后。
+
+13 套角色来自 [Meow AI Arena](https://github.com/chen-006/meow-ai-arena) 第 11 集。署名与 MIT 许可随包保存在 characters/boomerang/。
 
 ## 让 AI 参赛
 

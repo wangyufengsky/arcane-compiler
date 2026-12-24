@@ -3,68 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>奥术编译器 · 熔心圆庭 1v1 · 0.1.8</title>
+<title>奥术编译器 · 熔心圆庭 1v1 · 0.1.9</title>
 <link rel="icon" href="data:,">
 <style>/* style */</style>
 </head>
 <body>
-<div id="arcane-sun">
- <main class="sun-wrap">
-  <div class="sun-head">
-   <div class="sun-brand"><canvas width="32" height="32" id="book" aria-hidden="true"></canvas>
-    <div><strong>奥术编译器</strong><small>ARCANE COMPILER</small></div>
-   </div>
-   <div class="sun-location"><span aria-hidden="true">◆</span> 熔心圆庭</div>
-   <div class="sun-tools">
-    <a class="sunLink" href="arcane/web-play/release.html" title="早期原型，使用旧版物理规则">旧版演示</a>
-    <button id="manual">规则</button>
-    <button id="sound" aria-pressed="false" aria-label="开启音效">♫</button>
-    <button id="setup">新比赛</button>
-    <button id="change">亲自上场</button>
-   </div>
-  </div>
-  <div class="sun-player">
-   <aside class="rail">
-   <div class="score">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="crest" viewBox="0 0 48 48">
+   <path d="M24 3 43 24 24 45 5 24Z M3 24 24 12 45 24 24 36Z" stroke="currentColor" fill="none" stroke-width="1.4"/>
+   <path d="M24 0 28 20 41 24 28 28 24 48 20 28 7 24 20 20Z" fill="currentColor"/>
+   <path d="M24 16 27 24 24 32 21 24Z" fill="#1a2136"/>
+   <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-dasharray="18 9"/>
+  </symbol>
+  <symbol id="bookIcon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></symbol>
+  <symbol id="wand" viewBox="0 0 24 24"><path d="m16 2 1.6 5.3L23 9l-5.4 1.6L16 16l-1.7-5.4L9 9l5.3-1.7zM10.6 13.4 3 21m2-19v5M2.5 4.5h5M19 17v5m-2.5-2.5h5"/></symbol>
+  <symbol id="fight" viewBox="0 0 24 24"><path d="m3 3 4 1 11 11-3 3L4 7zM14 19l5-5m-2 3 4 4M14 8l3-4 4-1-1 4-4 4M5 14l5 5M7 17l-4 4m3-6 3-3m0 5 3-3"/></symbol>
+  <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="loadIcon" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h8v3M3 19h16l3-8H6z"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="5"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M6 5 13 12 6 19M16 5v14"/></symbol>
+  <symbol id="log" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h3m4 0h11M3 18h3m4 0h11"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><path d="M4 4h16l-4 16H0zM24 4l-4 16M12 8l-3 8"/></symbol>
+ </defs>
+</svg>
+<main id="arcane-sun">
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#crest"/></svg>
+      <div><strong>奥术编译器</strong><small>ARCANE COMPILER</small></div>
+    </div>
+    <nav>
+      <button id="manual" title="对战规则"><svg><use href="#bookIcon"/></svg><span>规则</span></button>
+      <button id="load" aria-label="读取战报" title="读取战报"><svg><use href="#loadIcon"/></svg><span>读取战报</span></button>
+      <button id="export" aria-label="保存战报" title="保存战报"><svg><use href="#saveIcon"/></svg><span>保存战报</span></button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="sound" aria-pressed="false" title="音效与角色喊招" aria-label="开启音效"><svg><use href="#speaker"/></svg></button>
+      <i></i>
+      <button id="workshop"><svg><use href="#wand"/></svg>特效工坊</button>
+      <button id="setup">新比赛</button>
+      <button id="change" class="gold"><svg><use href="#fight"/></svg><span>亲自上场</span></button>
+    </nav>
+  </header>
+  <div class="score">
     <section class="side" id="left" aria-label="星弦"></section>
     <div class="center"><span id="period"></span><strong id="clock"></strong><span id="points"></span></div>
     <section class="side amber" id="right" aria-label="烬羽"></section>
-   </div>
-   <div id="tide"><b id="stage"></b><span id="radius"></span><span id="forecast"></span><span id="countdown"></span>
-    <span id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-  <div class="pilot" id="pilot" hidden>
-    <div class="pad" id="pad"></div>
-    <div class="controls"><span>WASD / 点地移动 · 4 向前搭桥</span><button id="freeze">脚下凝冰 · Q　20 MP</button><button id="blood">燃血 · B　20 HP 换 10 MP</button></div>
   </div>
-  <div class="dispatch">
-    <button id="feed"><b>战况</b><em>全部记录 ›</em><span id="news"></span><span id="recent"></span></button>
-    <button id="export">保存战报 ↓</button>
-    <button id="load">读取战报</button><input type="file" id="file" accept=".json,application/json" hidden>
-  </div>
-   </aside>
-   <div class="sun-viewport" id="board">
-    <canvas id="screen" class="sun-game" width="480" height="480" aria-label="熔心圆庭实时战况"></canvas>
-    <button id="camera" aria-pressed="true" title="切换全图与自动跟随">自动镜头</button>
-    <div class="pin" id="tag0"></div><div class="pin orange" id="tag1"></div>
+  <div id="board">
+    <canvas id="screen" width="1280" height="640" aria-label="熔心圆庭实时战况"></canvas>
+    <div id="tag0"></div><div id="tag1"></div>
     <div id="arrival" hidden></div>
     <div id="message" role="status" hidden></div>
-   </div>
-   <div class="sun-film">
-    <button id="play" class="sun-cta"><span class="sun-shape" aria-hidden="true"></span><span id="playText"></span></button>
-    <button id="again" class="sun-replay" aria-label="从头回放">↺</button>
-    <div class="sun-progress"><div class="sun-ticks" id="ticks"></div>
-      <input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="回放时间轴"></div>
-    <button class="sun-speed" id="speed">1×</button>
-    <button class="advance" id="next"></button>
-   </div>
+    <section id="finish" hidden></section>
+    <div id="tide">
+      <svg><use href="#crest"/></svg>
+      <div><strong>熔心圆庭</strong><b id="stage"></b>
+        <span id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div><span id="radius"></span><span id="countdown"></span></div>
+      </div><small id="forecast"></small>
+    </div>
+    <button id="feed"><span><svg><use href="#log"/></svg>战斗记录 <em>›</em></span><strong id="news"></strong></button>
   </div>
-  <section id="finish" hidden></section>
- </main>
- <dialog id="modal" aria-labelledby="modalTitle">
-  <div class="modal-title"><strong id="modalTitle"></strong><button id="close" aria-label="关闭">×</button></div>
-  <div id="dialogBody"></div>
- </dialog>
-</div>
+  <div id="pilot" hidden>
+    <div id="pad"></div>
+    <div class="controls"><span>WASD / 点地移动</span><button id="freeze">Q　凝冰 · 20 MP</button><button id="blood">B　燃血 · 20 HP</button></div>
+  </div>
+  <div class="film">
+    <button id="play"><i aria-hidden="true"></i><span id="playText">播放</span></button>
+    <button id="again" title="从头回放" aria-label="从头回放"><svg><use href="#rewind"/></svg></button>
+    <div class="track">
+      <div class="sun-progress"><div id="ticks"></div>
+        <input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="回放时间轴"></div>
+      <div class="legend"><output id="frameLabel"></output><span>空格 暂停　← → 逐帧</span></div>
+    </div>
+    <button id="speed" title="播放速度">1×</button>
+    <button id="camera" aria-pressed="true" title="切换全图与自动跟随"><svg><use href="#focus"/></svg><span>自动镜头</span></button>
+    <button id="cutin" aria-label="技能特写" aria-pressed="true" title="技能特写"><svg><use href="#film"/></svg><span>技能特写</span></button>
+    <button id="next"></button>
+    <button id="fullscreen" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-title"><strong id="modalTitle"></strong><button id="close" aria-label="关闭">×</button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+</main>
 <script>/* game */</script>
 </body>
 </html>

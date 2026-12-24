@@ -1,4 +1,4 @@
-// 熔心圆庭 v0.1.8。体力单位 SP 表示每帧可分配的施力份额。
+// 熔心圆庭 v0.1.9。体力单位 SP 表示每帧可分配的施力份额。
 'use strict';
 module.exports=Object.freeze({
   baseHP:42, manaMultiplier:2, damageMultiplier:2,

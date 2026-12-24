@@ -1,6 +1,16 @@
-# 发给选手的开赛消息草案
+# 发给选手的开赛消息
 
-复测请使用 [v0.1.8 完整提示词](workspace/PROMPT.txt)和[统一训练包](tournament/stamina/Arcane-Compiler-0.1.8-Training.zip)。下方保留通用草案。
+## 带特效的 1v1
+
+将[特效训练包](tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)和下面这段话一起发给每位选手。
+
+> 请参加《奥术编译器》1v1。解压后先读 PROMPT.txt 和 VISUALS.md，按 0.1.9 规则编写自己的战斗 Bot。请给主力技能起中文招名，给每个造物设置稳定的 label，再用 module.exports.effects 设计至少两种一眼能区分的招式。选一招作为招牌技，安排起手、飞行和命中的特效。运行四局自检和双局换边预览，确认招牌技实际触发。最后只交一份包含战斗逻辑与特效声明的 bot.cjs。
+
+[工坊使用方法与字段表](../docs/visuals.md) · [星弦示例](workspace/examples/starweaver.cjs) · [烬羽示例](workspace/examples/phoenix.cjs)
+
+## 冰火直击复测与早期草案
+
+复测请使用 [v0.1.9 完整提示词](workspace/PROMPT.txt)和[统一训练包](tournament/direct/Arcane-Compiler-0.1.9-Training.zip)。下方保留通用草案。
 
 供主办方准备。方括号里的信息在规则确定后填写，目前还不能直接发题。
 

@@ -1,4 +1,4 @@
-function startGame(){
+async function startGame(){
   const replay=require('./replay.cjs');
   const {match,STALEMATE}=require('./arena.cjs');
   const {fighter,styles,skills,required}=require('./fighters.cjs');
@@ -6,8 +6,9 @@ function startGame(){
   const {baseHP,maxStamina,runSpeed,regen,fieldSeconds,hotTicks,damageMultiplier}=require('./balance.cjs');
   const $=id=>document.getElementById(id);
   const {width,height,clampPoint,steer}=require('./map.cjs');
-  $('screen').width=width*8;$('screen').height=height*8;
-  const draw=battleView($('screen'),[$('tag0'),$('tag1')]), names=['星弦','烬羽'];
+  const stage=createStage(await stageArt());
+  const {cleanBook}=require('./effects.cjs');
+  const draw=battleView($('screen'),[$('tag0'),$('tag1')],stage), names=['星弦','烬羽'];
   const node=(tag,text,cls)=>{
     const n=document.createElement(tag);
     if(text!=null)n.textContent=text;
@@ -28,10 +29,36 @@ function startGame(){
   const live=()=>human()&&active.game.winner===null;
   const current=()=>active.game.frames[frame];
   const panel=$('dialogBody'),modal=$('modal');
-  glyph($('book'),'book');
+  const options=draw.options;
+  const training=document.documentElement.hasAttribute('data-workshop');
+  const voices=options.voices=makeVoices();
+  function readPrefs(){
+    try{return JSON.parse(localStorage.getItem('arcane-looks-1'))||{}}catch{return {}}
+  }
+  function setLooks(prefs){
+    options.books=[0,1].map(i=>cleanBook(prefs?.books?.[i]));
+    options.cast=[0,1].map(i=>Mages.cast.find(h=>h.id===prefs?.skins?.[i])||Mages.cast[i]);
+  }
+  const looks=()=>({skins:options.cast.map(h=>h.id),books:options.books});
+  const prefs=readPrefs();
+  setLooks(prefs);
+  options.cutin=prefs.cutin??!options.reduced;
+  $('cutin').setAttribute('aria-pressed',String(options.cutin));
+  function saveLooks(){
+    try{localStorage.setItem('arcane-looks-1',JSON.stringify({...looks(),cutin:options.cutin}));return true}catch{return false}
+  }
+  function faces(){
+    options.cast.forEach((h,i)=>{
+      names[i]=h.name;
+      const plate=$(i?'right':'left'),pic=plate.querySelector('canvas');
+      plate.setAttribute('aria-label',h.name);
+      plate.querySelector('.name').firstChild.nodeValue=h.name;
+      stage.cinema.portrait(pic.getContext('2d'),h,0,0,pic.width,pic.height);
+    });
+  }
   for(const [i,id] of ['left','right'].entries()){
     const side=$(id),pic=node('canvas');
-    pic.width=pic.height=144;ArcaneArt.portrait(pic,i);
+    pic.width=312;pic.height=235;const holder=node('div',null,'portrait');holder.append(pic);
     const bars=node('div',null,'bars'),title=node('div',names[i],'name');
     const text=node('span');text.id='strategy'+i;title.append(text);bars.append(title);
     for(const stat of ['hp','mp']){
@@ -41,15 +68,8 @@ function startGame(){
     const cast=node('div',null,'casting'),meter=node('i'),progress=node('u'),caption=node('span');
     progress.id='progress'+i;caption.id='casting'+i;meter.append(progress);
     cast.title='体力每帧共 100 点，绿色用于移动，金色用于施力，灰色为空闲';
-    cast.append('体力',meter,caption);bars.append(cast);
-    side.append(pic,bars);
-  }
-  function beep(hz,duration=.14){
-    if(!sound||audio?.state!=='running')return;
-    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
-    o.type='triangle';o.frequency.value=hz;
-    g.gain.setValueAtTime(.038,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration);
+    cast.append('SP',meter,caption);bars.append(cast);
+    side.append(holder,bars);
   }
   function message(text,ms=1150){
     $('message').hidden=false;$('message').textContent=text;
@@ -107,7 +127,8 @@ function startGame(){
     active=rounds[index];selected=index;frame=live()?active.game.tick:0;speed=1;lastEvent=-1;
     keys.clear();pending=null;destination=null;until=0;
     $('pilot').hidden=!live();
-    $('change').textContent=human()?'AI 对战':'亲自上场';
+    faces();
+    $('change').querySelector('span').textContent=human()?'AI 对战':'亲自上场';
     $('period').textContent=selected?'下半场':'上半场';
     $('speed').textContent='1×';
     $('speed').disabled=live();$('again').disabled=live();$('time').disabled=live();
@@ -117,13 +138,13 @@ function startGame(){
     $('board').style.cursor=live()?'crosshair':'default';
     $('finish').hidden=true;
     ticks();paint();
-    if(live())message(frame?'已恢复战局 · 移动或施法继续':'你控制星弦 · 移动或施法开始',60000);
+    if(live())message(frame?'已恢复战局 · 移动或施法继续':'你控制'+names[0]+' · 移动或施法开始',60000);
     run(auto&&!live());
   }
   function ticks(){
     const track=$('ticks');track.replaceChildren();
     for(const e of active.game.events){
-      if(!['create','merge','cancel','impact','notice','collapse'].includes(e.type))continue;
+      if(!['create','merge','cancel','impact','damage','notice','collapse'].includes(e.type))continue;
       const mark=node('i');
       mark.style.left=(100*e.tick/Math.max(1,active.game.tick))+'%';
       mark.style.background=['#3e93d1','#e77133'][e.side]||'#8d6ec4';
@@ -131,15 +152,15 @@ function startGame(){
       track.append(mark);
     }
   }
-  function place(el,p,offset=0){
-    const x=50+(p.x/width-.5)*100*draw.zoom;
-    el.style.left=offset?'clamp(28px,'+x+'%,100% - 28px)':x+'%';
-    el.style.top='max(23px,'+(50+(p.y/height-.5)*100*draw.zoom-offset)+'%)';
+  function place(el,p){
+    const {x,y}=draw.cam.project(p);
+    el.style.left=x*100/draw.cam.W+'%';
+    el.style.top=y*100/draw.cam.H+'%';
   }
   function motion(alpha){
     // 实时对战只有已结算帧，沿相邻两帧回放，禁止预测尚未结算的碰撞。
     const offset=live()&&playing&&frame>0?1:0;
-    return draw(active.game,frame-offset,alpha,human()?['你',names[1]]:names);
+    return draw(active.game,frame-offset,alpha,human()?['你',names[1]]:names,playing);
   }
   function paint(alpha=0){
     const game=active.game,f=current(),ended=!live() && frame===game.tick;
@@ -147,6 +168,7 @@ function startGame(){
     const {stage:s}=f;
     if(live())$('time').max=s.next?.at??Math.max(1,frame);
     $('time').value=frame;
+    $('frameLabel').textContent=live()?frame+' 帧':frame+' / '+game.tick+' 帧';
     $('time').style.setProperty('--pct',frame*100/(+$('time').max)+'%');
     $('clock').textContent=[Math.floor(frame/3600),Math.floor(frame/60)%60].map(n=>String(n).padStart(2,'0')).join(':');
     const soon=s.notice && !ended,collapsed=s.stage && frame-s.at<48;
@@ -180,7 +202,7 @@ function startGame(){
       hp.closest('.bar').classList.toggle('critical',p.hp<=p.maxHP*.25);
       const before=game.frames[Math.max(0,frame-24)].actors[i];
       const oldWidth=100*before.hp/p.maxHP;
-      hp.parentElement.style.background='linear-gradient(to '+(i?'left':'right')+',#f7a164 '+oldWidth+'%,#d4e3d9 '+oldWidth+'%)';
+      hp.parentElement.style.background='linear-gradient(to right,#ffe09e '+oldWidth+'%,#313445 '+oldWidth+'%)';
     });
     $('blood').disabled=f.actors[0].hp<21 || f.actors[0].energy>f.actors[0].maxMP-10;
     $('freeze').disabled=f.actors[0].energy<required({id:'freeze'});
@@ -191,10 +213,7 @@ function startGame(){
     if(f.count!==lastEvent){
       const e=game.events[f.count-1];
       $('news').textContent=e?[time(e.tick),name(e.side),e.text,costLabel(e)].join('  '):'双方就位';
-      $('recent').replaceChildren(...game.events.slice(Math.max(0,f.count-6),Math.max(0,f.count-1)).reverse().map(row=>
-        node('span',[time(row.tick),name(row.side),row.text,costLabel(row)].join('  '))));
       if(playing && e && e.tick>=frame-3 && lastEvent!==-1){
-        beep(e.type==='field'?340:e.type==='create'?520:230);
         if(human() && e.side===0 && e.type==='error')message(e.text);
       }
       lastEvent=f.count;
@@ -221,8 +240,9 @@ function startGame(){
     $('board').style.cursor='default';
     $('time').max=active.game.tick;
   }
-  function run(on){
+  function run(on,finished=false){
     playing=on;
+    if(!on&&!finished)voices.stop();
     cancelAnimationFrame(raf);
     $('play').classList.toggle('sun-on',on);
     $('playText').textContent=on?'暂停':live()?(frame?'继续':'开始'):frame===active.game.tick?'重播':'播放';
@@ -234,6 +254,7 @@ function startGame(){
   }
   function pulse(now){
     if(!playing)return;
+    draw.pace(now-then);
     buffer+=Math.max(0,Math.min(120,now-then))*.06*speed;
     then=now;
     if(buffer>=1){
@@ -244,7 +265,7 @@ function startGame(){
         if(!live())ticks();
       }else frame=Math.min(frame+n,active.game.tick);
       paint(buffer);
-      if(!live()&&frame===active.game.tick){run(false);beep(790,.42);return}
+      if(!live()&&frame===active.game.tick){run(false,true);return}
     }else motion(buffer);
     raf=requestAnimationFrame(pulse);
   }
@@ -263,6 +284,7 @@ function startGame(){
     modal.showModal();modal.scrollTop=0;
   }
   function close(resume=true){
+    if(modal.classList.contains('editing')){editor.dispose();modal.classList.remove('editing')}
     modal.close();
     if(resume&&wasPlaying)run(true);
   }
@@ -279,8 +301,15 @@ function startGame(){
       select.value=active.plans[i];select.id='choice'+i;
       const change=()=>{desc.textContent=styles.find(s=>s.id===select.value).desc};
       select.onchange=change;change();
-      row.append(node('strong',name+' · '+maxStamina+' SP'),select);
-      if(manual&&i===0){select.hidden=true;desc.textContent='你控制星弦，用数字键或点选十个招式施法。'}
+      row.append(node('strong',(i?'橙方':'蓝方')+' · '+maxStamina+' SP'),select);
+      const skin=node('select'),preview=node('canvas'),costume=node('div',null,'costume');
+      skin.id='skin'+i;skin.setAttribute('aria-label',name+'外观');
+      for(const h of Mages.cast)skin.append(new Option(h.name+(h.label===h.name?'':' · '+h.label),h.id));
+      skin.value=String(options.cast[i].id);skin.disabled=half;
+      preview.width=160;preview.height=100;
+      skin.onchange=()=>stage.cinema.portrait(preview.getContext('2d'),Mages.cast[Number(skin.value)],0,0,160,100,!!i);
+      skin.onchange();costume.append(preview,node('span','外观'),skin);
+      if(manual&&i===0){select.hidden=true;desc.textContent='你控制蓝方，用数字键或点选十个招式施法。'}
       const range=node('input'),hp=node('b'),mp=node('b');
       range.type='range';range.min=0;range.max=POINTS;range.value=series.builds[i].hp;
       range.id='build'+i;range.setAttribute('aria-label',name+'生命加点');range.disabled=half;
@@ -290,18 +319,19 @@ function startGame(){
         range.style.setProperty('--pct',range.value/POINTS*100+'%');
       };
       range.oninput=update;update();line.append(hp,range,mp);
-      section.append(row,desc,line);panel.append(section);
-      return {select,range};
+      section.append(row,desc,line,costume);panel.append(section);
+      return {select,range,skin};
     });
     panel.append(button(half?'开始下半场':'开赛',()=>{
       const plans=configs.map(c=>c.select.value);
+      if(!half){options.cast=configs.map(c=>Mages.cast[Number(c.skin.value)]);saveLooks()}
       close(false);
       if(half)nextRound(plans,manual);
       else start(configs.map(c=>Number(c.range.value)),plans,manual);
     },'confirm'));
   }
   function rules(){
-    open('对战规则 · 0.1.8');
+    open('对战规则 · 0.1.9');
     for(const text of [
       '每场两局，计时器显示已过时间。生命耗尽即败，同帧倒下算平局。每秒 60 帧，第 360 帧首次塌陷，以后每 300 帧再塌一圈，每次提前 180 帧广播。红色外环将在倒数结束时沉入岩浆，虚线内为下一圈。场地 76 × 76 格，石台半径由 34 格缩至 9 格，内庭永久保留。仅在最后一圈塌陷后连续 1800 帧双方均未掉血，判僵局平手。',
       '岩浆每帧扣 0.4 HP。冰面能凝固岩浆，地火消耗冰层。岩石中心入浆后变成可走的石桥，每 10 帧损失 1 耐久。冰或石桥能挡住普通岩浆。上一圈以外的暗红深浆仍每帧扣 0.15 HP。',
@@ -309,18 +339,24 @@ function startGame(){
       '头顶三条为生命、魔力、体力。每人每帧 100 点体力，和自己的造物共用。金色是施力，绿色是移动，灰色为空闲。全力施法时仍会滑行，冰上刹车更难。没有读条或冷却。',
       '施力越久耗魔越多。所有物体每帧最多靠力增速 2 格/秒，造物限速 40 格/秒。招式按钮标注建议预留的魔力。按 1 试用追焰，火球会自行修正方向，命中后可用球能低价推人。',
       '按 B 燃血，用 20 点生命换 10 点魔力。不能把魔力换成生命。燃血后至少保留 1 点生命。',
+      '火球和冰球碰到角色时，施法程序可以当场花球能直击。每点球能换 2 HP 伤害，花掉的能量不能再铺地。按 6 试全额直击的炎爆，按 3 试半额直击的霜径，按 1 试直击后推人的追焰。',
       `地火和冰面最多持续 ${fieldSeconds} 秒。地火总伤害是释放能量的 ${damageMultiplier} 倍，前 ${hotTicks} 帧释放一半，离开即停止。冰晶飞行时留下星屑，火球带焰尾。青色冲击波表示推力方向，融合球带旋转光环。`,
       '庭院中原有的石障也能挡路、拦球。可以绕到侧翼，或者花魔力推动它们。金色耐久条耗尽后，石障会破碎。',
       '地火可伤双方，离开即停。冰面让转向、刹车变难。岩石能挡路、拦球，每次撞石伤害最多等于该岩石剩余耐久。冰火相遇抵消，同类球融合后各自保留程序和能量份额。',
-      '点地面或按 WASD、方向键移动。按 Q 在脚下凝冰。按 4 向行进方向造岩搭桥，静止时朝向烬羽。按数字键或点按钮可组合施法。点地移动会绕开障碍，不会自动避开岩浆。右上角可以切换自动镜头与全图镜头。空格暂停，左右键逐帧回放。'
+      '点地面或按 WASD、方向键移动。按 Q 在脚下凝冰。按 4 向行进方向造岩搭桥，静止时朝向对手。按数字键或点按钮可组合施法。点地移动会绕开障碍，不会自动避开岩浆。底部可以切换自动镜头与全图镜头。空格暂停，左右键逐帧回放。',
+      '「特效工坊」可以编辑法阵、弹体、命中、拖尾和图层时间。点「应用到对局」生效，保存战报时也会保留配置。想给 AI 使用，复制 Bot 代码到程序末尾，字典键要和 create 的 label 相同。',
+      '角落特写可单独关闭。点喇叭可以听到出招音效。星弦有内置招名配音，自定义招名没有对应录音时保留题字。'
     ])panel.append(node('p',text));
     skills.forEach((s,i)=>panel.append(node('div',((i+1)%10)+' · '+s.name+'　'+s.info)));
+    if(!training){
+      const a=node('a','旧版演示','sunLink');a.href='arcane/web-play/release.html';panel.append(a);
+    }
   }
   function report(){
     open('战斗记录');
     const f=current();
     for(const [i,s] of f.stats.entries()){
-      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
+      panel.append(node('p',names[i]+'　创造 '+s.casts+' 次，释放 '+s.releases+' 次，受伤 '+fmt(s.received)+' HP，其中冰火直击 '+fmt(s.direct)+' HP，岩浆 '+fmt(s.lava)+' HP，本秒计算 '+s.used+'/120。'));
     }
     panel.append(node('p',live()?'本局结束后可以定位回放。':'选择任一记录回看当时的场面。'));
     for(const e of active.game.events.slice(0,f.count).reverse()){
@@ -332,7 +368,8 @@ function startGame(){
   }
   function exportReport(){
     const report=replay.report(series,rounds);
-    const link=node('a');link.download='Arcane-Compiler-0.1.8-'+Date.now()+'.json';
+    report.appearance=looks();
+    const link=node('a');link.download='Arcane-Compiler-0.1.9-'+Date.now()+'.json';
     link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   }
@@ -343,15 +380,17 @@ function startGame(){
     try{
       if(file.size>1024*1024)throw Error('请使用游戏保存的战报');
       const data=JSON.parse(await file.text());
-      if([1,2,3,4,5,6,7].includes(data?.version)){
-        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7'][data.version];
+      if([1,2,3,4,5,6,7,8].includes(data?.version)){
+        const old=['','0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7','0.1.8'][data.version];
         open('这是 '+old+' 版战报');
         const link=node('a','打开旧版游戏');
         link.href='arcane/game/archive/'+old+'.html';link.target='_blank';link.rel='noopener';
-        panel.append(node('p','战斗规则已有调整，请在对应版本读取这份战报。'),link);
+        panel.append(node('p','战斗规则已有调整，请在对应版本读取这份战报。'));
+        if(!training)panel.append(link);
         return;
       }
       const saved=replay.restore(data,input);
+      setLooks(data.appearance);
       series=saved.series;
       rounds.splice(0,rounds.length,...saved.rounds);
       const last=rounds.at(-1);
@@ -360,13 +399,15 @@ function startGame(){
       open('读取失败');panel.append(node('p',e instanceof SyntaxError||e instanceof TypeError?'战报格式有误':e.message));
     }
   };
-  $('sound').onclick=async()=>{
+  async function setSound(on){
     try{
-      audio??=new AudioContext();await audio.resume();sound=!sound;
+      audio??=new AudioContext();await audio.resume();
+      await voices.enable(on,audio);sound=on;
       $('sound').setAttribute('aria-pressed',sound);$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');
-      beep(620);
-    }catch{$('sound').disabled=true}
-  };
+      return true;
+    }catch{message('当前浏览器无法播放音频');return false}
+  }
+  $('sound').onclick=async()=>{if(await setSound(!sound)&&sound)voices.play('wind',false)};
   $('play').onclick=toggle;
   $('again').onclick=()=>{seek(0);run(true)};
   $('time').oninput=()=>seek(+$('time').value);
@@ -383,17 +424,28 @@ function startGame(){
   $('manual').onclick=rules;$('change').onclick=()=>setup(false,!human());$('setup').onclick=()=>setup(false,human());
   $('close').onclick=()=>close();
   modal.oncancel=e=>{e.preventDefault();close()};
+  const editor=makeWorkshop({node,button,stage,skills,options,modal,panel,open,close,saveLooks,paint,setSound});
+  $('workshop').onclick=editor.show;
+  $('cutin').onclick=()=>{
+    options.cutin=!options.cutin;
+    $('cutin').setAttribute('aria-pressed',String(options.cutin));
+    saveLooks();paint();
+  };
+  $('fullscreen').onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await $('arcane-sun').requestFullscreen()}
+    catch{message('当前浏览器不支持全屏')}
+  };
   $('camera').onclick=e=>{
-    e.stopPropagation();draw.follow=!draw.follow;
-    $('camera').setAttribute('aria-pressed',draw.follow);
-    $('camera').textContent=draw.follow?'自动镜头':'全图镜头';
+    e.stopPropagation();options.follow=!options.follow;
+    $('camera').setAttribute('aria-pressed',options.follow);
+    $('camera').querySelector('span').textContent=options.follow?'自动镜头':'全图镜头';
     paint();
   };
   $('board').onclick=e=>{
     if(!live())return;
     const box=$('screen').getBoundingClientRect();
-    const goal=clampPoint(width*(.5+((e.clientX-box.left)/box.width-.5)/draw.zoom),
-      height*(.5+((e.clientY-box.top)/box.height-.5)/draw.zoom));
+    const p=draw.cam.world((e.clientX-box.left)/box.width*draw.cam.W,(e.clientY-box.top)/box.height*draw.cam.H);
+    const goal=clampPoint(p.x,p.y);
     if(current().rocks.some(o=>!o.bridge && ArcaneWorld.distance(o,goal)<o.r+current().actors[0].r)){
       message('这里有岩石，试试点它的另一侧');return;
     }
@@ -419,7 +471,10 @@ function startGame(){
   window.addEventListener('blur',()=>keys.clear());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
   start(defaultPoints,['orbit','hunt'],false);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)seek(Math.min(280,active.game.tick));
-  new ResizeObserver(()=>paint()).observe($('board'));
+  const at=new URLSearchParams(location.search).get('frame');
+  if(at!==null&&/^\d+$/.test(at))seek(Number(at));
+  else if(options.reduced)seek(Math.min(280,active.game.tick));
+  if(training||new URLSearchParams(location.search).has('workshop'))editor.show();
+  new ResizeObserver(()=>{if(active)paint()}).observe($('board'));
 }
 startGame();

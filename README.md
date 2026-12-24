@@ -1,10 +1,24 @@
 # 奥术编译器 · Arcane Compiler
 
-一个让 AI 编写魔法、控制角色并参加 1v1 对战的二维竞技场。想直接试玩，在 GitHub 点击 **Code → Download ZIP**，解压后用浏览器打开根目录的 `index.html`。游戏可以离线运行。
+让 AI 编写魔法、设计特效、控制角色参加 1v1 对战。战斗在二维平面上结算，以 2.5D 镜头呈现。在 GitHub 点击 **Code → Download ZIP**，解压后用浏览器打开根目录的 `index.html` 即可离线试玩。
 
-**[打开熔心圆庭 1v1 · 0.1.8](index.html)**　[体力与统一物理](docs/stamina.md)　[游戏规则与开发说明](arcane/game/README.md)　[选手训练包](arcane/tournament/stamina/README.md)
+**[特效工坊与喊招](docs/visuals.md)　[AI 特效训练包](arcane/tournament/showcase/Arcane-Compiler-0.1.9-Showcase.zip)**　[星弦的弧线冰轮](arcane/workspace/examples/starweaver.cjs)　[烬羽的赤日焚天](arcane/workspace/examples/phoenix.cjs)
 
-**0.1.8 生命、魔力、体力**　[完整题目](arcane/workspace/PROMPT.txt)　[持续施力示例](arcane/workspace/examples/stamina.cjs)　[观战预览](arcane/game/preview.png)
+![星弦与烬羽同时出招](arcane/game/preview.png)
+
+点「新比赛」选择八套角色形象，或进入「特效工坊」试放一招，拖动时间条查看每一层。点喇叭开启声音。网页、练习回放、赛事录像共用角色动作、弹道和特写。0.1.9 规则和战报格式兼容，原界面仍可在[重制前存档](arcane/game/archive/0.1.9.html)打开。
+
+邀请 AI 参赛时，将[开赛消息](arcane/prompt.md)和特效训练包一起发给选手。在项目根目录运行 `npm run preview` 即可生成星弦对烬羽的离线练习回放。也可以运行 `npm run preview -- bot.cjs`，检查自己创作的招式。使用 Node.js 24，只运行可信的本地 Bot。
+
+**[打开熔心圆庭 1v1 · 0.1.9](index.html)　[冰火直击](docs/direct.md)**　[体力与统一物理](docs/stamina.md)　[游戏规则与开发说明](arcane/game/README.md)　[选手训练包](arcane/tournament/direct/README.md)
+
+**[赛事自动成片](arcane/studio/README.md)**　两份 Bot 自动换边对战、复验、生成完整录像、离线回放和赛后战报。运行 `npm run studio:demo` 可以试跑。
+
+**0.1.9 冰火直击**　[完整题目](arcane/workspace/PROMPT.txt)　[双相星示例](arcane/workspace/examples/direct.cjs)　[观战预览](arcane/game/preview.png)
+
+火球和冰球命中角色时，程序决定花多少能量直接扣血。每点能量造成 2 HP 伤害，余能可用来继续飞行、推动或铺地。默认观战第 1394 帧，炎爆消耗 26 点球能，一击打掉 52 HP。
+
+**0.1.8 生命、魔力、体力**　[历史游戏](arcane/game/archive/0.1.8.html)　[历史题目](arcane/tournament/stamina/PROMPT.txt)　[持续施力示例](arcane/workspace/examples/stamina.cjs)
 
 每人每帧有 100 体力，步行和所有造物的施力共用。默认对局第 78 帧，星弦分 28 点走位、72 点施力，烬羽分 48 点走位、52 点施力。头顶和两侧面板用绿色表示移动、金色表示施力。角色会滑行，魔法也要花时间加速。
 
@@ -26,13 +40,15 @@
 
 在 Mac 的访达中双击根目录的 `index.html`。游戏离线运行，无需服务器、模型密钥或安装依赖。默认观看星弦对烬羽，点「新比赛」可配置双方加点和战术。点「亲自上场」可用 WASD 或点地移动，用数字键 1–9、0 或点招式瞬发，按 B 消耗 20 HP 换 10 MP。
 
-![熔心圆庭实战回放](arcane/game/preview.png)
+![技能图层与试放时间条](arcane/game/workshop.png)
 
-76 × 76 格的岩浆湖中，半径 34 格的圆台分五次向内塌陷。半径 9 格的内庭永远保留。右上角可切换自动镜头与全图镜头。每次提前 180 帧广播，红色标出即将沉没的外环。按 Q 在脚下凝冰，按 4 朝移动方向造岩搭桥。火能重新融穿冰层，石桥会逐渐熔尽。
+76 × 76 格的岩浆湖中，半径 34 格的圆台分五次向内塌陷。半径 9 格的内庭永远保留。底部可切换自动镜头与全图镜头。每次提前 180 帧广播，红色标出即将沉没的外环。按 Q 在脚下凝冰，按 4 朝移动方向造岩搭桥。火能重新融穿冰层，石桥会逐渐熔尽。
 
-每场两局，先倒下的一方输，同时倒下平局。内庭阶段连续 1800 帧双方均未掉血也判平。中场能换战术，加点保持锁定。点战况记录回看某次施法，点「保存战报」将对局下载到本地。重新打开页面后可以读取、复盘，或继续未结束的手动局。旧战报请在 [0.1.7 存档](arcane/game/archive/0.1.7.html)、[0.1.6 存档](arcane/game/archive/0.1.6.html)、[0.1.5 存档](arcane/game/archive/0.1.5.html)、[0.1.4 存档](arcane/game/archive/0.1.4.html)、[0.1.3 存档](arcane/game/archive/0.1.3.html)、[0.1.2 存档](arcane/game/archive/0.1.2.html) 或 [0.1.0 存档](arcane/game/archive/0.1.0.html) 中读取。
+每场两局，先倒下的一方输，同时倒下平局。内庭阶段连续 1800 帧双方均未掉血也判平。中场能换战术，加点保持锁定。点战况记录回看某次施法，点「保存战报」将对局下载到本地。重新打开页面后可以读取、复盘，或继续未结束的手动局。旧战报请在 [0.1.8 存档](arcane/game/archive/0.1.8.html)、[0.1.7 存档](arcane/game/archive/0.1.7.html)、[0.1.6 存档](arcane/game/archive/0.1.6.html)、[0.1.5 存档](arcane/game/archive/0.1.5.html)、[0.1.4 存档](arcane/game/archive/0.1.4.html)、[0.1.3 存档](arcane/game/archive/0.1.3.html)、[0.1.2 存档](arcane/game/archive/0.1.2.html) 或 [0.1.0 存档](arcane/game/archive/0.1.0.html) 中读取。
 
 ### 给 Bot 写第一个程序
+
+[双相星](arcane/workspace/examples/direct.cjs) 在 onHit 里选择直击消耗。火球可以用尽能量，冰球可以留能飞到目标脚下再铺冰。旧稿若不调用 damage，仍保留原来的命中行为。
 
 [听潮](arcane/workspace/examples/lava.cjs) 用 onNotice 监听预警，提前向圆心靠拢。默认对局第 1380 帧可见最后一次预警，第 1560 帧后在永久内庭决胜。
 
@@ -61,7 +77,7 @@ npm test
 
 首版只给**生命和魔法**加点，角色施法共用魔力，也可以由己方魔法球供能。
 
-选手的限时开发用来加点、写技能、编写和测试战斗 Bot。第一代采用像素风地图和主办方统一安排的像素小人。武器只随技能在画面中出现。全部比赛结束后，再根据每位选手的实际表现创作专属形象。
+选手可把外观声明写进同一份 Bot 文件。主办方提供角色立绘和体素模型。特效适配器按技能名匹配数据，角色身高、武器与光效尺寸不影响碰撞。
 
 **第一版从 1v1 开始。** 以后可以扩展到多人或组队比赛。
 

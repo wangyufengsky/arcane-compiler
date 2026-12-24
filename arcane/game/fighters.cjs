@@ -2,7 +2,7 @@
 'use strict';
 require('../engine/world.js');
 const {distance,unit,clamp}=ArcaneWorld;
-const {fireSpeed,iceSpeed,manaMultiplier,forcePrice}=require('./balance.cjs');
+const {fireSpeed,iceSpeed,manaMultiplier,forcePrice,damageMultiplier}=require('./balance.cjs');
 const {within}=require('./lava.cjs');
 const {bounds,center,clampPoint}=require('./map.cjs');
 const speedOf=id=>id==='ice'?iceSpeed:id==='ring'?18:fireSpeed;
@@ -13,12 +13,12 @@ const styles=[
   {id:'orbit',name:'焰环布阵',desc:'绕目标分段铺火，穿插定点感应和直线封路。',cycle:['ring','chase','road','mine','chase']}
 ];
 const skills=[
-  {id:'chase',name:'追焰',energy:18,icon:'blast',info:'追踪对手，首次命中用最多 5 点球能推人，再伺机释放余火'},
+  {id:'chase',name:'追焰',energy:18,icon:'blast',info:'追踪对手，首次命中预留最多 5 点球能推人，其余直击'},
   {id:'wake',name:'连焰',energy:20,icon:'chain',info:'飞近后分五次释放 4 点'},
-  {id:'ice',name:'霜径',energy:12,icon:'slide',info:'在对手的行进方向铺冰'},
+  {id:'ice',name:'霜径',energy:12,icon:'slide',info:'命中用一半球能直击，余能沿路铺冰'},
   {id:'wall',name:'造岩',energy:14,icon:'stone',info:'朝对手放下一块阻挡魔法的岩石'},
   {id:'dash',name:'疾行',energy:12,icon:'dash',info:'连续 12 帧用全部体力沿选定方向施力，可在冰面急转'},
-  {id:'burst',name:'炎爆',energy:26,icon:'blast',info:'预判对手位置，直飞后引爆'},
+  {id:'burst',name:'炎爆',energy:26,icon:'blast',info:'命中用全部球能直击，飞到预判点仍未命中则铺火'},
   {id:'ring',name:'焰环',energy:20,icon:'ring',info:'接近后释放一半能量，再持续施力绕行铺火'},
   {id:'mine',name:'地雷',energy:15,icon:'mine',info:'留在脚下，敌人靠近引爆。及时离开以免受伤'},
   {id:'road',name:'火径',energy:24,icon:'road',info:'在对手前方分十二次铺出火路'},
@@ -112,7 +112,7 @@ function cast(id,host,foeId,self,foe,move,t0,alias='$ball'){
       }
     }
     if(id==='ice'||id==='wake'){
-      if(dist<=4.5 || tick>=eta-6)local.active=true;
+      if(id==='ice'?(dist<=1.4||tick>=eta):(dist<=4.5||tick>=eta-6))local.active=true;
       if(local.active && (!local.again || tick>=local.again)){
         local.again=tick+3;
         return emit(4);
@@ -127,16 +127,32 @@ function cast(id,host,foeId,self,foe,move,t0,alias='$ball'){
     if(o.vx===0 && o.vy===0 && age>6)return emit(available);
   }
   const spell={type:'create',kind:id==='ice'?'ice':'fire',source:host,energy,label,as:alias,onTick:decide,hz:20};
+  if(id==='ice'||id==='burst'){
+    spell.onHit=({hit,host:ball,self:o,myShares,local})=>{
+      if(hit.target!==foeId)return;
+      // 示例只预算这一招的初始能量，给融合进来的其他招式留出余量。
+      const units=Math.round(Math.min(energy,myShares[ball]??o.energy)*10);
+      const amount=(id==='ice'?Math.floor(units/2):units)/10;
+      if(id==='ice')local.active=true;
+      if(amount>0)return {type:'damage',target:hit.target,amount};
+    };
+  }
   if(id==='chase'){
     spell.onCreate=({host:ball})=>({type:'push',source:host,target:ball,
       direction:[goal.x-self.x,goal.y-self.y],...launch(id,energy)});
-    spell.onHit=({tick,host:ball,hit,myShares,self:o,local})=>{
+    spell.onHit=({tick,host:ball,hit,myShares,self:o,local,world})=>{
       if(hit.target!==foeId || local.struck)return;
-      const duration=Math.min(5,Math.floor(myShares[ball]??o.energy));
-      if(!duration)return;
+      const available=Math.min(energy,myShares[ball]??o.energy);
+      const duration=Math.min(5,Math.floor(available));
+      const amount=(Math.round(available*10)-duration*10)/10;
+      if(!available)return;
       local.struck=true;
       local.until=tick+duration+1;
-      return {type:'push',source:ball,target:foeId,direction:hit.direction,force:100,duration};
+      const actions=[];
+      if(amount>0)actions.push({type:'damage',target:hit.target,amount});
+      if(duration && world[foeId]?.hp>amount*damageMultiplier)
+        actions.push({type:'push',source:ball,target:foeId,direction:hit.direction,force:100,duration});
+      return actions;
     };
     spell.after=241;
     spell.onTimer=({host:ball,self:o,myShares})=>{

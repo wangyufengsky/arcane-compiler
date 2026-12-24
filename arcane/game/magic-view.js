@@ -1,8 +1,6 @@
-// 所有效果都由模拟帧和实际轨迹驱动，逐帧后退与直接跳转得到同一帧。
-function magicView(terrain){
+function fieldMagic(terrain){
   const {width}=require('./map.cjs');
   const {disk,glow,path,gradient,polar,seed,T}=terrain;
-  const warm=['#ff4815','#ffa322','#fff3b1'],cold=['#289dff','#47faff','#edffff'];
   function glint(c,x,y,r,color){
     path(c,[[x,y-r],[x+.15*r,y-.13*r],[x+.72*r,y],[x+.15*r,y+.13*r],
       [x,y+r],[x-.15*r,y+.13*r],[x-.72*r,y],[x-.15*r,y-.13*r]],color);
@@ -57,6 +55,13 @@ function magicView(terrain){
     if(age<14)disk(c,0,0,r*(.2+.8*age/14),null,'#ffffffbd',.16*(1-age/14));
     c.restore();
   }
+  return {width,zone,glint,flame};
+}
+// 所有效果都由模拟帧和实际轨迹驱动，逐帧后退与直接跳转得到同一帧。
+function magicView(terrain){
+  const {disk,glow,path,polar,seed,T}=terrain;
+  const {width,zone,glint,flame}=fieldMagic(terrain);
+  const warm=['#ff4815','#ffa322','#fff3b1'],cold=['#289dff','#47faff','#edffff'];
   // 追踪同一视觉 ID。遇到出生、合并或消失就截断尾迹。
   function trail(c,o,frames,t,layer,ice,rock){
     const pts=[o],f=Math.floor(t);
@@ -122,6 +127,21 @@ function magicView(terrain){
         const x=.3*Math.sin(i*5)-2*k;
         path(c,[[x-2,i*.57],[x+1,i*.57]],null,'#b5fff6',.13);
       }
+    }else if(e.type==='damage'){
+      const ice=e.kind==='ice',colors=ice?cold:warm;
+      const r=(1.4+Math.min(2.6,Math.sqrt(e.loss)*.38))*(.55+Math.sqrt(k));
+      glow(c,0,0,r,colors[0]+'ae');
+      disk(c,0,0,r*.78,null,colors[2],.17*(1-k));
+      for(let i=0;i<(ice?6:10);i++){
+        const a=i*T/(ice?6:10),tip=r*(ice?1.24:.8+.5*seed(i));
+        path(c,[polar(a,r*.3),polar(a-.12,r*.64),polar(a,tip),polar(a+.12,r*.64)],colors[i%3]);
+      }
+      glint(c,0,0,r*.72*(1-k),'white');
+      c.font='bold 1.85px sans-serif';
+      c.lineWidth=.34;c.lineJoin='round';c.textAlign='center';
+      c.strokeStyle='#101b32';c.fillStyle=colors[2];
+      const text='−'+Number(e.loss.toFixed(1));
+      c.strokeText(text,0,3.8+k);c.fillText(text,0,3.8+k);
     }else{
       const colors=e.type==='cancel'||e.type==='merge'?cold:warm;
       glow(c,0,0,3.4,colors[1]+'aa');

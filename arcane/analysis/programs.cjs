@@ -165,7 +165,7 @@ function programs(owned,others={}, {budgetPerSecond=120,handle}={}) {
           if(handle){
             const key=request.type==='create'?request.as:undefined;
             if(key!==undefined && (typeof key!=='string'||!key.startsWith('$')||key.length<2||aliases.has(key)))throw Error('本次造物别名无效或已占用');
-            const result=handle({request,host,owner,caster,body,payer,tick,contact:!!hit && target===hit.target,
+            const result=handle({request,host,owner,caster,body,payer,tick,hit,contact:!!hit && target===hit.target,
               canPay:(mine.has(source)||fused(payer))&&alive(payer,tick),
               canRelease:(mine.has(target)||fused(body))&&alive(body,tick),
               mass:body&&(fused(body)?world[target]?.mass:body.mass)});

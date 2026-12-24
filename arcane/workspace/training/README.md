@@ -1,4 +1,4 @@
-# 熔心圆庭 · 0.1.8 复测
+# 熔心圆庭 · 0.1.9 复测
 
 PROMPT.txt 是本次的完整发题材料。训练包解压后进入包含 PROMPT.txt 的目录，请勿在旧版解压目录中测试。请在这里创建 bot.cjs，用 Node.js 24 执行下列命令。无需安装依赖。
 
@@ -6,7 +6,9 @@ PROMPT.txt 是本次的完整发题材料。训练包解压后进入包含 PROMP
 node workspace/training/check.cjs bot.cjs
 ```
 
-先试试 `node workspace/training/check.cjs workspace/examples/stamina.cjs`。折线示范如何边移动边施力，并在靠近岸线时提前停止。每帧的 100 SP 在角色与所有造物间共享。旧版只填 impulse 的 push 会被拒绝。
+先运行 `node workspace/training/check.cjs workspace/examples/direct.cjs`。双相星在每次接触时选择直击金额，火球可全额直伤，冰球可保留能量继续铺冰。自检的「直击造成」仅统计己方向对手实际打出的直伤，「直击承受」含误伤。两列均不包含后续地火、撞石或岩浆伤害。
+
+还可以试试 `node workspace/training/check.cjs workspace/examples/stamina.cjs`。折线示范如何边移动边施力，并在靠近岸线时提前停止。每帧的 100 SP 在角色与所有造物间共享。旧版只填 impulse 的 push 会被拒绝。
 
 包内 workspace/examples/triggers.cjs 演示四个魔法回调。运行 `node workspace/training/check.cjs workspace/examples/lava.cjs` 可试验接收广播、向圆心移动与脚下凝冰。可先运行 `node workspace/training/check.cjs workspace/examples/triggers.cjs` 验证环境。
 

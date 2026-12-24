@@ -1,8 +1,11 @@
 # 写一个熔心圆庭 Bot
 
-当前版本为 0.1.8，完整接口见 [PROMPT.txt](../PROMPT.txt)。用 [stamina.cjs](stamina.cjs) 试验分配体力、持续施力和主动停止。用 [lava.cjs](lava.cjs) 试验接收广播、向圆心转移和脚下凝冰。用 [triggers.cjs](triggers.cjs) 试验创建即发射、命中推人、打空定时放火和周期决策。也可以从 [counter.cjs](counter.cjs) 开始。角色会花自己的魔力把迎面飞来的火球推偏，自己创造的火球则在发射后独立判断释放时间。在根目录执行下面的命令。
+想让招式带上专属特写，试试[星弦](starweaver.cjs)和[烬羽](phoenix.cjs)。两份文件都可以完全独立参赛，末尾的 `module.exports.effects` 描述每招的动画、特写、音效和图层。在项目根目录执行 `npm run preview` 即可离线回看。详见[工坊与示例](../../../docs/visuals.md)。
+
+当前版本为 0.1.9，完整接口见 [PROMPT.txt](../PROMPT.txt)。用 [direct.cjs](direct.cjs) 试验命中直击、保留球能和铺冰。用 [stamina.cjs](stamina.cjs) 试验分配体力、持续施力和主动停止。用 [lava.cjs](lava.cjs) 试验接收广播、向圆心转移和脚下凝冰。用 [triggers.cjs](triggers.cjs) 试验创建即发射、命中推人、打空定时放火和周期决策。也可以从 [counter.cjs](counter.cjs) 开始。角色会花自己的魔力把迎面飞来的火球推偏，自己创造的火球则在发射后独立判断释放时间。在根目录执行下面的命令。
 
 ```sh
+node arcane/workspace/training/check.cjs arcane/workspace/examples/direct.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/stamina.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/lava.cjs
 node arcane/workspace/training/check.cjs arcane/workspace/examples/triggers.cjs

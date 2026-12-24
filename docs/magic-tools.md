@@ -1,6 +1,6 @@
 # 基础魔法、物理与自由供能
 
-> 当前对局采用 [0.1.8 统一物理与体力分配](stamina.md)。以下保留当时的设计与试算，旧冲量和计费示例仅作对照。
+> 当前对局采用 [0.1.9 冰火直击](direct.md)和 [0.1.8 统一物理与体力分配](stamina.md)。以下保留当时的设计与试算，旧冲量和计费示例仅作对照。
 
 2026 年 12 月 13 日更新。**任何人都可以对任何物体施加外力，只要支付足够的代价。** AI 逐次指定供能来源。冰球与火球的质量随剩余能量变化。同类魔法球自动融合，双方按贡献保留能量份额。冰火相遇等量抵消。操作参数、作用距离、费率和结算顺序仍是讨论稿。[晴空庭院 1v1](../index.html)已接入创造、推力、传送和自由释放，当前数值见[游戏说明](../arcane/game/README.md)。[早期对战](../arcane/web-play/index.html)仍跑[原型规则](../arcane/engine/README.md)。[供能与施力](../arcane/analysis/magic-tools.test.cjs)、[飞行](../arcane/analysis/flight.test.cjs)、[岩石碰撞](../arcane/analysis/rock.test.cjs)和[地形](../arcane/analysis/terrain.test.cjs)分别用独立算例验证。
 

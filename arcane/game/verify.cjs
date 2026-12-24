@@ -4,10 +4,11 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright-core');
+const engine=require('playwright-core')[process.argv.includes('--webkit')?'webkit':'chromium'];
 const {restore}=require('./replay.cjs');
+const {camera}=require('./stage/camera.cjs');
 async function main(){
-  const browser=await chromium.launch({headless:true});
+  const browser=await engine.launch({headless:true});
   try{
     const p=await browser.newPage({viewport:{width:1440,height:900},offline:true,reducedMotion:'reduce'});
     const errors=[];
@@ -27,7 +28,9 @@ async function main(){
     }
     const load=data=>p.setInputFiles('#file',{name:'duel.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
     await p.goto(pathToFileURL(path.resolve(__dirname,'../../index.html')).href);
-    const size=await p.locator('#screen').boundingBox();assert.ok(Math.abs(size.width-size.height)<1);
+    await p.waitForSelector('#hp0');
+    const size=await p.locator('#screen').boundingBox();
+    assert.equal(size.width,1440);assert.ok(size.height>550);
     await click('#manual');
     assert.match(await get('#dialogBody'),/不能把魔力换成生命/);
     await click('#close');
@@ -49,12 +52,14 @@ async function main(){
     await change('#time',360);
     assert.equal(await get('#clock'),'00:06');
     assert.equal(await get('#stage'),'第 2 圈');
-    await change('#time',1525);
+    await change('#time',1394);
+    assert.match(await get('#news'),/火球直击.*52 HP.*26 球能/);
+    await change('#time',1399);
     assert.equal(await p.locator('.bar.hp.critical').count(),1);
-    assert.match(await get('#tag0'),/−/);
+    assert.doesNotMatch(await get('#tag0'),/−52/);
     await shot('critical');
-    await change('#time',1854);await shot('collapse');
-    await change('#time',1860);
+    await change('#time',1584);await shot('collapse');
+    await change('#time',1600);
     assert.match(await get('#radius'),/永久保留.*9/);
     assert.equal(await get('#forecast'),'内庭不再塌陷');
     await click('#camera');assert.equal(await get('#camera'),'全图镜头');
@@ -78,6 +83,8 @@ async function main(){
     assert.equal(await get('#next'),'再来一场');
     await click('#finish button:last-child');
     const saved=await save();
+    assert.equal(saved.version,9);
+    assert.ok(saved.rounds[0].events.some(e=>e.type==='damage' && e.loss===52));
     assert.equal(saved.rounds.length,2);
     assert.equal(saved.rounds[1].plans[0],'frost');
     assert.equal(restore(saved).series.score.join(' ∶ '),score);
@@ -118,11 +125,18 @@ async function main(){
       await p.setViewportSize({width,height:820});await p.waitForTimeout(65);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
       const field=await p.locator('#screen').boundingBox();
-      assert.ok(Math.abs(field.width-field.height)<1);
+      assert.equal(field.width,width);assert.ok(field.height>=260);
+      for(const selector of ['header','.film','#pad']){
+        assert.ok(await p.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),selector+' overflow '+width);
+      }
       await shot('human-'+width);
     }
     const rect=await p.locator('#screen').boundingBox();
-    await p.mouse.click(rect.x+rect.width*24/76,rect.y+rect.height*31/76);
+    const replayed=restore(partial).rounds[0].game;
+    const [W,H]=await p.locator('#screen').evaluate(c=>[c.width,c.height]);
+    const cam=camera(replayed,replayed.frames.at(-1),W,H);
+    const rock=cam.project({x:24,y:31});
+    await p.mouse.click(rect.x+rect.width*rock.x/W,rect.y+rect.height*rock.y/H);
     assert.match(await get('#message'),/岩石/);
     await click('[data-skill=ring]');
     await p.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
@@ -164,6 +178,10 @@ async function main(){
     assert.equal(await get('#modalTitle'),'这是 0.1.7 版战报');
     const [core]=await Promise.all([p.waitForEvent('popup'),click('#dialogBody a')]);
     await core.waitForSelector('#hp0');await core.close();await click('#close');
+    await load({version:8});await p.waitForSelector('#modal[open]');
+    assert.equal(await get('#modalTitle'),'这是 0.1.8 版战报');
+    const [stamina]=await Promise.all([p.waitForEvent('popup'),click('#dialogBody a')]);
+    await stamina.waitForSelector('#hp0');await stamina.close();await click('#close');
     await load({});await p.waitForSelector('#modal[open]');assert.equal(await get('#modalTitle'),'读取失败');
     await click('#close');assert.equal(await get('#period'),'下半场');
     assert.deepEqual(errors,[]);

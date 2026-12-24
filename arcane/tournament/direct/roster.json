@@ -1,0 +1,8 @@
+[
+  {"tag":"Neon", "display":"Gemini 4 Neon", "role":"折跃星陨", "hp":50},
+  {"tag":"Astra", "display":"GPT 6.3 Astra", "role":"晷羽", "hp":42},
+  {"tag":"DSF", "display":"DeepSeek DSF", "role":"潮汐折跃师", "hp":60},
+  {"tag":"Sol", "display":"GPT 6.2 Sol"},
+  {"tag":"氢", "display":"Gemini 4 氢"},
+  {"tag":"Opus", "display":"Claude Opus 5.5"}
+]

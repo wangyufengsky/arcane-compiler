@@ -198,6 +198,40 @@ async function check(){
     const mirror=await download('#export');
     assert.equal(mirror.appearance.books[0]['焰环'].title,'蓝方镜像');
     assert.deepEqual(mirror.appearance.books[1],book);
+    // 只换蓝方时橙方也要改回该 AI 的主配置。离场、刷新、重选镜像后应恢复各自的特效。
+    const lineup=async(a,b)=>{
+      await click('#setup');await p.selectOption('#skin0',a);await p.selectOption('#skin1',b);
+      await click('.confirm');await seek(44);
+    };
+    await lineup('deepseek','astra');
+    const solo=await download('#export');
+    assert.deepEqual(solo.appearance.books,[{},mirror.appearance.books[0]]);
+    assert.deepEqual(Object.keys(solo.appearance).sort(),['books','skins']);
+    await lineup('opus','sol');
+    await p.reload();await p.waitForSelector('#hp0');
+    await lineup('astra','astra');
+    assert.deepEqual((await download('#export')).appearance,mirror.appearance);
+    await lineup('astra','kimi');
+    assert.deepEqual((await download('#export')).appearance.books,[mirror.appearance.books[0],{}]);
+    // 两套重新一致，之后单独修改的主配置也要带回镜像局。
+    const rename=async(side,title)=>{
+      await click('#workshop');await p.selectOption('#fx-side',side);await p.selectOption('#fx-label','焰环');
+      await change('#fx-title',title);await click('#saveFx');
+    };
+    await lineup('astra','astra');await rename('1','蓝方镜像');
+    await lineup('opus','astra');await rename('1','星海回声');
+    await lineup('astra','astra');
+    const synced=(await download('#export')).appearance.books;
+    assert.equal(synced[0]['焰环'].title,'星海回声');assert.deepEqual(synced[1],synced[0]);
+    // 同一套招式即便在两份 JSON 中的排列顺序不同，也应继续同步。
+    await click('#workshop');await click('details summary');
+    const pair={追焰:{title:'风铃'},焰环:{title:'流火'}};
+    const importBook=async book=>{await p.fill('#fx-json',JSON.stringify(book));await click('#importFx')};
+    await importBook(pair);await p.selectOption('#fx-side','1');
+    await importBook(Object.fromEntries(Object.entries(pair).reverse()));await click('#saveFx');
+    await lineup('astra','sol');await rename('0','流火双环');await lineup('astra','astra');
+    const [left,right]=(await download('#export')).appearance.books;
+    assert.equal(right['焰环'].title,'流火双环');assert.deepEqual(right,left);
     // 导入旧数字皮肤的战报，保留旧名和复盘结果。另开新赛为 AI 名。
     report.appearance.skins=[5,2];
     await p.setInputFiles('#file',{name:'history.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(report))});

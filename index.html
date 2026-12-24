@@ -4609,15 +4609,30 @@ async function startGame(){
   const looks=(report=false)=>({skins:options.cast.map(h=>report?h.legacy??h.id:h.id),books:options.books});
   const prefs=readPrefs();
   setLooks(prefs);
-  // 战报只存当场两人。其他 AI 的工坊配置只在本地保留，镜像对局允许两方有各自的特效。
-  const locker=new Map();
-  for(const h of Mages.cast)if(prefs.locker?.[h.id])locker.set(h.id,cleanBook(prefs.locker[h.id]));
+  // 战报只存当场两人。镜像局的橙方单独保存，不能因为它留在原位就覆盖主配置。
+  function readBooks(raw){
+    const books=new Map();
+    for(const h of Mages.cast)if(raw?.[h.id])books.set(h.id,cleanBook(raw[h.id]));
+    return books;
+  }
+  const locker=readBooks(prefs.locker),mirrors=readBooks(prefs.mirrors);
+  // cleanStyle 固定了每招的字段顺序。导入两份 JSON 时，招式的排列顺序可以不同。
+  function sameBook(a,b){
+    const labels=Object.keys(a);
+    return labels.length===Object.keys(b).length&&labels.every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
+  }
   function remember(){
-    options.cast.forEach((h,i)=>{if(!i||h.id!==options.cast[0].id)locker.set(h.id,options.books[i])});
+    const [a,b]=options.cast,[blue,orange]=options.books;
+    locker.set(a.id,blue);
+    if(a.id!==b.id)locker.set(b.id,orange);
+    else if(sameBook(blue,orange))mirrors.delete(a.id);
+    else mirrors.set(a.id,orange);
   }
   function changeCast(cast){
     remember();
-    options.books=cast.map((h,i)=>options.cast[i].id===h.id?options.books[i]:cleanBook(locker.get(h.id)));
+    const [a,b]=cast;
+    const second=a.id===b.id?mirrors.get(b.id):undefined;
+    options.books=[cleanBook(locker.get(a.id)),cleanBook(second??locker.get(b.id))];
     options.cast=cast;
     saveLooks();
   }
@@ -4626,7 +4641,8 @@ async function startGame(){
   function saveLooks(){
     remember();
     try{
-      localStorage.setItem('arcane-looks-1',JSON.stringify({...looks(),locker:Object.fromEntries(locker),cutin:options.cutin}));
+      localStorage.setItem('arcane-looks-1',JSON.stringify({...looks(),locker:Object.fromEntries(locker),
+        mirrors:Object.fromEntries(mirrors),cutin:options.cutin}));
       return true;
     }catch{return false}
   }
